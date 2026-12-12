@@ -94,8 +94,8 @@ theorem exteriorMoment_log (χ : RapiditySpace B) :
   refine ⟨8 * M, by positivity, fun s hs h0 hr => ?_⟩
   obtain ⟨hi, he⟩ := majorant_integral h0 hr
   have h₀ : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ t + 0 := fun t ht => by simpa using (mem_Ioi.mp ht).le
-  rw [exteriorMoment, exteriorMoment, transform, transform,
-    ← integral_sub (integrable_damped (integrable_tail χ) measurableSet_Ioi h₀ hs)
+  unfold exteriorMoment transform
+  rw [← integral_sub (integrable_damped (integrable_tail χ) measurableSet_Ioi h₀ hs)
       (integrable_damped (integrable_tail χ) measurableSet_Ioi h₀ (by simp : 0 ≤ (0 : ℂ).re)),
     mul_right_comm 8 M ‖s‖, ← he, ← integral_const_mul]
   refine norm_integral_le_of_norm_le (hi.const_mul _) ?_

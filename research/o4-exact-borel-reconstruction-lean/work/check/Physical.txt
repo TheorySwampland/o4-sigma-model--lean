@@ -1,0 +1,138 @@
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.interiorMoment_one : ∀ {B : ℝ},
+  0 < B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.interiorMoment χ 1 =
+          ↑(Real.exp (-B)) * ↑(∫ (x : ℝ) in Set.Icc (-B) B, ↑↑χ x * Real.exp (-x))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.interiorMoment_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.tail_decay : ∀ {B : ℝ}
+  (χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B),
+  ∃ M > 0, ∀ t ≥ 0, ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.tail χ t‖ ≤ M / (t + 1) ^ 2
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.tail_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.tail_fractional_moment : ∀ {B : ℝ}
+  (χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B) {p : ℝ},
+  0 ≤ p →
+    p < 1 →
+      MeasureTheory.IntegrableOn (fun t => ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.tail χ t‖ * t ^ p)
+        (Set.Ioi 0) MeasureTheory.MeasureSpace.volume
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.tail_fractional_moment' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.exteriorMoment_zero : ∀ {B : ℝ},
+  0 < B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.exteriorMoment χ 0 = -↑(Real.exp B) / 2
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.exteriorMoment_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.exteriorMoment_holder : ∀ {B : ℝ}
+  (χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B) {p : ℝ},
+  0 ≤ p →
+    p < 1 →
+      ∃ M ≥ 0,
+        ∀ (s : ℂ),
+          0 ≤ s.re →
+            ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.exteriorMoment χ s -
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.exteriorMoment χ 0‖ ≤
+              M * ‖s‖ ^ p
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.exteriorMoment_holder' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.normalizedDensity_one : ∀ {B : ℝ},
+  0 < B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.normalizedDensity χ 1 =
+          ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) / 2
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.normalizedDensity_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.scaledExterior_zero : ∀ {B : ℝ},
+  0 < B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.scaledExterior χ 0 = -1
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.scaledExterior_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.normalizedDensity_split : ∀ {B : ℝ},
+  0 < B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        ∀ (ω : ℝ),
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.normalizedDensity χ (-(Complex.I * ↑ω)) =
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physicalQ χ (Complex.I * ↑ω) +
+              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.boundaryTerm χ ω
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.normalizedDensity_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.regularQ_decay : ∀ {B : ℝ},
+  0 < B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.RightHalfPlaneDecay
+          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.regularQ χ)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.regularQ_decay' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physical_boundary_data : ∀ {B : ℝ},
+  0 < B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        (Complex.IsInHalfPlaneHardy fun s => -ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.regularQ χ s) ∧
+          Complex.IsInHalfPlaneHardy (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.normalizedDensity χ) ∧
+            (∀ (ω : ℝ),
+                -ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.regularQ χ (-(Complex.I * ↑ω)) =
+                  1 / (1 + Complex.I * ↑ω) -
+                    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physicalQ χ (-(Complex.I * ↑ω))) ∧
+              (∀ᵐ (ω : ℝ),
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.normalizedDensity χ (-(Complex.I * ↑ω)) =
+                    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physicalQ χ (Complex.I * ↑ω) +
+                      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.boundaryTerm χ ω) ∧
+                ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) =
+                  2 * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.normalizedDensity χ 1
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physical_boundary_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physical_cauchy : ∀ {B : ℝ},
+  0 < B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        ∀ {κ : ℂ},
+          0 < κ.re →
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.HasBoundaryIntegral
+              (fun ω => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.boundaryTerm χ ω / (κ - Complex.I * ↑ω))
+              (-ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.regularQ χ κ)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physical_cauchy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physical_equation : ∀ {B : ℝ},
+  0 < B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        ∀ {κ : ℂ},
+          0 < κ.re →
+            κ ≠ 1 →
+              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physicalQ χ κ +
+                  (∫ (ω : ℝ),
+                      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.boundaryTerm χ ω / (κ - Complex.I * ↑ω)) /
+                    (2 * ↑Real.pi) =
+                1 / (1 - κ)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physical_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physical_observable : ∀ {B : ℝ},
+  0 < B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.HasBoundaryIntegral
+          (fun ω => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.boundaryTerm χ ω / (1 + Complex.I * ↑ω))
+          ((↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) - 1) / 2)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.physical_observable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

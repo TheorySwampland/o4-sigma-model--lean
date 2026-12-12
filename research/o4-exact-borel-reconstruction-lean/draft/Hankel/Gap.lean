@@ -1,6 +1,7 @@
 module
 
-public import O4.Hankel.Representation
+public import O4.Hankel.Rotate
+public import O4.Carleman.ComplexLaplace
 public import O4.Gamma.Phase
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
@@ -109,17 +110,16 @@ theorem damp_mem (hB : 0 < B) : MemLp (dampFn B) ∞ μ := by
   exact (mul_neg_of_neg_of_pos (neg_neg_of_pos hB) hs).le
 
 def D (hB : 0 < B) : HalfLine →L[ℂ] HalfLine :=
-  multiply (damp_mem hB) ∘L tiltedLaplace (ρ := (1 : ℂ)) (by simp)
+  multiply (damp_mem hB) ∘L complexLaplace
 
 def dTest (B : ℝ) (a : Rate) (s : ℝ) : ℝ := Real.exp (-B*s) * (a.val + s)⁻¹
 
 theorem D_test (hB : 0 < B) (a : Rate) :
     ∀ᵐ s ∂μ, D hB (test a.property) s = (dTest B a s : ℂ) := by
-  let hr : 0 < (1 : ℂ).re := by simp
-  filter_upwards [multiply_apply (damp_mem hB) (tiltedLaplace hr (test a.property)),
-    tilted_test hr a] with s hs h
-  rw [D, ContinuousLinearMap.comp_apply, hs, h]
-  simp [rational, dampFn, dTest]
+  filter_upwards [multiply_apply (damp_mem hB) (complexLaplace (test a.property)),
+    complexLaplace_apply (test a.property), ae_pos] with s hs h hpos
+  rw [D, ContinuousLinearMap.comp_apply, hs, h, complexTransform, ← test_inner hpos, test_gram]
+  simp [dampFn, dTest, add_comm]
 
 theorem D_inner (hB : 0 < B) (a b : Rate) :
     ⟪D hB (test a.property), D hB (test b.property)⟫_ℂ =

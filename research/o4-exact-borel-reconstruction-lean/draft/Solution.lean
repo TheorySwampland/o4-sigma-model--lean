@@ -4,6 +4,7 @@ public import O4.Carleman.Cone
 public import O4.Sector.Matching
 public import O4.Hankel.Match
 public import O4.Hankel.Gap
+public import O4.Hankel.Representation
 public import O4.Bethe.Density
 public import O4.Borel.Upper
 import Mathlib.Tactic.Ring

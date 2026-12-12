@@ -72,7 +72,7 @@
 
 [Gamma.Phase](../output/O4/Gamma/Phase.lean) 的 `gammaRatio_quadrant` 与 `norm_gammaRatio_sub_center_le` 证明[直接正界补证](BRIDGE.md#不依赖-b-的正下界)所需的虚轴象限与圆盘结论。它们只给乘子几何性质，仍须把参考乘子的压缩识别为正算子。
 
-[Gamma.HalfPlane](../output/O4/Gamma/HalfPlane.lean) 对应 [Operator argument 的因子分解](../input/manuscript/work/analytic-bridge.md#o4-kernel)。 `whGPlus_I_mul_norm_bound` 给出正向因子的平方根奇性阶，`whReciprocal_diffContOnCl` 证明倒数的半平面解析与闭包连续，`whGPlus_inv_norm_le_upper` 和 `whGMinus_inv_norm_le_lower` 给出界 1。零频的消去还要从独立 Bethe 外源证明。
+[Gamma.HalfPlane](../output/O4/Gamma/HalfPlane.lean) 对应 [Operator argument 的因子分解](../input/manuscript/work/analytic-bridge.md#o4-kernel)。 `whGPlus_I_mul_norm_bound` 给出正向因子的平方根奇性阶，`whReciprocal_diffContOnCl` 证明倒数的半平面解析与闭包连续，`whGPlus_inv_norm_le_upper` 和 `whGMinus_inv_norm_le_lower` 给出界 1。零频的消去见下文 Exterior。
 
 ## Rotated equation
 
@@ -83,3 +83,11 @@
 ## Exterior
 
 [Bethe.Exterior](../output/O4/Bethe/Exterior.lean) 处理[原稿外源零频](../input/manuscript/work/exact-reconstruction.md)及[独立 Bethe 量的边界约定](../draft/Bethe/Physical.md)。 `full_equation` 先把独立密度零延拓到全实轴。 `integral_exterior`、`zero_frequency` 和 `bracket_zero` 得到零频精确抵消。 `angular_equation` 保留角频率的 $2\pi$ 换元。 `regularPart_decay` 与 `projector_observable` 为给定衰减和解析前提的投影引理。相关完整类型和公理见 [Growth](check/Growth.txt)。
+
+## Physical boundary
+
+[Physical](../output/O4/Bethe/Physical.lean) 与 [Boundary](../output/O4/Bethe/Boundary.lean) 证明[原稿](../input/manuscript/work/exact-reconstruction.md)中物理源标号为 1 的两种投影。[详细对照](../draft/Bethe/Physical.md)给出频率、符号和归一化。所有声明均从独立 Bethe 量出发，[实录](check/Physical.txt)保留每条的实际前提。
+
+* `tail_decay`、`tail_fractional_moment` 使外源在零频有适用的 Hölder 界。 `regularQ_decay` 结合零频抵消去掉因子的平方根奇性。
+* `normalizedDensity_split` 覆盖所有实频率。 `physical_boundary_data` 给出两个右半平面 Hardy 代表和独立归一化 $E=2Y(1)$。
+* `physical_cauchy` 适用于整个开右半平面。 `physical_equation` 的未去极点形式限于 $\kappa\ne 1$。 `physical_observable` 在另一投影中直接给出 $(E-1)/2$，含绝对可积性。

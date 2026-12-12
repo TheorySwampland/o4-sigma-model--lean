@@ -134,9 +134,10 @@ theorem transform_Icc_parts (hab : a ≤ b) (c : ℝ) (s : ℂ)
     (f := damped f c s) (f' := fun t => damped g c s t - s * damped f c s t)
     (fun t _ => damped_hasDerivAt c s (hd t))
     ((hg'.sub (continuous_const.mul hc)).intervalIntegrable a b)
+  have hmul : IntegrableOn (fun t ↦ s * damped f c s t) (Icc a b) :=
+    hc.integrableOn_Icc.const_mul s
   rw [intervalIntegral.integral_of_le hab, ← integral_Icc_eq_integral_Ioc,
-    integral_sub hg'.integrableOn_Icc (continuous_const.mul hc).integrableOn_Icc,
-    integral_const_mul] at h
+    integral_sub hg'.integrableOn_Icc hmul, integral_const_mul] at h
   unfold transform
   linear_combination -h
 
@@ -175,7 +176,7 @@ theorem tail_hasDerivAt (χ : RapiditySpace B) (t : ℝ) :
   have h := (hasDerivAt_id' t).add_const B
   have hχ := ((convolution_deriv_regularity χ).1 (t + B)).hasDerivAt
   convert! (hχ.comp t h).neg.sub (h.neg.exp.div_const 2) using 1
-  unfold tailSlope
+  simp only [tailSlope, Pi.neg_apply]
   ring
 
 theorem continuous_tail (χ : RapiditySpace B) : Continuous (tail χ) :=
@@ -183,7 +184,7 @@ theorem continuous_tail (χ : RapiditySpace B) : Continuous (tail χ) :=
 
 theorem integrable_tail (χ : RapiditySpace B) : IntegrableOn (tail χ) (Ioi 0) :=
   ((integrable_exterior χ).comp_add_right B).integrableOn.congr_fun
-    (fun t ht => (tail_eq χ ht).symm) measurableSet_Ioi
+    (fun _ ht => (tail_eq χ ht).symm) measurableSet_Ioi
 
 theorem integrable_tailSlope (χ : RapiditySpace B) : IntegrableOn (tailSlope χ) (Ioi 0) := by
   have h : IntegrableOn (fun t : ℝ => Real.exp (-(t + B)) / 2) (Ioi 0) := by
@@ -219,7 +220,7 @@ private theorem norm_exp_shifted (B : ℝ) {t : ℝ} (ht : 0 ≤ t) :
   have hE : (t + 1) ^ 2 ≤ 4 * Real.exp t := by
     have h : t + 1 ≤ 2 * Real.exp (t / 2) := by linarith [Real.add_one_le_exp (t / 2)]
     have hs := pow_le_pow_left₀ (by positivity) h 2
-    rwa [mul_pow, ← Real.exp_nat_mul, Nat.cast_ofNat, show 2 * (t / 2) = t by ring,
+    rwa [mul_pow, ← Real.exp_natCast_mul, Nat.cast_ofNat, show 2 * (t / 2) = t by ring,
       show (2 : ℝ) ^ 2 = 4 by norm_num] at hs
   have h := mul_le_mul_of_nonneg_right hE (Real.exp_pos (-(t + B))).le
   rw [mul_assoc 4, ← Real.exp_add, show t + -(t + B) = -B by ring] at h
@@ -322,9 +323,11 @@ theorem exteriorMoment_boundary (χ : RapiditySpace B) (ω : ℝ) :
 
 theorem exteriorMoment_zero (hB : 0 < B) {χ : RapiditySpace B} (hχ : IsRapidityDensity B χ) :
     exteriorMoment χ 0 = -(Real.exp B : ℂ) / 2 := by
-  simpa [angular_zero, integral_exterior hB hχ] using exteriorMoment_boundary χ 0
+  have h := exteriorMoment_boundary χ 0
+  rw [angular_zero, integral_complex_ofReal, integral_exterior hB hχ] at h
+  simpa using h
 
-theorem interiorMoment_one (hB : 0 < B) {χ : RapiditySpace B} (hχ : IsRapidityDensity B χ) :
+theorem interiorMoment_one (_hB : 0 < B) {χ : RapiditySpace B} (hχ : IsRapidityDensity B χ) :
     interiorMoment χ 1 = (Real.exp (-B) : ℂ) *
       ((∫ x in Icc (-B) B, χ x * Real.exp (-x) : ℝ) : ℂ) := by
   rw [interiorMoment, transform, ← integral_complex_ofReal, ← integral_const_mul]
@@ -408,8 +411,8 @@ theorem exteriorMoment_holder (χ : RapiditySpace B) {p : ℝ} (hp : 0 ≤ p) (h
     mul_nonneg (norm_nonneg _) (Real.rpow_nonneg (mem_Ioi.mp ht).le _)
   refine ⟨2 * ∫ t in Ioi 0, F t, by positivity, fun s hs => ?_⟩
   have h0 : ∀ t ∈ Ioi (0 : ℝ), 0 ≤ t + 0 := fun t ht => by simpa using (mem_Ioi.mp ht).le
-  rw [exteriorMoment, exteriorMoment, transform, transform,
-    ← integral_sub (integrable_damped (integrable_tail χ) measurableSet_Ioi h0 hs)
+  unfold exteriorMoment transform
+  rw [← integral_sub (integrable_damped (integrable_tail χ) measurableSet_Ioi h0 hs)
       (integrable_damped (integrable_tail χ) measurableSet_Ioi h0 (by simp : 0 ≤ (0 : ℂ).re)),
     ← integral_const_mul, ← integral_mul_const]
   refine norm_integral_le_of_norm_le ((hi.const_mul 2).mul_const (‖s‖ ^ p)) ?_
@@ -417,8 +420,9 @@ theorem exteriorMoment_holder (χ : RapiditySpace B) {p : ℝ} (hp : 0 ≤ p) (h
   simp only [damped, add_zero, neg_zero, zero_mul, Complex.exp_zero, ← mul_sub, norm_mul]
   rw [Complex.norm_real]
   have hv := exp_sub_one_rpow hp hp'.le (z := -s * t)
-    (by rw [Complex.re_mul_ofReal, neg_re]; exact mul_nonpos_of_nonpos_of_nonneg
-      (neg_nonpos.mpr hs) ht.le)
+    (by
+      rw [Complex.re_mul_ofReal, neg_re]
+      exact mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.mpr hs) ht.le)
   rw [norm_mul, norm_neg, Complex.norm_real, Real.norm_of_nonneg ht.le,
     Real.mul_rpow (norm_nonneg _) ht.le] at hv
   exact (mul_le_mul_of_nonneg_left hv (norm_nonneg _)).trans_eq (by unfold F; ring)
@@ -472,7 +476,8 @@ theorem laplaceFactor_one_ne : laplaceFactor 1 ≠ 0 := by
   intro h
   have h₀ := laplaceFactor_one_sq
   have hp : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_pos.ne'
-  simp [h, hp] at h₀
+  simp [h] at h₀
+  exact (div_ne_zero hp two_ne_zero) h₀.symm
 
 theorem laplaceFactor_neg_I (ω : ℝ) : laplaceFactor (-(I * ω)) = whGPlus ω := by
   rw [laplaceFactor, mul_neg, ← mul_assoc, I_mul_I, neg_mul, one_mul, neg_neg]
@@ -485,7 +490,6 @@ theorem scaledExterior_zero (hB : 0 < B) {χ : RapiditySpace B} (hχ : IsRapidit
   rw [scaledExterior, exteriorMoment_zero hB hχ, Complex.ofReal_exp, Complex.exp_neg]
   have hn : exp (B : ℂ) ≠ 0 := exp_ne_zero _
   field_simp
-  <;> ring
 
 theorem scaledExterior_boundary (χ : RapiditySpace B) (ω : ℝ) :
     scaledExterior χ (-(I * ω)) + 1 / (1 - -(I * ω)) = bracket χ ω := by
@@ -530,7 +534,7 @@ theorem normalizedDensity_one (hB : 0 < B) {χ : RapiditySpace B} (hχ : IsRapid
   push_cast
   have hp : (Real.pi : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_pos.ne'
   field_simp
-  <;> ring
+  ring
 
 private theorem split_algebra {p m d e u x y a : ℂ}
     (hp : p ≠ 0) (hm : m ≠ 0) (hd : d ≠ 0) (he : e ≠ 0) (hu : u ≠ 0)

@@ -118,3 +118,12 @@ export LEAN_NUM_THREADS=1
 lake build O4.Carleman.AnalyticLp O4.Carleman.Damping O4.Gamma.Phase O4.Gamma.HalfPlane O4.Bethe.Exterior
 lake env lean audit/Growth.lean
 ```
+
+## Independent boundary equation
+
+[Physical](O4/Bethe/Physical.lean) proves the reflected frequency identity for every real frequency, including zero. [Boundary](O4/Bethe/Boundary.lean) gives the right half-plane Hardy representatives and the two Cauchy projections of the finite-interval density. The pole-subtracted equation holds at the source parameter 1. The other projection there is exactly half the energy minus one half. These identities require only a positive interval parameter and the original density equation.
+
+```sh
+lake build O4.Bethe.Boundary
+lake env lean audit/Physical.lean
+```

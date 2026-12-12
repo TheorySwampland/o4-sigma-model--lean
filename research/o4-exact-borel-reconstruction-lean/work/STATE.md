@@ -4,8 +4,8 @@
 
 ## 当前结论
 
-* [无条件结果](MAP.md)包括指定加权基底的全部阶存在唯一、所有正快度上独立 Bethe 密度的存在唯一、逐个有序分拆扇区的导数 Borel 芽收敛。其余单项见[编译表](check/Build.tsv)与类型实录。
-* [上侧和条件](../output/O4/Borel/Upper.lean)、[两尺度拼合](../output/O4/Borel/Angle.lean)、[全阶扇区汇总](../output/O4/Sector/Reconstruction.lean)和[全题条件归约](../output/O4/Hankel/Projection.lean)已分别编译。归约的额外前提为真实算子数据的有效性、独立 Bethe 边值、物理边的表示和解析估计。
+* [无条件结果](MAP.md)包括指定加权基底的全部阶存在唯一、所有正快度上独立 Bethe 密度的存在唯一及其边值方程和能量积分、逐个有序分拆扇区的导数 Borel 芽收敛。其余单项见[编译表](check/Build.tsv)与类型实录。
+* [上侧和条件](../output/O4/Borel/Upper.lean)、[两尺度拼合](../output/O4/Borel/Angle.lean)、[全阶扇区汇总](../output/O4/Sector/Reconstruction.lean)和[全题条件归约](../output/O4/Hankel/Projection.lean)已分别编译。归约的额外前提为真实算子数据的有效性、独立 Bethe 边值的算子表示、物理边的表示和解析估计。
 * [拟议的完整源码](../draft/Solution.lean)仍有未通过核验的传递依赖。只读命令 `uv run --no-project draft/tree.py` 列出尚在草稿区的依赖路径，按导入顺序排列。未通过整题 Comparator。不可将文字比对或条件归约列为整题验收。
 * 现行调度遵循 03:50 UTC 降优先指令，详见 [接续导航](../draft/README.md)。旧的三队列说明仅作历史记录。
 
@@ -98,3 +98,9 @@
 [Bethe.Exterior](../output/O4/Bethe/Exterior.lean) 修订后 782 行单项通过，无诊断，含等待约 38 秒，CPU 4.322 秒。全区间上从独立密度方程得到物理外源总积分 $-e^B/2$，证明 `zero_frequency` 与 `bracket_zero`。未假设零频符号可逆。
 
 [增长及边界核验实录](check/Growth.txt)合并检查 Gamma 象限、平移、扇区全阶余项、两个半平面因子、$L^p$ 解析性、耗散逆、外源与投影的 26 条声明，未发现标准三公理以外的依赖。核验 CPU 约 2.39 秒，含队列约 30 秒。O4 目录累计 7,513 行。
+
+## 04:49 UTC
+
+[Bethe.Physical](../output/O4/Bethe/Physical.lean) 592 行与 [Bethe.Boundary](../output/O4/Bethe/Boundary.lean) 115 行通过，无诊断。成功单项含队列约 40、48 秒，CPU 约 3.43、1.41 秒。O4 目录共 8,220 行，其中 Bethe 2,457 行。[13 条核验](check/Physical.txt)含排队约 41 秒，CPU 2.264 秒，传递公理仅有 `propext`、`Classical.choice`、`Quot.sound`。全题依赖图在本节点尚余 33 份待验源码，含 Solution。
+
+对任意正 B 和任意题定密度，实轴分解在零频亦成立。证明了两个 Hardy 代表、去极点的 Cauchy 投影方程与独立能量在参数 1 的积分等式。下一步把这些真实边值转成半轴投影。未将等式的扇区展开作为前提。旁支 Endpoint 和 Sample 不在主依赖图中。

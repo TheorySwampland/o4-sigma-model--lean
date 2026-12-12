@@ -1,7 +1,7 @@
 module
 
 public import O4.Hankel.Probe
-public import O4.Gamma.Hankel
+public import O4.Gamma.Sector
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.GCongr
 import Mathlib.Tactic.Linarith
