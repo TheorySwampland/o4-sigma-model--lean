@@ -17,7 +17,7 @@ Use the pinned unit's existing build directory and single queue when incremental
 | 7 | [Matching](Matching.lean) | `O4.Sector.Physical`, `O4.Sector.Scale`, `O4.Carleman.Actual` | `actualOperator_unit_of_represents`, `fixedEntry_eq_actual_initial` |
 | Optional | [Compact](Compact.lean) | `O4.Sector.Mode`, `O4.Bethe.Plancherel` | `compact_of_kernel` gives a sufficient condition for a Hilbert–Schmidt estimate |
 
-After stage 1 the [Gamma correction draft](../../Gamma/Source/Correction.lean) can use the concrete modes. After stage 7 [Audit](../Audit.lean) lists the proposed type and axiom checks. First verify the dependencies in the [Carleman draft](../../Carleman/) against their actual names. The scale argument uses `Carleman.Admissible` and the `actualSource_apply`, `actualOutput_apply`, `actualWeight_apply` declarations in [Actual](../../Carleman/Actual.lean).
+After stage 1 the [Gamma correction draft](../../Gamma/Source/Correction.lean) can use the concrete modes. After stage 7 [Audit](../Audit.lean) lists the proposed type and axiom checks. First verify the dependencies in the [Carleman draft](../../Carleman/) against their actual names. The scale argument uses `Carleman.Admissible` and the `actualSource_apply`, `actualOutput_apply`, `actualWeight_apply` declarations in [Actual](../../../output/O4/Carleman/Actual.lean).
 
 ## Physical interface
 

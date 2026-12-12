@@ -83,3 +83,23 @@ $$
 | 正下界 | coercivity of the physical compression | Hankel.X_gap |
 | 独立能量的投影公式 | projection identity for the independent Bethe energy | Hankel.energy_compressed |
 | 按总阶分组 | summation in total sector order | Sector.sum_of_solution |
+
+## 四个归约条件 / The four hypotheses
+
+稿件版本为 `o4-sigma-model@461ff0a`。对照 `research-discussion/zoo/lean/review/borel-paper.md` 的独立审读，读取时 SHA-256 为 `470fc76ff628c8c191a54b45d7af98fe1620d9917311c5d59158a1b7f5dc43bb`。本节以[归约的 Lean 类型](check/Reduction.txt)为准。下表是对应关系，编译进度见[状态](STATE.md)。
+
+| 前提 | 论文中的量 | Formal identification |
+| --- | --- | --- |
+| `hg` | 第 3 节的旋转余项及各边的共同初段 | A single physical entry on the whole interval agrees locally with each admissible ray. Its rotated coefficients are the pinned BBV coefficients. |
+| `hv` | 式 (4.4)、(4.6) 和实轴压缩 | Use the half-line isometry, the reflected unit source, the shifted reflection and the column $V_B e_j^{\rm disc}=r_{j+1} e^{-2(j+1)s}$. The pole coordinate is $d_j=r_{j+1}/(1-2(j+1))$. |
+| `hm` | 式 (6.5) 的反射方程与源测试 | In the paper's convention $z=-i\omega$, the two traces are $Y(z)$ and $U(-z)$. In Lean, $U=-\mathrm{regularQ}$. The latter identity fixes the sign at zero. |
+| `he` | 式 (2.2)、(4.9)–(4.10)、(6.7) 与三项跃变 | Compare the kernel, the single-source vector and the double-source scalar separately. The four label combinations then follow by evaluating the common inverse on each column. |
+
+取 $T=X-iVV^*$，$g=W-iVd$，$C=j-i\langle d,d\rangle+i\nu$。由 $W$、$V$ 的列和 $d$ 都是实值，输出行满足
+$$
+f(x)=\int_0^\infty g(t)x(t)\,dt
+=\langle W,x\rangle-i\langle d,V^*x\rangle .
+$$
+这是 [commonTest](../draft/Sector/Source/Physical.lean) 和 [Model.edge](../output/O4/Hankel/Projection.lean) 所用的符号。内积第一槽共轭线性，直接写 $\langle g,x\rangle$ 会给 $+i$。标量中的 $+i\nu$ 来自双源在 1 的留数，最后解出独立能量时得到 $-2i\nu$。
+
+The output is a complex-linear functional of the second slot. The contour pairs without conjugating $g$. This distinction fixes the sign of the discrete row. The double-source residue contributes only to the scalar term. The row and the column must be checked separately before the finite ordered paths are summed.

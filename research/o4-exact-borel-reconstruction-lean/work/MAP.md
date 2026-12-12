@@ -113,3 +113,14 @@
 [Hankel.Energy](../output/O4/Hankel/Energy.lean) 对应[投影与独立能量](BRIDGE.md#投影与独立能量)。 `X_inverse_bound` 和 `X_solvable` 分别给出统一逆界与任意右端的唯一解。 `energy_exact` 对任一题定密度成立， `energy_identity` 把密度存在唯一一并证明。到这一步唯一的前提为 $B>0$。从这一能量到逐扇区 Borel 和另需射线表示、跃变和全阶展开。
 
 [Gap](check/Gap.txt) 保留常数、阻尼 Laplace 算子、正下界、能量表达式与 21 条声明的真实类型和传递公理。
+
+## All orders on a cone
+
+[逐模块记录](../draft/Carleman/README.md)对应原稿 [Borel identification](../input/manuscript/work/borel-structure.md)。形式解与真实方程在此分别构造。
+
+* [Rotation](../output/O4/Carleman/Rotation.lean) 的 `rotatedBasis_solves`、`rotatedBasis_unique` 和 `analyticAt_rotatedReadout` 适用于全部正实部复尺度。[Identification](../output/O4/Carleman/Identification.lean) 先证明正实伸缩保持半轴核以及配对的精确 Jacobian，再用解析唯一性得到 `rotatedReadout_eq_coeff`。这条等式对任意 $a,b,m$ 给出题设第 $m+1$ 阶系数。
+* [Profile](../output/O4/Carleman/Profile.lean)、[ProfileLp](../output/O4/Carleman/ProfileLp.lean) 与 [Remainder](../output/O4/Carleman/Remainder.lean) 处理所有核阶、源和输出。 `HasProfile.expansion_bounds` 同时适用于 $L^2$ 及 $L^\infty$，在锥内用共同衰减界估计余项。
+* [Actual](../output/O4/Carleman/Actual.lean) 和 [Equation](../output/O4/Carleman/Equation.lean) 给出真实函数与小尺度逆界。 `actualOperator_small` 从一次余项求可逆半径，半径不依赖截断阶数或源标号。
+* [Gevrey](../output/O4/Carleman/Gevrey.lean) 的 `actualEntry_on_cone_regular` 给出同一角域上所有条目的全纯性和原系数的一致 Gevrey-1 展开。[Cone](../output/O4/Carleman/Cone.lean) 的 `entry_hasConeExpansion` 要求各旋转解在各自的短正实段与同一函数相等。
+
+[Cone](check/Cone.txt) 包括主要定义和 27 条实际声明。按原题 `basisEntry` 中正次系数的编号，`rotatedReadout` 的 0 阶对应原级数的一次系数。

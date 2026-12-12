@@ -276,18 +276,25 @@ theorem rotatedDamp_one (j : ℕ) (f : H) :
     embed_apply (damp j f), damp_apply j f] with x hm he hd h
   rw [hm, he, hd, h, rotatedMoment_one, Complex.ofReal_mul]
 
+theorem embed_real_smul (r : ℝ) (g : H) : (r : ℂ) • embed g = embed (r • g) := by
+  apply Lp.ext
+  filter_upwards [Lp.coeFn_smul (r : ℂ) (embed g), embed_apply g, embed_apply (r • g),
+    Lp.coeFn_smul r g] with x hs he h' hs'
+  rw [hs, Pi.smul_apply, he, h', hs', Pi.smul_apply, smul_eq_mul, smul_eq_mul,
+    Complex.ofReal_mul]
+
 theorem rotatedKernel_one (j : ℕ) (f : H) :
     rotatedKernel 1 j (embed f) = embed (coefficient j f) := by
   change (kernelCoeff j : ℂ) • complexDamp 1
     (complexOperator (rotatedDamp 1 j (embed f))) =
       embed (kernelCoeff j • damp 0 (operator (damp j f)))
-  rw [rotatedDamp_one, complexOperator_embed, ← rotatedDamp_zero, rotatedDamp_one, map_smul,
-    Complex.coe_smul]
+  rw [rotatedDamp_one, complexOperator_embed, ← rotatedDamp_zero, rotatedDamp_one,
+    embed_real_smul]
 
 theorem rotatedSource_one (a m : ℕ) :
     rotatedSource 1 a m = embed (source a m) := by
-  rw [rotatedSource, rotatedVector_one, source, map_smul, ← Complex.ofReal_pow,
-    ← Complex.ofReal_inv, Complex.coe_smul]
+  rw [rotatedSource, rotatedVector_one, source, ← Complex.ofReal_pow,
+    ← Complex.ofReal_inv, embed_real_smul]
 
 theorem rotatedOutput_one (b n : ℕ) :
     rotatedOutput 1 b n = embed (outputCoefficient b n) := by
@@ -295,8 +302,8 @@ theorem rotatedOutput_one (b n : ℕ) :
   refine sum_congr rfl ?_
   intro j hj
   have h : j ≤ n := Nat.le_of_lt_succ (Finset.mem_range.mp hj)
-  rw [outputAtom, Nat.add_sub_of_le h, map_smul, rotatedVector_one, ← Complex.ofReal_pow,
-    ← Complex.ofReal_mul, ← Complex.ofReal_div, Complex.coe_smul]
+  rw [outputAtom, Nat.add_sub_of_le h, rotatedVector_one, ← Complex.ofReal_pow,
+    ← Complex.ofReal_mul, ← Complex.ofReal_div, embed_real_smul]
 
 theorem rotatedBasis_one (a m : ℕ) : rotatedBasis 1 a m = embed (basis a m) := by
   have hs : O4.Gevrey.Solves (rotatedOperator 1) (rotatedSource 1 a)
@@ -305,7 +312,7 @@ theorem rotatedBasis_one (a m : ℕ) : rotatedBasis 1 a m = embed (basis a m) :=
     intro n
     have h := congrArg embed (basis_recurrence a n)
     rw [leading_apply, map_add, map_sub, map_sum] at h
-    simpa only [rotatedOperator, ite_eq_left rfl, ite_eq_right (Nat.succ_ne_zero _), zero_add,
+    simpa only [rotatedOperator, ite_true, ite_eq_right (Nat.succ_ne_zero _), zero_add,
       _root_.add_apply, one_apply_eq_self, rotatedKernel_one,
       rotatedSource_one] using h
   exact (congrFun (rotatedBasis_unique (z := 1) (by simp) hs) m).symm

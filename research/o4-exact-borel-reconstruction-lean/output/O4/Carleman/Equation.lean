@@ -69,7 +69,7 @@ theorem estimate_add_const (x : E) (h : Estimate S f c A M) :
     | succ n =>
       have he : trunc (fun i => (if i = 0 then x else 0) + c i) (n+1) u =
           x + trunc c (n+1) u := by
-        simp [trunc, sum_range_succ', smul_add, add_assoc]
+        simp [trunc, sum_range_succ', smul_add, add_left_comm]
       rw [he, add_sub_add_left_eq_sub]
       exact (h.error u hu _).trans (scale_mono hA.le hM.le (le_add_of_nonneg_left
         (norm_nonneg _)) le_rfl _ _)
@@ -87,7 +87,7 @@ theorem HasProfile.estimate_lp {g : ℂ → ℂ} {c : ℕ → ℂ} {p : ℝ≥0�
 
 /-- Linear passage from a scalar weight to the integral term. -/
 def weightMap (z : ℂ) : Lp ℂ ∞ μ →L[ℂ] HC →L[ℂ] HC :=
-  (ContinuousLinearMap.mul ℂ (HC →L[ℂ] HC) (complexDamp z * complexOperator)).comp multiplication
+  (ContinuousLinearMap.compL ℂ HC HC HC (complexDamp z * complexOperator)).comp multiplication
 
 theorem weightMap_coeff (z : ℂ) (j : ℕ) :
     weightMap z (profileCoeffLp ∞ (fun j => (kernelCoeff j : ℂ)) z j) = rotatedKernel z j := by
@@ -122,7 +122,7 @@ theorem actualOutput_estimate (hz : 0 < z.re) (hδ : 0 < δ) (hπ : δ < π)
 /-- A small perturbation of an invertible map has a uniform inverse bound.
 The proof includes the case of a trivial space. -/
 theorem stable_inverse {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
-    {A B : E →L[ℂ] E} {K : ℝ} (hu : IsUnit A) (hK : 0 < K) (hA : ‖A⁻¹ʳ‖ ≤ K)
+    {A B : E →L[ℂ] E} {K : ℝ} (hu : IsUnit A) (_hK : 0 < K) (hA : ‖A⁻¹ʳ‖ ≤ K)
     (hB : K * ‖B - A‖ ≤ 1 / 2) :
     IsUnit B ∧ ∀ f, ‖f‖ ≤ (2 * K) * ‖B f‖ := by
   let R := A⁻¹ʳ * (A - B)

@@ -133,3 +133,23 @@
 [Hankel.Gap](../output/O4/Hankel/Gap.lean) 187 行与 [Hankel.Energy](../output/O4/Hankel/Energy.lean) 40 行一次通过。含排队约 10、19 秒，CPU 为 3.672、1.453 秒。Gap 第 50 行有一个已由化简关闭的目标对应的未执行策略提示。[21 条核验](check/Gap.txt)含排队约 22 秒，CPU 2.392 秒。累计 145 项声明均未超出标准三公理。O4 源码累计 10,434 行，主图尚余 24 份待验文件，共 5,190 行。
 
 对任意正 B，`X_gap` 给出与 B 无关的压缩正下界 $1-1/\sqrt2$。 `energy_identity` 无额外算子或可和性前提，已证独立密度存在唯一及能量的逆算子公式。接下来还需识别任意倾斜射线上的实部算子、证明正实轴的全极点跃变和真实加权方程的旋转 Gevrey 展开。此处未验整题。
+
+## 05:06 UTC
+
+| 已验收模块 | 行 | 含等待秒 | CPU 秒 | 结论 |
+| --- | ---: | ---: | ---: | --- |
+| [Weight](../output/O4/Carleman/Weight.lean) | 202 | 11.77 | 2.798 | 指数矩的全阶界和参数解析性 |
+| [Rotation](../output/O4/Carleman/Rotation.lean) | 236 | 4.36 | 3.797 | 全阶加权解的存在、唯一与解析性 |
+| [Identification](../output/O4/Carleman/Identification.lean) | 370 | 4.62 | 3.650 | 正实伸缩、全右半平面尺度下逐阶读出恒等 |
+| [Profile](../output/O4/Carleman/Profile.lean) | 172 | 8.80 | 2.589 | 核、源、输出的标量展开和上扇形余项 |
+| [ProfileLp](../output/O4/Carleman/ProfileLp.lean) | 160 | 2.01 | 1.535 | 在可允许参数曲线上实现全纯半轴数据 |
+| [Actual](../output/O4/Carleman/Actual.lean) | 186 | 8.89 | 3.101 | 真实算子、可逆区域内的读出与正实尺度恒等 |
+| [Remainder](../output/O4/Carleman/Remainder.lean) | 174 | 1.94 | 1.906 | 共同角域中全部阶的向量及乘子余项 |
+
+本批通过时无诊断。实嵌入的标量作用由代表函数核对。形式系数 `rotatedReadout_eq_coeff` 已识别所有标号和所有正次数，常数项仍直接用定义。真实方程的解析性和伸缩只在可允许且可逆的参数范围使用。对照了 `461ff0a` 稿件的独立审读，[补证](BRIDGE.md#四个归约条件--the-four-hypotheses)补记输出行共轭与三项修正。
+
+## 05:07 UTC
+
+[Equation](../output/O4/Carleman/Equation.lean)、[Gevrey](../output/O4/Carleman/Gevrey.lean)、[Cone](../output/O4/Carleman/Cone.lean) 180、124、39 行全部通过，无诊断。成功检查含队列分别约 5、3、14 秒，CPU 2.775、1.723、1.630 秒。[27 条核验](check/Cone.txt)含排队约 11 秒，CPU 1.595 秒。共核验 172 项声明，未发现标准三公理之外的依赖。O4 目录累计 12,277 行，含 Carleman 3,407 行。
+
+`actualEntry_on_cone_regular` 已证明对全部标号同时存在可用的角域半径，每一对标号的展开保持原题各阶系数。 `entry_hasConeExpansion` 尚需把各射线与固定物理条目的短实段值对齐。余下 14 个待验模块共 3,354 行，主要涉及离散列、所有跃变、射线等同与实际模型实例化。

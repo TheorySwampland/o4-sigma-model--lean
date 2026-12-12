@@ -137,7 +137,7 @@ theorem norm_rotatedOutput {z : ℂ} (hz : 0 < z.re) (b n : ℕ) :
     (norm_rotatedVector hz n) (norm_nonneg _) (by positivity)
 
 theorem norm_rotatedOperator {z : ℂ} (hz : 0 < z.re)
-    {C : ℝ} (hC : 0 ≤ C) (hc : ∀ j : ℕ, |kernelCoeff j| ≤ C * 2 ^ j) (n : ℕ) :
+    {C : ℝ} (_hC : 0 ≤ C) (hc : ∀ j : ℕ, |kernelCoeff j| ≤ C * 2 ^ j) (n : ℕ) :
     ‖rotatedOperator z n‖ ≤ (1 + C) * (4 * ‖z‖ / z.re) ^ n * n.factorial := by
   have hk : ‖rotatedKernel z n‖ ≤ C * (4 * ‖z‖ / z.re) ^ n * n.factorial := by
     refine (norm_rotatedKernel hz n).trans ((mul_le_mul_of_nonneg_right (hc n)
@@ -207,8 +207,8 @@ theorem analyticAt_rotatedBasis {z : ℂ} (hz : 0 < z.re) (a n : ℕ) :
   induction n using Nat.strong_induction_on with
   | ind n ih =>
     have hinv : AnalyticAt ℂ (fun w => (rotatedOperator w 0)⁻¹ʳ) z :=
-      (analyticAt_inverse (𝕜 := ℂ) (rotatedOperator_unit hz).unit).comp
-        (analyticAt_rotatedOperator hz 0)
+      (analyticAt_inverse (𝕜 := ℂ) (rotatedOperator_unit hz).unit).comp_of_eq
+        (analyticAt_rotatedOperator hz 0) rfl
     have hsum : AnalyticAt ℂ
         (fun w => ∑ i ∈ range n, rotatedOperator w (n-i) (rotatedBasis w a i)) z := by
       apply Finset.analyticAt_fun_sum

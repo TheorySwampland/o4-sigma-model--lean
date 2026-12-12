@@ -108,7 +108,7 @@ theorem analyticAt_actualSolution (h : Admissible (Z u) (P u))
     (hP : AnalyticAt ℂ P u) (a : ℕ) :
     AnalyticAt ℂ (fun w => actualSolution (Z w) (P w) a) u := by
   have hinv : AnalyticAt ℂ (fun w => (actualOperator (Z w) (P w))⁻¹ʳ) u :=
-    (analyticAt_inverse (𝕜 := ℂ) hu.unit).comp (analyticAt_actualOperator h hZ hP)
+    (analyticAt_inverse (𝕜 := ℂ) hu.unit).comp_of_eq (analyticAt_actualOperator h hZ hP) rfl
   exact analyticAt_operator_apply hinv (analyticAt_actualSource h hZ hP a)
 
 theorem analyticAt_actualEntry (h : Admissible (Z u) (P u))

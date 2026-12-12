@@ -1,0 +1,381 @@
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rawMoment : ℂ → ℕ → ℝ → ℂ :=
+fun z j x => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.attenuation z x * ↑x ^ j
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedKernel : ℂ →
+  ℕ →
+    ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HC →L[ℂ]
+      ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HC :=
+fun z j =>
+  ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.kernelCoeff j) •
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.complexDamp z *
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.complexOperator *
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedDamp z j)
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedReadout : ℂ → ℕ → ℕ → ℕ → ℂ :=
+fun z a b m =>
+  z *
+    O4.Gevrey.conv ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.pairing
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedOutput z b)
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedBasis z a) m
+structure ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.Admissible (z ρ : ℂ) : Prop
+number of parameters: 2
+fields:
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.Admissible.hz : 0 < z.re
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.Admissible.hi : 0 < ρ.im
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.Admissible.hd : 2 * Real.log 2 * ‖ρ‖ < z.re / 2
+constructor:
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.Admissible.mk {z ρ : ℂ} (hz : 0 < z.re) (hi : 0 < ρ.im)
+    (hd : 2 * Real.log 2 * ‖ρ‖ < z.re / 2) : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.Admissible z ρ
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry : ℂ → ℂ → ℕ → ℕ → ℂ :=
+fun z ρ a b =>
+  ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.index a +
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.index b)⁻¹ +
+    ρ *
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.pairing
+          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOutput z ρ b))
+        ((Ring.inverse (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator z ρ))
+          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualSource z ρ a))
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.upperCone : ℂ → ℝ → ℝ → Set ℂ :=
+fun z η r => {u | ‖u‖ < r ∧ η * ‖u‖ < (u * z).im}
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasConeExpansion : PowerSeries ℂ → (ℝ → ℂ) → Prop :=
+fun F s =>
+  ∀ (z : ℂ),
+    0 < z.re →
+      ∀ (η : ℝ),
+        0 < η →
+          η < z.im →
+            ∃ r > 0,
+              ∃ f,
+                DifferentiableOn ℂ f (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Angle.cone z η r) ∧
+                  Asymptotics.HasUniformGevrey1On (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Angle.cone z η r) f
+                      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.formalCoeff F) ∧
+                    ∀ v ∈ Set.Ioo 0 r, f ↑v = s v
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.integral_rawMoment_sq : ∀ {z : ℂ},
+  0 < z.re →
+    ∀ (j : ℕ),
+      ∫ (x : ℝ),
+          ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rawMoment z j x‖ ^
+            2 ∂ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.μ =
+        (1 / z.re) ^ (2 * j + 1) * ↑(2 * j).factorial
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.integral_rawMoment_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.analyticAt_rawLp : ∀ {p : ENNReal} [inst : Fact (1 ≤ p)],
+  p = 2 ∨ p = ⊤ →
+    ∀ {z : ℂ},
+      0 < z.re → ∀ (j : ℕ), AnalyticAt ℂ (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rawLp p j) z
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.analyticAt_rawLp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedBasis_solves : ∀ {z : ℂ},
+  0 < z.re →
+    ∀ (a : ℕ),
+      O4.Gevrey.Solves (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedOperator z)
+        (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedSource z a)
+        (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedBasis z a)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedBasis_solves' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedBasis_unique : ∀ {z : ℂ},
+  0 < z.re →
+    ∀ {a : ℕ} {f : ℕ → ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HC},
+      O4.Gevrey.Solves (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedOperator z)
+          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedSource z a) f →
+        f = ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedBasis z a
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedBasis_unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedBasis_bound : ∀ {z : ℂ} {ε K C : ℝ},
+  0 < ε →
+    ε ≤ z.re →
+      |z.im| ≤ K →
+        0 ≤ C →
+          (∀ (j : ℕ), |ResearchAtlas.Atlas0062O4ExactBorelReconstruction.kernelCoeff j| ≤ C * 2 ^ j) →
+            ∀ (a n : ℕ),
+              have D := 1 + (1 - ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.loss ε K)⁻¹;
+              have M := 4 * ‖z‖ / z.re;
+              ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedBasis z a n‖ ≤
+                D * √(1 / z.re) * (D * (1 + C) * M + M) ^ n * ↑n.factorial
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedBasis_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.analyticAt_rotatedReadout : ∀ {z : ℂ},
+  0 < z.re →
+    ∀ (a b m : ℕ),
+      AnalyticAt ℂ (fun w => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedReadout w a b m) z
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.analyticAt_rotatedReadout' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.dilation_operator : ∀ {r : ℝ} (hr : 0 < r)
+  (f : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HC),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.complexOperator
+      ((ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.dilation hr) f) =
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.dilation hr)
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.complexOperator f)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.dilation_operator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.eqOn_of_real_scale : ∀ {E : Type u_1}
+  [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {F : ℂ → E} {U : Set ℂ} {z₀ : ℂ},
+  AnalyticOnNhd ℂ F U →
+    IsPreconnected U → z₀ ∈ U → z₀ ≠ 0 → (∀ᶠ (r : ℝ) in nhds 1, F (z₀ * ↑r) = F z₀) → Set.EqOn F (fun x => F z₀) U
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.eqOn_of_real_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedReadout_scale : ∀ {z : ℂ} {r : ℝ},
+  0 < r →
+    0 < z.re →
+      ∀ (a b m : ℕ),
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedReadout (z * ↑r) a b m =
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedReadout z a b m
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedReadout_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedReadout_eq_coeff : ∀ {z : ℂ},
+  0 < z.re →
+    ∀ (a b m : ℕ),
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedReadout z a b m =
+        (PowerSeries.coeff (m + 1))
+          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.basisEntry
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.basis a b)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedReadout_eq_coeff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.kernel_profile : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.complexKernelGerm fun j =>
+  ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.kernelCoeff j)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.kernel_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.source_profile : ∀ (a : ℕ),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.sourceProfile a)
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.sourceProfileCoeff a)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.source_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.output_profile : ∀ (b : ℕ),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.outputProfile b)
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.outputProfileCoeff b)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.output_profile' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile.estimate : ∀ {g : ℂ → ℂ} {c : ℕ → ℂ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile g c →
+    ∀ {δ : ℝ},
+      0 < δ →
+        δ < Real.pi →
+          ∃ A > 0,
+            (∀ (n : ℕ), ‖c n‖ ≤ A * 2 ^ n) ∧
+              ∀ (n : ℕ) (t : ℂ),
+                ResearchAtlas.Atlas0062O4ExactBorelReconstruction.InUpperSector δ t →
+                  ‖g t - ∑ j ∈ Finset.range n, t ^ j • c j‖ ≤ A * 2 ^ n * ‖t‖ ^ n * Real.exp (2 * Real.log 2 * ‖t‖)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile.estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile.analyticAt_lp : ∀ {g : ℂ → ℂ} {c : ℕ → ℂ}
+  {p : ENNReal} [inst : Fact (1 ≤ p)],
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile g c →
+    p = 2 ∨ p = ⊤ →
+      ∀ {Z P : ℂ → ℂ} {u : ℂ},
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.Admissible (Z u) (P u) →
+          AnalyticAt ℂ Z u →
+            AnalyticAt ℂ P u →
+              AnalyticAt ℂ
+                (fun w => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.profileLp p g (Z w) (P w)) u
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile.analyticAt_lp' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.analyticAt_actualEntry : ∀ {Z P : ℂ → ℂ} {u : ℂ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.Admissible (Z u) (P u) →
+    IsUnit (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator (Z u) (P u)) →
+      AnalyticAt ℂ Z u →
+        AnalyticAt ℂ P u →
+          ∀ (a b : ℕ),
+            AnalyticAt ℂ
+              (fun w => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry (Z w) (P w) a b) u
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.analyticAt_actualEntry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry_scale : ∀ {z ρ : ℂ} {r : ℝ},
+  0 < r →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.Admissible z ρ →
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.Admissible (z * ↑r) (ρ * ↑r) →
+        IsUnit (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator z ρ) →
+          IsUnit (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator (z * ↑r) (ρ * ↑r)) →
+            ∀ (a b : ℕ),
+              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry (z * ↑r) (ρ * ↑r) a b =
+                ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry z ρ a b
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.upperCone_window : ∀ {z : ℂ} {η : ℝ},
+  0 < z.re →
+    0 < η →
+      η < z.im →
+        ∃ δ r,
+          0 < δ ∧
+            δ < Real.pi ∧
+              0 < r ∧
+                ∀ u ∈ ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.upperCone z η r,
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.RayWindow z δ u
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.upperCone_window' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile.expansion_bounds : ∀ {z : ℂ} {δ : ℝ} {g : ℂ → ℂ}
+  {c : ℕ → ℂ} {p : ENNReal} [inst : Fact (1 ≤ p)],
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile g c →
+    p = 2 ∨ p = ⊤ →
+      0 < z.re →
+        0 < δ →
+          δ < Real.pi →
+            ∃ A M,
+              0 < A ∧
+                0 < M ∧
+                  (∀ (n : ℕ),
+                      ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.profileCoeffLp p c z n‖ ≤
+                        A * M ^ n * ↑n.factorial) ∧
+                    ∀ (u : ℂ),
+                      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.RayWindow z δ u →
+                        ∀ (n : ℕ),
+                          ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.profileLp p g z (u * z) -
+                                O4.Gevrey.trunc
+                                  (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.profileCoeffLp p c z) n
+                                  u‖ ≤
+                            O4.Gevrey.scale A M n u
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HasProfile.expansion_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator_estimate : ∀ {z : ℂ} {δ : ℝ} {S : Set ℂ},
+  0 < z.re →
+    0 < δ →
+      δ < Real.pi →
+        (∀ u ∈ S, ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.RayWindow z δ u) →
+          ∃ A M,
+            O4.Gevrey.Estimate S
+              (fun u => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator z (u * z))
+              (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedOperator z) A M
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualSource_estimate : ∀ {z : ℂ} {δ : ℝ} {S : Set ℂ},
+  0 < z.re →
+    0 < δ →
+      δ < Real.pi →
+        (∀ u ∈ S, ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.RayWindow z δ u) →
+          ∀ (a : ℕ),
+            ∃ A M,
+              O4.Gevrey.Estimate S
+                (fun u => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualSource z (u * z) a)
+                (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedSource z a) A M
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualSource_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOutput_estimate : ∀ {z : ℂ} {δ : ℝ} {S : Set ℂ},
+  0 < z.re →
+    0 < δ →
+      δ < Real.pi →
+        (∀ u ∈ S, ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.RayWindow z δ u) →
+          ∀ (b : ℕ),
+            ∃ A M,
+              O4.Gevrey.Estimate S
+                (fun u => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOutput z (u * z) b)
+                (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedOutput z b) A M
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOutput_estimate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator_small : ∀ {z : ℂ} {δ : ℝ},
+  0 < z.re →
+    0 < δ →
+      δ < Real.pi →
+        ∃ r K,
+          0 < r ∧
+            0 < K ∧
+              (∀ (f : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HC),
+                  ‖f‖ ≤ K * ‖(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedOperator z 0) f‖) ∧
+                ∀ (u : ℂ),
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.RayWindow z δ u →
+                    ‖u‖ < r →
+                      IsUnit (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator z (u * z)) ∧
+                        ∀ (f : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HC),
+                          ‖f‖ ≤
+                            K *
+                              ‖(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator z (u * z)) f‖
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator_small' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualSolution_uniform : ∀ {z : ℂ} {δ K : ℝ} {S : Set ℂ},
+  0 < z.re →
+    0 < δ →
+      δ < Real.pi →
+        0 < K →
+          (∀ (f : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HC),
+              ‖f‖ ≤ K * ‖(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedOperator z 0) f‖) →
+            (∀ u ∈ S, ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.RayWindow z δ u) →
+              (∀ u ∈ S, IsUnit (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator z (u * z))) →
+                (∀ u ∈ S,
+                    ∀ (f : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HC),
+                      ‖f‖ ≤
+                        K * ‖(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator z (u * z)) f‖) →
+                  ∀ (a : ℕ),
+                    Asymptotics.HasUniformGevrey1On S
+                      (fun u => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualSolution z (u * z) a)
+                      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedBasis z a)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualSolution_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry_uniform : ∀ {z : ℂ} {δ K : ℝ} {S : Set ℂ},
+  0 < z.re →
+    0 < δ →
+      δ < Real.pi →
+        0 < K →
+          (∀ (f : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HC),
+              ‖f‖ ≤ K * ‖(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.rotatedOperator z 0) f‖) →
+            (∀ u ∈ S, ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.RayWindow z δ u) →
+              (∀ u ∈ S, IsUnit (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator z (u * z))) →
+                (∀ u ∈ S,
+                    ∀ (f : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.HC),
+                      ‖f‖ ≤
+                        K * ‖(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualOperator z (u * z)) f‖) →
+                  ∀ {R : ℝ},
+                    (∀ u ∈ S, ‖u‖ ≤ R) →
+                      ∀ (a b : ℕ),
+                        Asymptotics.HasUniformGevrey1On S
+                          (fun u =>
+                            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry z (u * z) a b)
+                          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.formalCoeff
+                            (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.basisEntry
+                              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.basis a b))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry_on_cone : ∀ {z : ℂ} {η : ℝ},
+  0 < z.re →
+    0 < η →
+      η < z.im →
+        ∀ (a b : ℕ),
+          ∃ r > 0,
+            have T := {u | ‖u‖ < r ∧ η * ‖u‖ < (u * z).im};
+            DifferentiableOn ℂ
+                (fun u => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry z (u * z) a b) T ∧
+              Asymptotics.HasUniformGevrey1On T
+                (fun u => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry z (u * z) a b)
+                (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.formalCoeff
+                  (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.basisEntry
+                    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.basis a b))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry_on_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.entry_hasConeExpansion : ∀ {a b : ℕ} {s : ℝ → ℂ},
+  (∀ (z : ℂ),
+      0 < z.re →
+        0 < z.im →
+          ∃ ε > 0,
+            ∀ v ∈ Set.Ioo 0 ε,
+              s v = ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry z (↑v * z) a b) →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasConeExpansion
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.basisEntry
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.basis a b)
+      s
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.entry_hasConeExpansion' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

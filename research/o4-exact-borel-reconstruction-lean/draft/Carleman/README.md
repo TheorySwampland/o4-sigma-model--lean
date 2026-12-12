@@ -44,29 +44,27 @@ theorem existsUnique_perturbativeBasis : ∃! p : WeightedBasis, IsPerturbativeB
 
 03:51:34 UTC，根据 Owner 降优先指令，协调端撤回 `AnalyticLp` 的待编任务，队列状态为 −15。此后没有新编译。留在本目录的复权模块全部是待核验的证明稿，独立可用的已编译模块保留在 `output/O4/Carleman/` 下。新稿只应按后述依赖顺序逐模块验收后转入输出目录。此次未核验部分不作为已证明结论使用。
 
-## 复权证明稿的范围
+## 复权模块
 
-截至 2026-12-12 UTC 04:08，本目录新增 13 个 Lean 证明稿，共 2,487 行，不计先前的 21 行 [Audit](Audit.lean)。这是当时尚未验收的清单。当前通过的文件链接指向 output，最新范围见[核验表](../../work/check/Build.tsv)。已进行文件路径、符号名、成对括号和相邻模块接口的静态核对。后续仍需检查类型推断、各步重写、模组公开导入与最终传递公理。这里没有对整题运行 Comparator 的结果。
-
-所有新文件保留计划模块名 `O4.Carleman.*`。下表按恢复顺序列出，可在主端协调恢复编译后逐个放入 [输出源码目录](../../output/O4/Carleman/)。表中的定理名表示拟核查的声明。
+05:07 UTC，原列为草稿的全部 13 个复权模块均已通过单项编译，按依赖顺序列在下表。逐项时间和文件哈希见[编译表](../../work/check/Build.tsv)，其余核验见 [Growth](../../work/check/Growth.txt)、[Gap](../../work/check/Gap.txt) 和 [Cone](../../work/check/Cone.txt)。03:51 UTC 记录中的暂停状态仅为当时的调度情况。
 
 | 顺序 | 文件 | 前置模块或接口 | 关键声明 |
 | --- | --- | --- | --- |
 | 1 | [AnalyticLp](../../output/O4/Carleman/AnalyticLp.lean) | Mathlib 的 Schwarz 引理、可去奇点与 $L^p$ | `schwarz_remainder`、`analyticAt_lp_of_bound` |
 | 2 | [Damping](../../output/O4/Carleman/Damping.lean) | [Entry](../../output/O4/Carleman/Entry.lean) 与 [Dissipative](../../output/O4/Sector/Dissipative.lean) | `swap_inverse`、`damped_inverse_bound`、`rotated_inverse_bound` |
-| 3 | [Weight](Weight.lean) | 1、2 | `norm_rotatedDamp`、`norm_rotatedVector`、`analyticAt_complexDamp` |
+| 3 | [Weight](../../output/O4/Carleman/Weight.lean) | 1、2 | `norm_rotatedDamp`、`norm_rotatedVector`、`analyticAt_complexDamp` |
 | 4 | [ComplexLaplace](../../output/O4/Carleman/ComplexLaplace.lean) | 2、[PaleyWiener](../../output/PaperLib/Analysis/Complex/HardySpace/PaleyWiener.lean) | `complexLaplace_symmetric`、`complexOperator_apply`、`leading_complex_bound` |
-| 5 | [Rotation](Rotation.lean) | 3、4、[Basis](../../output/O4/Carleman/Basis.lean)、[Gevrey.Equation](../../output/O4/Gevrey/Equation.lean)、[Gamma.Germ](../../output/O4/Gamma/Germ.lean) | `rotatedBasis_solves`、`analyticAt_rotatedReadout` |
-| 6 | [Identification](Identification.lean) | 4、5 | `dilation_operator`、`pairing_dilation`、`rotatedReadout_eq_coeff` |
-| 7 | [Profile](Profile.lean) | Entry、[Gamma.Sector](../../output/O4/Gamma/Sector.lean)及其 [TauCeti 前置](../../output/TauCeti/Analysis/Complex/SectorBounds.lean) | `kernel_profile`、`source_profile`、`output_profile` |
-| 8 | [ProfileLp](ProfileLp.lean) | 3、7 | `Admissible`、`HasProfile.analyticAt_lp` |
-| 9 | [Actual](Actual.lean) | 6、8 | `actualWeight_apply`、`analyticAt_actualEntry`、`actualEntry_eqOn` |
-| 10 | [Remainder](Remainder.lean) | 8、[Gevrey.Bound](../../output/O4/Gevrey/Bound.lean) | `upperCone_window`、`HasProfile.expansion_bounds` |
-| 11 | [Equation](Equation.lean) | 9、10、[Borel.Upper](../../output/O4/Borel/Upper.lean) 的 `O4.Gevrey.Estimate` 和 `Solves.uniform` | `actualOperator_estimate`、`stable_inverse`、`actualOperator_small` |
-| 12 | [Gevrey](Gevrey.lean) | 11 | `actualEntry_on_cone_regular`、`actualEntry_on_cone` |
-| 13 | [Cone](Cone.lean) | 12、[Borel.Angle](../../output/O4/Borel/Angle.lean) | `entry_hasConeExpansion` |
+| 5 | [Rotation](../../output/O4/Carleman/Rotation.lean) | 3、4、[Basis](../../output/O4/Carleman/Basis.lean)、[Gevrey.Equation](../../output/O4/Gevrey/Equation.lean)、[Gamma.Germ](../../output/O4/Gamma/Germ.lean) | `rotatedBasis_solves`、`analyticAt_rotatedReadout` |
+| 6 | [Identification](../../output/O4/Carleman/Identification.lean) | 4、5 | `dilation_operator`、`pairing_dilation`、`rotatedReadout_eq_coeff` |
+| 7 | [Profile](../../output/O4/Carleman/Profile.lean) | Entry、[Gamma.Sector](../../output/O4/Gamma/Sector.lean)及其 [TauCeti 前置](../../output/TauCeti/Analysis/Complex/SectorBounds.lean) | `kernel_profile`、`source_profile`、`output_profile` |
+| 8 | [ProfileLp](../../output/O4/Carleman/ProfileLp.lean) | 3、7 | `Admissible`、`HasProfile.analyticAt_lp` |
+| 9 | [Actual](../../output/O4/Carleman/Actual.lean) | 6、8 | `actualWeight_apply`、`analyticAt_actualEntry`、`actualEntry_eqOn` |
+| 10 | [Remainder](../../output/O4/Carleman/Remainder.lean) | 8、[Gevrey.Bound](../../output/O4/Gevrey/Bound.lean) | `upperCone_window`、`HasProfile.expansion_bounds` |
+| 11 | [Equation](../../output/O4/Carleman/Equation.lean) | 9、10、[Borel.Upper](../../output/O4/Borel/Upper.lean) 的 `O4.Gevrey.Estimate` 和 `Solves.uniform` | `actualOperator_estimate`、`stable_inverse`、`actualOperator_small` |
+| 12 | [Gevrey](../../output/O4/Carleman/Gevrey.lean) | 11 | `actualEntry_on_cone_regular`、`actualEntry_on_cone` |
+| 13 | [Cone](../../output/O4/Carleman/Cone.lean) | 12、[Borel.Angle](../../output/O4/Borel/Angle.lean) | `entry_hasConeExpansion` |
 
-外部接口仍有待验收依赖。第 7 步引用的 `O4.Gamma.Sector` 已通过单模块验收。第 11、13 步使用的 `O4.Borel.Upper` 与 `O4.Borel.Angle` 已分别通过单模块验收。第 1 步也用于 [Sector.Physical](../Sector/Source/Physical.lean) 的复参数 $L^\infty$ 权重。第 4、9 步分别供 [Sector.Scale](../Sector/Source/Scale.lean) 与 [Sector.Matching](../Sector/Source/Matching.lean) 使用。此顺序不要求 Carleman 先导入任何 Sector 的实际射线方程。
+第 7 步引用的 `O4.Gamma.Sector` 已通过单模块验收。第 11、13 步使用的 `O4.Borel.Upper` 与 `O4.Borel.Angle` 已分别通过单模块验收。第 1 步也用于 [Sector.Physical](../Sector/Source/Physical.lean) 的复参数 $L^\infty$ 权重。第 4、9 步分别供 [Sector.Scale](../Sector/Source/Scale.lean) 与 [Sector.Matching](../Sector/Source/Matching.lean) 使用。此顺序不要求 Carleman 先导入任何 Sector 的实际射线方程。
 
 ## 数学接口和原稿映射
 
@@ -86,9 +84,9 @@ theorem existsUnique_perturbativeBasis : ∃! p : WeightedBasis, IsPerturbativeB
 * [PaleyWiener 节选](../../output/PaperLib/Analysis/Complex/HardySpace/PaleyWiener.lean) 第 378、383 行分别给出 `Complex.integrableOn_norm_halfPlaneLaplace_sq_Ioi` 和 `Complex.integral_Ioi_norm_halfPlaneLaplace_sq_le`。第 4 步直接调用这两条有明确 `MemLp` 前提的定理。该节选不声称包含 Hardy 边界等距或逆变换的全部结果。
 * 第 1 步用 [Mathlib Schwarz](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/Complex/Schwarz.lean) 的 `Complex.norm_dslope_le_div_of_mapsTo_ball` 与 [可去奇点定理](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/Complex/RemovableSingularity.lean) 的 `Complex.differentiableOn_dslope`。已有积分下求导不能直接给出 $L^\infty$ 范数下的可微性。第 7 步的有理源项分母下界使用 TauCeti 的扇区平移估计，经 `O4.Gamma.Sector` 模块内的 `sector_translate` 接入。输出系数通过 Mathlib 的 `hasSum_sum_range_mul_of_summable_norm` 合并两级数。
 * 第 12 步直接使用 [PaperLib BorelDisc](../../output/PaperLib/Analysis/Asymptotics/GevreyBorel/BorelDisc.lean) 中的 `Asymptotics.HasUniformGevrey1On` 及其 `const`、`add`、`smul`、`id_smul_of_norm_le`。这里保留原定义的 $n!$ 阶余项及每个 $n$，不从单个角度推断统一半径。
-* [Sector.Matching](../Sector/Source/Matching.lean) 中 `fixedEntry_eq_actual_initial` 的结论为每个 $z$ 给出正实初段上的完整条目函数相等。给定标号 $a,b$，对该函数等式应用两次 `congrFun` 即可取得下述条件引理的前提。该射线表示仍需真实 Hankel 数据、全区间间隙和独立 Bethe 对象的证明。
+* [Sector.Matching](../Sector/Source/Matching.lean) 中 `fixedEntry_eq_actual_initial` 的结论为每个 $z$ 给出正实初段上的完整条目函数相等。给定标号 $a,b$，对该函数等式应用两次 `congrFun` 即可取得下述条件引理的前提。该射线表示另需真实 Hankel 数据。全区间正下界和独立能量已由 [Hankel.Energy](../../output/O4/Hankel/Energy.lean) 证明。
 
-下式为[接口草稿](Cone.lean)中的声明，仍待编译验证。
+下式为[已验收接口](../../output/O4/Carleman/Cone.lean)的条件声明。
 
 ```lean
 theorem entry_hasConeExpansion {a b : ℕ} {s : ℝ → ℂ}
@@ -98,4 +96,4 @@ theorem entry_hasConeExpansion {a b : ℕ} {s : ℝ → ℂ}
     HasConeExpansion (basisEntry basis a b) s
 ```
 
-恢复核验后，需在独立导入环境检查 `Carleman.basisEntry_succ_complex`、`Carleman.rotatedReadout_eq_coeff`、`Carleman.actualEntry_on_cone`、`Carleman.entry_hasConeExpansion` 的实际类型和 `#print axioms`。本目录 [Quadrant](Quadrant.md) 是独立的谱间隙备选推导，未用在上述证明链中。
+[Lateral](../../work/check/Lateral.txt) 已核验 `Carleman.basisEntry_succ_complex`。[Cone](../../work/check/Cone.txt) 已核验 `Carleman.rotatedReadout_eq_coeff`、`Carleman.actualEntry_on_cone` 和 `Carleman.entry_hasConeExpansion` 的实际类型和 `#print axioms`。本目录 [Quadrant](Quadrant.md) 是独立的谱间隙备选推导，未用在上述证明链中。

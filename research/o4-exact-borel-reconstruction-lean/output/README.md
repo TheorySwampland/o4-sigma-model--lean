@@ -151,3 +151,14 @@ Here $p$ is the reflected pole source, $N$ the half-line embedding, $X_B=N^*J_BN
 lake build O4.Hankel.Energy
 lake env lean audit/Gap.lean
 ```
+
+## Identification at every order
+
+[Carleman.Identification](O4/Carleman/Identification.lean) proves that the rotated coefficients agree with the original real half-line solution for every pair of labels and every positive degree. Positive real dilations preserve the integral operator. Their Jacobian cancels the scalar ray factor in the readout. The identity theorem extends the coefficient identity to every complex scale with positive real part.
+
+[Carleman.Gevrey](O4/Carleman/Gevrey.lean) supplies holomorphy and the Gevrey-1 error after every truncation for the actual operator on a small cone. [Carleman.Cone](O4/Carleman/Cone.lean) converts this estimate to a statement about a real function under the hypothesis of agreement on a short positive interval for each fixed ray.
+
+```sh
+lake build O4.Carleman.Cone
+lake env lean audit/Cone.lean
+```

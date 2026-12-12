@@ -78,7 +78,7 @@ theorem HasProfile.measurable (hg : HasProfile g c) (hi : 0 < ρ.im) (z : ℂ) :
       exact mul_pos hi hx
     have h1 : ContinuousAt (attenuation z) x := by unfold attenuation; fun_prop
     have h2 : ContinuousAt (fun y : ℝ => ρ * (y : ℂ)) x := by fun_prop
-    exact (h1.mul ((hg.analytic _ hpos).continuousAt.comp h2)).continuousWithinAt
+    exact (h1.mul ((hg.analytic _ hpos).continuousAt.comp (f := fun y : ℝ => ρ * (y : ℂ)) h2)).continuousWithinAt
   exact hc.aestronglyMeasurable measurableSet_Ioi
 
 theorem profileFn_bound {d δ A : ℝ} (hd : d ≤ decay z ρ) (hA : 0 < A)
@@ -151,7 +151,7 @@ theorem HasProfile.analyticAt_lp [Fact (1 ≤ p)] (hg : HasProfile g c) (hp : p 
     have h1 : AnalyticAt ℂ (fun v => attenuation (Z v) x) w :=
       (hz.fun_neg.fun_mul analyticAt_const).cexp'
     have h2 : AnalyticAt ℂ (fun v => g (P v * (x : ℂ))) w :=
-      (hg.analytic _ hi).comp (hρ.fun_mul analyticAt_const)
+      (hg.analytic _ hi).comp_of_eq (hρ.fun_mul (analyticAt_const (v := (x : ℂ)))) rfl
     exact (h1.fun_mul h2).differentiableAt.differentiableWithinAt
   · filter_upwards [ae_pos] with x hx w hw'
     exact profileFn_bound (hw w hw').2.1 hA (hw w hw').1 hb hx

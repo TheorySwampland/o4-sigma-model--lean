@@ -60,7 +60,7 @@ theorem pole_lower {δ : ℝ} (hδ : 0 < δ) (hπ : δ < π) (a : ℕ) {t : ℂ}
       (ha.trans (le_add_of_nonneg_left (norm_nonneg _)))).trans (sector_translate hδ hn h)
   · rw [abs_of_nonpos h] at ha
     have hx := sector_translate hδ hp (neg_nonneg.mpr h)
-    rw [Complex.ofReal_neg, ← sub_eq_add_neg, norm_sub_rev] at hx
+    rw [Complex.ofReal_neg, ← sub_eq_add_neg t, norm_sub_rev] at hx
     exact (le_mul_of_one_le_right hm.le
       (ha.trans (le_add_of_nonneg_left (norm_nonneg _)))).trans hx
 
