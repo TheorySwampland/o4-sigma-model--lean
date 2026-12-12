@@ -4,13 +4,13 @@ These files describe the remaining physical comparison. Consult the [verificatio
 
 | Module | Intended result |
 | --- | --- |
-| [Projection](Projection.lean) | Project an equation of the form Y = (p − Nx) + J(p − Nx), first against the embedded half-line and then against the source. |
+| [Projection](../../output/O4/Hankel/Projection.lean) | Project an equation of the form Y = (p − Nx) + J(p − Nx), first against the embedded half-line and then against the source. |
 | [Fourier](Fourier.lean) | Use Mathlib's ordinary frequency, prove orthogonality of the reflected half-line, construct Hardy traces, and prove that positive exponential probes separate vectors. |
 | [Boundary](Boundary.lean) | Construct the shifted self-adjoint Fourier reflection, including a specified value at zero. |
 | [Match](Match.lean) | Derive the compressed energy from the independent Bethe boundary data and invertibility. |
 | [Probe](Probe.lean) | Reduce each matrix element of the compression to an angular-frequency integral on the imaginary axis with two rational test factors. |
 | [Real](Real.lean) | Realize the real part of an integral kernel as a complex-linear operator by conjugation on both sides. |
-| [Rotate](Rotate.lean) | Move the matrix element to a fixed first-quadrant ray by [logarithmic coordinates](../Contour/Rotate.lean) and [quadratic decay](../Contour/Decay.lean). |
+| [Rotate](Rotate.lean) | Move the matrix element to a fixed first-quadrant ray by [logarithmic coordinates and quadratic decay](../Contour/Rotate.lean). |
 | [Representation](Representation.lean) | Derive the same three real-part moments for every ray, separately identifying the operator, forcing and scalar. |
 | [Gap](Gap.lean) | Approximate the imaginary-axis phase by the midpoint of a chord, compute the compressed reference form, and bound the remaining operator in norm. |
 

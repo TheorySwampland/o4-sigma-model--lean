@@ -70,6 +70,38 @@ theorem physicalSector_energy {B : ℝ} (hB : 0 < B)
   simp only [physicalSector, rapidity_coupling]
   exact ⟨hs,(Hankel.energy_compressed hB hχ ha.isUnit).trans he⟩
 
+/-- Concrete instantiation of the independent Hilbert reduction. -/
+def physicalModel (B : ℝ) : Hankel.Model Hankel.HalfLine Hankel.Frequency where
+  N := Hankel.N
+  J := Hankel.J B
+  p := Hankel.pole
+  e := Sector.mode
+  V := Sector.synthesis B
+  d := Sector.poleVector B
+
+theorem physicalModel_valid (B : ℝ) (hB : 0 < B) : (physicalModel B).Valid B where
+  reflection := Hankel.J_selfAdjoint B
+  isometry := Hankel.N_isometry
+  orthogonal := Hankel.pole_orthogonal
+  mass := Hankel.pole_mass
+  gap := ⟨_, Hankel.X_gap hB⟩
+  bounded := ⟨1, Sector.mode_norm_le⟩
+  synthesis := Sector.synthesis_unit hB
+  pole := Sector.poleVector_apply hB
+
+theorem physicalModel_matches (B : ℝ) (hB : 0 < B)
+    (χ : RapiditySpace B) (hχ : IsRapidityDensity B χ) : (physicalModel B).Matches χ := by
+  obtain ⟨x,y,h,he⟩ := Hankel.physical_trace hB hχ
+  exact ⟨Hankel.reflect (Hankel.N y),x,Hankel.N_orthogonal y,h,he⟩
+
+theorem physicalModel_edge (B : ℝ) (hB : 0 < B) :
+    (fun a b ↦ physicalEdge a b (coupling B)) = (physicalModel B).edge B := by
+  have h := Hankel.represents (ρ := 1 + Complex.I) hB (by simp) (by simp)
+  change Sector.fixedEntry (rapidity (coupling B)) = _
+  rw [rapidity_coupling, Sector.fixedEntry, h.entry (by simp) (by simp) hB (Hankel.X_gap hB),
+    Sector.commonEntry, Sector.scalarCorrection_eq hB]
+  rfl
+
 end
 
 /-- Atlas 62. The fixed upper lateral sums of the O(4) energy sectors extend
@@ -83,9 +115,7 @@ theorem exact_borel_reconstruction :
         Summable (fun n : ℕ => nu B ^ (2 * n) * ‖s n (coupling B)‖) ∧
         (energy B χ : ℂ) = -2 * Complex.I * (nu B : ℂ) +
           ∑' n : ℕ, (nu B : ℂ) ^ (2 * n) * s n (coupling B) := by
-  refine ⟨Carleman.basis, physicalSector, Carleman.isBasis, physicalSector_upper, ?_⟩
-  intro B hB
-  obtain ⟨χ,hχ,_⟩ := existsUnique_rapidityDensity hB
-  exact ⟨χ,hχ,physicalSector_energy hB hχ⟩
+  exact reconstruction_of_model physicalModel physicalEdge physicalEdge_upper physicalModel_valid
+    physicalModel_matches physicalModel_edge
 
 end ResearchAtlas.Atlas0062O4ExactBorelReconstruction

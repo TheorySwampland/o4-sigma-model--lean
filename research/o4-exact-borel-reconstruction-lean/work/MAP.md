@@ -57,3 +57,11 @@
 ## Angle
 
 [Angle.two_scales](../output/O4/Borel/Angle.lean) 按 [两尺度补证](BRIDGE.md#两个尺度覆盖相切圆盘) 选择角度相关的两个第一象限复数，用两个开凸锥的并覆盖相切圆盘。 `Angle.match_on_overlap` 只需同一短正实段上的匹配。 `HasConeExpansion.upper` 的输入仍要求固定尺度上的全纯 Gevrey 估计和独立的物理区间实解析性，结论可直接接 `HasUpperGevrey.isUpperSum`。
+
+## Projection
+
+[Hankel.Projection](../output/O4/Hankel/Projection.lean) 处理原稿 [Exact reconstruction](../input/manuscript/work/exact-reconstruction.md) 中与独立能量的接合。 `projected_equation`、`projected_energy` 只用投影方程、等距、正交性和首项可逆性。 `Model.edge` 显式定义耗散逆和三个留数修正。 `Model.Valid.series` 从正下界与指数权的坐标条件推出总阶绝对收敛。 `Model.Valid.observed` 将独立的 Bethe 边界测量换成压缩标量。
+
+`reconstruction_of_model` 的结论与原题逐字相同，**定理本身带前提**。在固定 H、K 和数据函数 D、边函数 F 后，需要证明每条边的 `HasUpperGevrey`、每个 B 的 `Valid`、独立密度给出的 `Matches` 及逐条边公式。完整目标草稿[Solution](../draft/Solution.lean)按这些接口组织。假设清单见[项目说明](../output/README.md#conditional-reduction-of-the-full-statement)。
+
+[归约的完整核查](check/Reduction.txt)含 `#print Hankel.Model.Valid`、`#print Hankel.Model.Matches`、`#print Hankel.Model.edge`，以及 17 个带隐式参数的精确类型和 `#print axioms`。其中 `Bethe.lp_norm_sq_eq_integral` 保留最初进行投影时的 `CompleteSpace` 实例。

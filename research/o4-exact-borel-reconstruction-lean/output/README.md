@@ -87,3 +87,22 @@ The existence of the local Borel germ does not supply the all-direction analytic
 [Angle](O4/Borel/Angle.lean) reduces the all-direction analytic criterion to estimates on **fixed first-quadrant scales**. The two scales for a given direction d are exp(−id)(±a+i), with a = min(cos d, sin d)/2. The corresponding open convex domains overlap on a positive real interval, so holomorphic uniqueness pastes the two representatives. No estimate at zero angle is assumed. See [the derivation](../work/BRIDGE.md) and the exact hypotheses in `HasConeExpansion.upper`.
 
 [Reconstruction](O4/Sector/Reconstruction.lean) establishes a separate conditional theorem. For bounded modes and a self-adjoint continuum operator with a positive real-part bound, the prescribed residue weights and endpoint identities yield the sector-order absolute sum and the exact compressed scalar. The identification of this scalar with the independent physical observable still needs the Fourier trace.
+
+## Conditional reduction of the full statement
+
+[Projection](O4/Hankel/Projection.lean) proves `reconstruction_of_model`. Its conclusion has the original quantifiers, both original predicates, the norm series in the original order, and the complex equality with the separate bulk term. **It has additional premises.** A proof of the Atlas theorem must instantiate these premises.
+
+| Premise | Meaning |
+| --- | --- |
+| `hg` | Each edge of the proposed numerical array has the required uniform Gevrey estimates, physical analyticity and common initial germ. |
+| `hv` | For each B > 0, the Fourier realization satisfies `Model.Valid`, including a self-adjoint reflection, half-line isometry, orthogonal source of mass 1/2, a positive real-part bound, and the specified exponentially weighted modes. |
+| `hm` | An independent solution of the finite Bethe equation gives a boundary vector satisfying the reflection identity. Testing that vector against the source yields its energy. |
+| `he` | At every positive rapidity the proposed numerical entries agree with `Model.edge`, the dissipative inverse with the exact endpoint corrections. |
+
+The proof itself supplies the independent solution, the entire formal sequence, the prescribed sum of every finite sector, and the absolutely convergent sector regrouping. The true physical calculation of the data remains separate. See [the Lean check](audit/Reduction.lean) for the declarations and the definitions of `Model.Valid`, `Model.Matches` and `Model.edge`.
+
+```sh
+export LEAN_NUM_THREADS=1
+lake build O4.Borel.Angle O4.Hankel.Projection
+lake env lean audit/Reduction.lean
+```

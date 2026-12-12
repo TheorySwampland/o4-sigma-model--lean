@@ -1,0 +1,340 @@
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Angle.match_on_overlap : ∀ {U V : Set ℂ} {f g : ℂ → ℂ},
+  IsOpen U →
+    IsOpen V →
+      IsPreconnected (U ∩ V) →
+        DifferentiableOn ℂ f U →
+          DifferentiableOn ℂ g V →
+            ∀ {d : ℝ}, 0 < d → (∀ t ∈ Set.Ioo 0 d, ↑t ∈ U ∩ V ∧ f ↑t = g ↑t) → Set.EqOn f g (U ∩ V)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Angle.match_on_overlap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Angle.glue : ∀ {U V : Set ℂ} {f g : ℂ → ℂ} {c : ℕ → ℂ},
+  IsOpen U →
+    IsOpen V →
+      DifferentiableOn ℂ f U →
+        DifferentiableOn ℂ g V →
+          Asymptotics.HasUniformGevrey1On U f c →
+            Asymptotics.HasUniformGevrey1On V g c →
+              Set.EqOn f g (U ∩ V) →
+                ∃ h,
+                  Set.EqOn h f U ∧
+                    Set.EqOn h g V ∧ DifferentiableOn ℂ h (U ∪ V) ∧ Asymptotics.HasUniformGevrey1On (U ∪ V) h c
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Angle.glue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Angle.two_scales : ∀ {θ : ℝ},
+  θ ∈ Set.Ioo 0 (Real.pi / 2) →
+    ∃ z w,
+      ∃ η > 0,
+        0 < z.re ∧
+          η < z.im ∧
+            0 < w.re ∧
+              η < w.im ∧
+                ∀ (r s : ℝ),
+                  0 < r →
+                    0 < s →
+                      Asymptotics.borelDisc θ (Min.min r s) ⊆
+                        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Angle.cone z η r ∪
+                          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Angle.cone w η s
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Angle.two_scales' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasConeExpansion.upper : ∀ {F : PowerSeries ℂ} {s : ℝ → ℂ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasConeExpansion F s →
+    AnalyticOnNhd ℝ s ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalInterval →
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasUpperGevrey F s
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasConeExpansion.upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.entries_bound : ∀
+  (L :
+    ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Channel →L[ℂ]
+      ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Channel),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.TransferBound
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.entries L) 1 (‖L‖ ^ 2)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.entries_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.physical_sum_of_solution : ∀ {A : ℕ → ℕ → ℂ} {B M q : ℝ}
+  {y : ℕ → ℂ},
+  0 < B →
+    (∀ (i j : ℕ), ‖A i j‖ ≤ M) →
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.TransferBound
+          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.interaction A
+            (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B))
+          1 q →
+        q < 1 →
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.IsSolution
+              (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.interaction A
+                (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B))
+              (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.outgoing A
+                (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B))
+              y →
+            (Summable fun j => ‖y j‖ ^ 2) →
+              (Summable fun n =>
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B ^ (2 * n) *
+                    ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector A n‖) ∧
+                (Summable fun j =>
+                    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.incoming A
+                        (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B) j *
+                      y j) ∧
+                  ∑' (n : ℕ),
+                      ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) ^ (2 * n) *
+                        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector A n =
+                    2 * A 0 0 +
+                      2 * Complex.I *
+                        ∑' (j : ℕ),
+                          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.incoming A
+                              (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B) j *
+                            y j
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.physical_sum_of_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.evalSector_flip : ∀ (A : ℕ → ℕ → ℂ) (n : ℕ),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector (flip A) n =
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector A n
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.evalSector_flip' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.eliminate : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {A : H →L[ℂ] H}
+  {V : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Channel →L[ℂ] H}
+  {d : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Channel} {g W : H} {δ : ℝ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.HasGap A δ →
+    W = g + Complex.I • V d →
+      have R := Ring.inverse (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.dissipative A V);
+      have x := (Ring.inverse A) W;
+      have y := d - (ContinuousLinearMap.adjoint V) x;
+      x = R g + Complex.I • R (V y) ∧
+        y + Complex.I • (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.transfer A V) y =
+          d - (ContinuousLinearMap.adjoint V) (R g)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.eliminate' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.reconstruction : ∀ {H : Type u_1}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {A : H →L[ℂ] H}
+  {V : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Channel →L[ℂ] H}
+  {d : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Channel} {e : ℕ → H} {g W : H} {f : H →L[ℂ] ℂ}
+  {C J : ℂ} {B δ E : ℝ},
+  0 < B →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.HasGap A δ →
+      IsSelfAdjoint A →
+        (∀ (j : ℕ), ‖e j‖ ≤ E) →
+          (∀ (j : ℕ),
+              V (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.unitVector j) =
+                ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B j • e j) →
+            (∀ (j : ℕ),
+                ↑d j =
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B j *
+                    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.poleValue j) →
+              W = g + Complex.I • V d →
+                (∀ (x : H), Inner.inner ℂ W x = f x + Complex.I * Inner.inner ℂ d ((ContinuousLinearMap.adjoint V) x)) →
+                  J =
+                      C + Complex.I * Inner.inner ℂ d d -
+                        Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) →
+                    have F :=
+                      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.hankelEntry
+                        (Ring.inverse (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.dissipative A V)) e g f
+                        C;
+                    (Summable fun n =>
+                        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B ^ (2 * n) *
+                          ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector F n‖) ∧
+                      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.compressed A W J =
+                        -2 * Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) +
+                          ∑' (n : ℕ),
+                            ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) ^ (2 * n) *
+                              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector F n
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.block_selfAdjoint : ∀ {H : Type u_1} {K : Type u_2}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+  [inst_3 : NormedAddCommGroup K] [inst_4 : InnerProductSpace ℂ K] [inst_5 : CompleteSpace K] {J : K →L[ℂ] K}
+  (N : H →L[ℂ] K), IsSelfAdjoint J → IsSelfAdjoint (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.block N J)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.block_selfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.projected_equation : ∀ {H : Type u_1} {K : Type u_2}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+  [inst_3 : NormedAddCommGroup K] [inst_4 : InnerProductSpace ℂ K] [inst_5 : CompleteSpace K] {N : H →L[ℂ] K}
+  {J : K →L[ℂ] K} {p Y : K} {x : H},
+  (∀ (v : H), (ContinuousLinearMap.adjoint N) (N v) = v) →
+    (ContinuousLinearMap.adjoint N) p = 0 →
+      (ContinuousLinearMap.adjoint N) Y = 0 →
+        Y = p - N x + J (p - N x) →
+          (1 + ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.block N J) x =
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.forcing N J p
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.projected_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.projected_energy : ∀ {H : Type u_1} {K : Type u_2}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+  [inst_3 : NormedAddCommGroup K] [inst_4 : InnerProductSpace ℂ K] [inst_5 : CompleteSpace K] {N : H →L[ℂ] K}
+  {J : K →L[ℂ] K} {p Y : K} {x : H},
+  IsSelfAdjoint J →
+    (∀ (v : H), (ContinuousLinearMap.adjoint N) (N v) = v) →
+      (ContinuousLinearMap.adjoint N) p = 0 →
+        Inner.inner ℂ p p = 1 / 2 →
+          (ContinuousLinearMap.adjoint N) Y = 0 →
+            Y = p - N x + J (p - N x) →
+              IsUnit (1 + ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.block N J) →
+                2 * Inner.inner ℂ p Y =
+                  1 + 2 * Inner.inner ℂ p (J p) -
+                    2 *
+                      Inner.inner ℂ (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.forcing N J p)
+                        ((Ring.inverse (1 + ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.block N J))
+                          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.forcing N J p))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.projected_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+structure ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.{u_1, u_2} {H : Type u_1} {K : Type u_2}
+  [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+  [CompleteSpace K] (D : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model H K) (B : ℝ) : Prop
+number of parameters: 10
+fields:
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.reflection : IsSelfAdjoint D.J
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.isometry : ∀ (x : H),
+      (ContinuousLinearMap.adjoint D.N) (D.N x) = x
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.orthogonal : (ContinuousLinearMap.adjoint D.N)
+        D.p =
+      0
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.mass : Inner.inner ℂ D.p D.p = 1 / 2
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.gap : ∃ δ,
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.HasGap D.A δ
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.bounded : ∃ E, ∀ (j : ℕ), ‖D.e j‖ ≤ E
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.synthesis : ∀ (j : ℕ),
+      D.V (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.unitVector j) =
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B j • D.e j
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.pole : ∀ (j : ℕ),
+      ↑D.d j =
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B j *
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.poleValue j
+constructor:
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.mk.{u_1, u_2} {H : Type u_1} {K : Type u_2}
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K]
+    [CompleteSpace K] {D : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model H K} {B : ℝ}
+    (reflection : IsSelfAdjoint D.J) (isometry : ∀ (x : H), (ContinuousLinearMap.adjoint D.N) (D.N x) = x)
+    (orthogonal : (ContinuousLinearMap.adjoint D.N) D.p = 0) (mass : Inner.inner ℂ D.p D.p = 1 / 2)
+    (gap : ∃ δ, ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.HasGap D.A δ)
+    (bounded : ∃ E, ∀ (j : ℕ), ‖D.e j‖ ≤ E)
+    (synthesis :
+      ∀ (j : ℕ),
+        D.V (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.unitVector j) =
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B j • D.e j)
+    (pole :
+      ∀ (j : ℕ),
+        ↑D.d j =
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B j *
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.poleValue j) :
+    D.Valid B
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Matches.{u_1, u_2} : {H : Type u_1} →
+  {K : Type u_2} →
+    [inst : NormedAddCommGroup H] →
+      [inst_1 : InnerProductSpace ℂ H] →
+        [inst_2 : CompleteSpace H] →
+          [inst_3 : NormedAddCommGroup K] →
+            [inst_4 : InnerProductSpace ℂ K] →
+              [inst_5 : CompleteSpace K] →
+                ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model H K →
+                  {B : ℝ} → ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B → Prop :=
+fun {H} {K} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup K]
+    [InnerProductSpace ℂ K] [CompleteSpace K] D {B} χ =>
+  ∃ Y x,
+    (ContinuousLinearMap.adjoint D.N) Y = 0 ∧
+      Y = D.p - D.N x + D.J (D.p - D.N x) ∧
+        ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) = 2 * Inner.inner ℂ D.p Y
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.edge.{u_1, u_2} : {H : Type u_1} →
+  {K : Type u_2} →
+    [inst : NormedAddCommGroup H] →
+      [inst_1 : InnerProductSpace ℂ H] →
+        [inst_2 : CompleteSpace H] →
+          [inst_3 : NormedAddCommGroup K] →
+            [inst_4 : InnerProductSpace ℂ K] →
+              [inst_5 : CompleteSpace K] →
+                ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model H K → ℝ → ℕ → ℕ → ℂ :=
+fun {H} {K} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] [NormedAddCommGroup K]
+    [InnerProductSpace ℂ K] [CompleteSpace K] D B =>
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.hankelEntry
+    (Ring.inverse (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.dissipative D.A D.V)) D.e
+    (D.source - Complex.I • D.V D.d)
+    ((innerSL ℂ) D.source - Complex.I • (innerSL ℂ) D.d ∘SL ContinuousLinearMap.adjoint D.V)
+    (D.direct - Complex.I * Inner.inner ℂ D.d D.d +
+      Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B))
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.series : ∀ {H : Type u_1} {K : Type u_2}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+  [inst_3 : NormedAddCommGroup K] [inst_4 : InnerProductSpace ℂ K] [inst_5 : CompleteSpace K]
+  {D : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model H K} {B : ℝ},
+  D.Valid B →
+    0 < B →
+      (Summable fun n =>
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B ^ (2 * n) *
+            ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector (D.edge B) n‖) ∧
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.compressed D.A D.source D.direct =
+          -2 * Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) +
+            ∑' (n : ℕ),
+              ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) ^ (2 * n) *
+                ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector (D.edge B) n
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.series' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.observed : ∀ {H : Type u_1} {K : Type u_2}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+  [inst_3 : NormedAddCommGroup K] [inst_4 : InnerProductSpace ℂ K] [inst_5 : CompleteSpace K]
+  {D : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model H K} {B : ℝ},
+  D.Valid B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      D.Matches χ →
+        ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) =
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.compressed D.A D.source D.direct
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model.Valid.observed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.reconstruction_of_model : ∀ {H : Type u_1} {K : Type u_2}
+  [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H]
+  [inst_3 : NormedAddCommGroup K] [inst_4 : InnerProductSpace ℂ K] [inst_5 : CompleteSpace K]
+  (D : ℝ → ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model H K) (F : ℕ → ℕ → ℝ → ℂ),
+  (∀ (a b : ℕ),
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasUpperGevrey
+        (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.basisEntry
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.basis a b)
+        (F a b)) →
+    (∀ (B : ℝ), 0 < B → (D B).Valid B) →
+      (∀ (B : ℝ),
+          0 < B →
+            ∀ (χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B),
+              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ → (D B).Matches χ) →
+        (∀ (B : ℝ),
+            0 < B → (fun i j => F i j (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.coupling B)) = (D B).edge B) →
+          ∃ p s,
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsPerturbativeBasis p ∧
+              (∀ (n : ℕ),
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum
+                    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.sector p n) (s n)) ∧
+                ∀ (B : ℝ),
+                  0 < B →
+                    ∃ χ,
+                      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ ∧
+                        (Summable fun n =>
+                            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B ^ (2 * n) *
+                              ‖s n (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.coupling B)‖) ∧
+                          ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) =
+                            -2 * Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) +
+                              ∑' (n : ℕ),
+                                ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) ^ (2 * n) *
+                                  s n (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.coupling B)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.reconstruction_of_model' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.continuous_fourier : ∀ {E : Type u_1} {F : Type u_2}
+  [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : FiniteDimensional ℝ E]
+  [inst_3 : MeasurableSpace E] [inst_4 : BorelSpace E] [inst_5 : NormedAddCommGroup F] [inst_6 : InnerProductSpace ℂ F]
+  {f : E → F}, MeasureTheory.Integrable f MeasureTheory.MeasureSpace.volume → Continuous (FourierTransform.fourier f)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.continuous_fourier' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.lp_norm_sq_eq_integral : ∀ {F : Type u_1}
+  [inst : NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F] {α : Type u_2} [inst_3 : MeasurableSpace α]
+  {μ : MeasureTheory.Measure α} (g : ↥(MeasureTheory.Lp F 2 μ)), ‖g‖ ^ 2 = ∫ (x : α), ‖↑↑g x‖ ^ 2 ∂μ
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.lp_norm_sq_eq_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

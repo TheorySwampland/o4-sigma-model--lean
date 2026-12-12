@@ -2,6 +2,15 @@
 
 整题尚未证明。按仓内 Alpha 流程建立独立项目，原声明与原稿见[输入](../input/README.md)，查重见[上游](UPSTREAM.md)。
 
+## 当前结论
+
+* [无条件结果](MAP.md)包括指定加权基底的全部阶存在唯一、所有正快度上独立 Bethe 密度的存在唯一、逐个有序分拆扇区的导数 Borel 芽收敛。其余单项见[编译表](check/Build.tsv)与类型实录。
+* [上侧和条件](../output/O4/Borel/Upper.lean)、[两尺度拼合](../output/O4/Borel/Angle.lean)、[全阶扇区汇总](../output/O4/Sector/Reconstruction.lean)和[全题条件归约](../output/O4/Hankel/Projection.lean)已分别编译。归约的额外前提为真实算子数据的有效性、独立 Bethe 边值、物理边的表示和解析估计。
+* [拟议的完整源码](../draft/Solution.lean)仍有未通过核验的传递依赖。只读命令 `uv run --no-project draft/tree.py` 列出尚在草稿区的依赖路径，按导入顺序排列。未通过整题 Comparator。不可将文字比对或条件归约列为整题验收。
+* 现行调度遵循 03:50 UTC 降优先指令，详见 [接续导航](../draft/README.md)。旧的三队列说明仅作历史记录。
+
+## 02:56 UTC
+
 | UTC | 本批新增自写 Lean | 实际构建 | 待办 |
 | --- | ---: | --- | --- |
 | 2026-12-12 02:56 | 0 | 原样 Definition 128 行，单目标 Lake 构建成功，耗时约 31 秒 | 上游移植、实质证明及核验 |
@@ -57,3 +66,13 @@
 ## 04:23 UTC
 
 [O4.Borel.Angle](../output/O4/Borel/Angle.lean) 的 218 行已独立验收，先前两尺度覆盖的数学补证现已落实为 `Angle.two_scales`、`Angle.match_on_overlap` 和 `HasConeExpansion.upper`。第一次检查发现三处接口错误，修正后的单项复核含等待约 102 秒，未报告警告。当前仅角域与拼接定理通过，达到每个固定尺度的 Gevrey 估计仍需核验。累计 O4 约 5,451 行。
+
+## 04:30 UTC
+
+新增 205 行 [Hankel.Projection](../output/O4/Hankel/Projection.lean)。修正一次向函数参数内部改写等式的错误后，单项复编成功，含等待约 258 秒。 `reconstruction_of_model` 已通过 Lean。它以 `hg`、`hv`、`hm`、`he` 四项假设归约原题，结论部分再次和归档原声明逐字核对。实际物理实例处于草稿区，不能据此称原题已证。
+
+核对历史编译时发现 Plancherel 的一行 `omit` 编辑会改变 `lp_norm_sq_eq_integral` 的隐式参数。为同现有下游签名一致，已还原初检接口，保留一条未使用 section 参数的 linter 提示。此项回退 1 行后 O4 目录总计 5,655 行。
+
+## 04:33 UTC
+
+原 Plancherel 签名单项复核通过，保留预期的 section 参数提示。合并[归约核验](check/Reduction.txt)覆盖两尺度拼合、条件重构、投影、模型定义及 Fourier 兼容性。17 条传递公理均为标准三项。四份实录共 70 个不同的声明，程序重新解析了声明名与公理表。此时[编译表](check/Build.tsv)中的 66 个正式项目模块均有成功记录，源码和当前 olean 的生成先后一致。这里记录的是逐项增量，未执行整库重放。

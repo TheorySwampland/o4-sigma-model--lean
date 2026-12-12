@@ -23,3 +23,7 @@ The comparison with TauCeti HEAD `e0c9948c` found extra dilation and derivative 
 * [Convolution](../../output/O4/Bethe/Convolution.lean) zero-extends the density, computes the untruncated full-line convolution and identifies it pointwise with the inverse transform of $m\widehat χ$.
 * [Gap](../../output/O4/Bethe/Gap.lean) bounds $|\widehat χ(ξ)|^2$ by $2B\|χ\|_2^2$ and chooses $δ=1/(8B)$. The interval $[-δ,δ]$ has at most half the transform mass. Therefore the squared norm of the output is at most $(1+m(δ)^2)\|χ\|_2^2/2$, strictly below the input's for nonzero $χ$. This bound is pointwise in $B$.
 * [Density](../../output/O4/Bethe/Density.lean) restricts the output to the physical interval and applies `isUnit_one_sub_of_norm_lt_one`. Invertibility yields a unique solution for every real square-integrable source. The $\cosh$ specialization is the Atlas density.
+
+### Section variable
+
+The first module check at 03:01:32 UTC retained the implicit section instance of `CompleteSpace F` for `lp_norm_sq_eq_integral`. The linter reported that the isolated proof did not need completeness. A later edit inserted `omit` but had not been compiled with its dependents. The source has been returned to the previously checked signature to keep all uses in downstream modules consistent during incremental verification. Every application in the physical problem has complex scalars. A section-variable linter warning is expected at this declaration.

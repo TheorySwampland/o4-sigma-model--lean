@@ -66,7 +66,6 @@ theorem coeFn_fourier_toLp (hf : Integrable f) (hf₂ : MemLp f 2) :
 theorem memLp_fourier_two (hf : Integrable f) (hf₂ : MemLp f 2) : MemLp (𝓕 f) 2 :=
   (Lp.memLp _).ae_eq (coeFn_fourier_toLp hf hf₂)
 
-omit [CompleteSpace F] in
 theorem lp_norm_sq_eq_integral {α : Type*} [MeasurableSpace α] {μ : Measure α}
     (g : Lp F 2 μ) : ‖g‖ ^ 2 = ∫ x, ‖g x‖ ^ 2 ∂μ := by
   have hre : ‖g‖ ^ 2 = RCLike.re ⟪g, g⟫ := (inner_self_eq_norm_sq (𝕜 := ℂ) g).symm
