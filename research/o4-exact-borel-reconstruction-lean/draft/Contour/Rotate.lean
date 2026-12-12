@@ -140,7 +140,7 @@ theorem radial_of_decay {a b C : ℝ} {f : ℂ → ℂ} (hab : a ≤ b) (hc : 0 
     have hco : ContinuousOn (along f θ) (Ioi 0) := by
       intro r hr
       exact (continuousAt_const.mul ((hf θ hθ r hr).continuousAt.comp
-        (continuous_const.mul Complex.continuous_ofReal).continuousAt)).continuousWithinAt
+        (f := ray θ) (x := r) (by unfold ray; fun_prop))).continuousWithinAt
     refine (integrable_inv_one_add_sq.integrableOn.const_mul C).mono'
       (hco.aestronglyMeasurable measurableSet_Ioi) ?_
     filter_upwards [ae_restrict_mem measurableSet_Ioi] with r hr

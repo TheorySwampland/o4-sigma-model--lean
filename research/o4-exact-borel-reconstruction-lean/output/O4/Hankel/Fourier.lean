@@ -50,8 +50,10 @@ def inclusion : HalfLine →ₗᵢ[ℂ] Frequency where
     apply Lp.ext
     refine (extend_ae (f + g)).trans ?_
     refine ((ae_eq_restrict_iff_indicator_ae_eq measurableSet_Ioi).mp (Lp.coeFn_add f g)).trans ?_
+    change _ =ᵐ[volume] ⇑(extend f + extend g)
     filter_upwards [Lp.coeFn_add (extend f) (extend g), extend_ae f, extend_ae g] with t he hf hg
-    by_cases ht : t ∈ Ioi (0 : ℝ) <;> simp [he, ht, hf, hg]
+    rw [he, Pi.add_apply, hf, hg]
+    by_cases ht : t ∈ Ioi (0 : ℝ) <;> simp [ht]
   map_smul' c f := by
     apply Lp.ext
     refine (extend_ae (c • f)).trans ?_
@@ -144,7 +146,7 @@ theorem N_of_hardy {F : ℂ → ℂ} (hF : IsInHalfPlaneHardy F) :
   rw [N_apply, extend_toLp]
   filter_upwards [hq.ae hbdry] with ξ h
   change F (I * (angular ξ : ℂ)) = halfPlaneLaplaceExt σ (I * (angular ξ : ℂ)) at h
-  rw [h, halfPlaneLaplaceExt_imagAxisParam, halfPlaneLaplaceBoundary, dif_pos hσ,
+  rw [h, halfPlaneLaplaceExt_imagAxisParam, halfPlaneLaplaceBoundary, dite_eq_left hσ,
     angular, mul_div_cancel_left₀ _ Real.two_pi_pos.ne']
 
 /-- A decaying test vector. These vectors form a total set. -/
@@ -176,7 +178,7 @@ theorem test_gram {a b : ℝ} (ha : 0 < a) (hb : 0 < b) :
       ring
     _ = _ := by
       rw [integral_exp_mul_complex_Ioi h 0]
-      simp [one_div]
+      rw [ofReal_zero, mul_zero, exp_zero, neg_div_neg_eq, one_div]
 
 theorem test_ext {x y : HalfLine} (h : ∀ a : ℝ, ∀ ha : 0 < a,
     ⟪test ha, x⟫_ℂ = ⟪test ha, y⟫_ℂ) : x = y := by

@@ -26,7 +26,7 @@ def phase (t : ℝ) : ℂ := I * gammaRatio ((t : ℂ) * I)
 theorem phase_continuous : Continuous phase := by
   refine continuous_iff_continuousAt.mpr fun t ↦ continuousAt_const.mul ?_
   exact (analyticAt_gammaRatio_strip (z := (t : ℂ)*I) (by simp) (by simp)).continuousAt.comp
-    (Complex.continuous_ofReal.continuousAt.mul continuousAt_const)
+    (f := fun u : ℝ ↦ (u : ℂ) * I) (x := t) (by fun_prop)
 
 theorem norm_phase (t : ℝ) : ‖phase t‖ = 1 := by
   rw [phase, norm_mul, Complex.norm_I, norm_gammaRatio_imaginary, one_mul]
@@ -36,10 +36,10 @@ def side (t : ℝ) : ℂ :=
 
 theorem side_eq (t : ℝ) : side t = whGMinus t / whGPlus t := by
   rcases lt_trichotomy 0 t with ht|rfl|ht
-  · rw [side, if_pos ht, phase, ← whGPlus_div_whGMinus_pos ht,
+  · rw [side, ite_eq_left ht, phase, ← whGPlus_div_whGMinus_pos ht,
       map_div₀, whGMinus_real, conj_conj]
   · simp [side, whGMinus, whGPlus, zero_cpow (by norm_num : -(1 : ℂ) / 2 ≠ 0)]
-  · rw [side, if_neg ht.not_gt, if_pos ht, phase, ← whGPlus_div_whGMinus_pos (neg_pos.mpr ht)]
+  · rw [side, ite_eq_right ht.not_gt, ite_eq_left ht, phase, ← whGPlus_div_whGMinus_pos (neg_pos.mpr ht)]
     simp only [whGMinus, ofReal_neg, neg_neg]
 
 theorem side_neg (t : ℝ) : side (-t) = conj (side t) := by
@@ -61,7 +61,7 @@ def shift (B t : ℝ) : ℂ := exp (2 * I * (t : ℂ) * B)
 
 theorem shift_neg (B t : ℝ) : shift B (-t) = conj (shift B t) := by
   rw [shift, shift, ← exp_conj]
-  simp <;> ring_nf
+  simp [map_ofNat] <;> ring_nf
 
 theorem shift_norm (B t : ℝ) : ‖shift B t‖ = 1 := by simp [shift, Complex.norm_exp]
 
@@ -114,7 +114,7 @@ theorem weightedReflection_selfAdjoint {m : ℝ → ℂ} (hm : MemLp m ∞ volum
     weightedReflection_apply hm g] with ξ h₁ h₂
   change weightedReflection hm f (-ξ) = m (-ξ) * f (- -ξ) at h₁
   rw [h₁, neg_neg, h₂, hs, RCLike.inner_apply, RCLike.inner_apply]
-  simp only [Complex.star_def, map_mul, conj_conj]
+  simp only [map_mul, conj_conj]
   ring
 
 def J (B : ℝ) := weightedReflection (symbol_mem B)
@@ -129,7 +129,7 @@ theorem J_apply (B : ℝ) (f : Frequency) : ∀ᵐ ξ : ℝ, J B f ξ =
     exp (2 * I * (angular ξ : ℂ) * B) *
       (whGMinus (angular ξ) / whGPlus (angular ξ)) * f (-ξ) := by
   filter_upwards [weightedReflection_apply (symbol_mem B) f] with ξ he
-  simpa only [symbol, shift, side_eq] using he
+  simpa only [J, symbol, shift, side_eq] using he
 
 theorem J_selfAdjoint (B : ℝ) : IsSelfAdjoint (J B) :=
   weightedReflection_selfAdjoint (symbol_mem B) (symbol_neg B)
@@ -138,7 +138,7 @@ theorem X_selfAdjoint (B : ℝ) : IsSelfAdjoint (X B) :=
   block_selfAdjoint N (J_selfAdjoint B)
 
 theorem J_contracts (B : ℝ) (f : Frequency) : ‖J B f‖ ≤ ‖f‖ := by
-  simpa using weightedReflection_bound (symbol_mem B) (symbol_bound B) f
+  simpa [J] using weightedReflection_bound (symbol_mem B) (symbol_bound B) f
 
 theorem X_contracts (B : ℝ) (f : HalfLine) : ‖X B f‖ ≤ ‖f‖ := by
   have hn : ‖N‖ ≤ 1 := N.opNorm_le_bound zero_le_one fun x ↦ by simp [N_norm]

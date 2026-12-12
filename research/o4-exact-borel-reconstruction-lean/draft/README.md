@@ -7,7 +7,7 @@
 * [Solution](Solution.lean) 连接固定物理射线、短正实段、一般角域、逐扇区求和与独立 Bethe 密度。目标声明文本与原题逐字核对。该源是拟议证明，尚未通过 Lean。
 * [Carleman](Carleman/README.md) 处理加权形式解、全阶系数、复缩放、解析性和 Gevrey 估计。[Borel](../output/O4/Borel/Angle.lean) 只用两条第一象限射线覆盖任一上侧相切圆盘。两域交集由短正实段唯一确定。
 * [Gamma](Gamma/STATUS.md) 处理上角扇区一致估计、虚轴相位、锥形轮廓与三个跃变。备选的 GammaRatio 移植不在主路径。
-* [Bethe](Bethe/Physical.md) 从独立密度导出外部方程，处理零频与半平面条件。[Hardy](Hardy/Trace.lean) 用经选取的 GDM Paley–Wiener 逆定理和本项目的 Fourier 识别把两个解析函数变为真实半轴向量。
+* [Bethe](Bethe/Physical.md) 从独立密度导出外部方程，处理零频与半平面条件。[Hardy](../output/O4/Hardy/Trace.lean) 用经选取的 GDM Paley–Wiener 逆定理和本项目的 Fourier 识别把两个解析函数变为真实半轴向量。
 * [Hankel](Hankel/README.md) 用指数测试函数把实频反射压缩为核的实部，并由虚轴相位证明定量正界。[补证](../work/BRIDGE.md)给出这部分所用等式与规范。
 * [Sector](Sector/STATUS.md) 给出耗散消去、按总阶的绝对收敛和实部核到原轮廓条目的转换。备选的紧性论证与 Bethe 端额外采样模块均不作为本次主路径依赖。
 

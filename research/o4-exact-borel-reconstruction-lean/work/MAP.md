@@ -91,3 +91,13 @@
 * `tail_decay`、`tail_fractional_moment` 使外源在零频有适用的 Hölder 界。 `regularQ_decay` 结合零频抵消去掉因子的平方根奇性。
 * `normalizedDensity_split` 覆盖所有实频率。 `physical_boundary_data` 给出两个右半平面 Hardy 代表和独立归一化 $E=2Y(1)$。
 * `physical_cauchy` 适用于整个开右半平面。 `physical_equation` 的未去极点形式限于 $\kappa\ne 1$。 `physical_observable` 在另一投影中直接给出 $(E-1)/2$，含绝对可积性。
+
+## Fourier projection
+
+这一段对应[半轴方程与投影的补证](BRIDGE.md)。[Hardy.Trace](../output/O4/Hardy/Trace.lean) 取 Google DeepMind 的右半平面逆 Paley–Wiener 定理，移植细节与本地唯一性证明见[出处](UPSTREAM.md#逆-paleywiener)。
+
+* [Hankel.Fourier](../output/O4/Hankel/Fourier.lean) 用 $\omega=2\pi\xi$。半轴等距嵌入 `N` 先作零延拓再取 Fourier 变换。 `N_of_hardy` 将右半平面函数的内值、边界迹绑定到同一向量。 `test_ext` 证明全体正指标指数函数分离向量。 `pole_mass`、`pole_eval` 固定源范数平方 $1/2$ 和参数 1 的配对。
+* [Hankel.Boundary](../output/O4/Hankel/Boundary.lean) 把延迟相位和上下因子商乘反射得到 `J`，在频率零定义乘子为零。由 `J_selfAdjoint`、`X_selfAdjoint` 和 `X_contracts` 得到自伴压缩及范数至多 1。
+* [Hankel.Match](../output/O4/Hankel/Match.lean) 从独立密度证明 `physical_trace` 和 `physical_projected`。此处不需要可逆性。写成逆算子形式的 `energy_compressed` 另有 `IsUnit (1 + X B)` 前提。
+
+[Frequency](check/Frequency.txt) 保留频率算子定义和 15 条定理的 Lean 类型与公理。

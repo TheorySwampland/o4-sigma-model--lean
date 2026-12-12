@@ -32,10 +32,14 @@ def inventory():
         line.split('\t')[:2] for line in usage.read_text().splitlines()
     )
     lines = ['module\tutc\tseconds_including_shared_wait\tchild_cpu_seconds\tlines\tcurrent_source_sha256\tstatus']
-    for file in sorted(project.glob('*/**/*.lean')):
+    files = []
+    for package in local:
+        files.extend((project/package).rglob('*.lean'))
+        root_file = project/(package+'.lean')
+        if root_file.is_file():
+            files.append(root_file)
+    for file in sorted(files):
         relative = file.relative_to(project)
-        if relative.parts[0] not in local:
-            continue
         module = '.'.join(relative.with_suffix('').parts)
         when,seconds = data.get(module,('-','-'))
         obj = (compiled/relative).with_suffix('.olean')

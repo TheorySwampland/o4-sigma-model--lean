@@ -2,8 +2,7 @@ module
 
 public import O4.Carleman.Cone
 public import O4.Sector.Matching
-public import O4.Hankel.Match
-public import O4.Hankel.Gap
+public import O4.Hankel.Energy
 public import O4.Hankel.Representation
 public import O4.Bethe.Density
 public import O4.Borel.Upper
@@ -69,7 +68,7 @@ theorem physicalSector_energy {B : ℝ} (hB : 0 < B)
   have ha := Hankel.X_gap hB
   obtain ⟨hs,he⟩ := Sector.fixed_reconstruction h hB ha (Hankel.X_selfAdjoint B)
   simp only [physicalSector, rapidity_coupling]
-  exact ⟨hs,(Hankel.energy_compressed hB hχ ha.isUnit).trans he⟩
+  exact ⟨hs,(Hankel.energy_exact hB hχ).trans he⟩
 
 /-- Concrete instantiation of the independent Hilbert reduction. -/
 def physicalModel (B : ℝ) : Hankel.Model Hankel.HalfLine Hankel.Frequency where

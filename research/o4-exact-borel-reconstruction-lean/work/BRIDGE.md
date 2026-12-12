@@ -24,7 +24,7 @@ p(\xi)=(1-i\omega)^{-1},\qquad
 $$
 在零频给 $J_B$ 的乘子赋零，不影响 $L^2$ 作用。实频共轭对称给出自伴性。记 $X=N^*J_BN$、$W=N^*J_Bp$、$j=\langle p,J_Bp\rangle$，内积第一槽共轭线性。
 
-取 $e_a(s)=e^{-as}$，$a>0$。其线性张成稠密。若 $x$ 与之全正交，则右半平面解析的 Laplace 变换在正实轴上恒零。解析唯一性给出整条垂直线 $1+i\omega$ 上为零。由 Plancherel 可知 $e^{-s}x(s)$ 的零延拓为零。这个论证也用于 [Hardy 逆定理的移植](../draft/Hardy/Trace.lean)，无需额外的矩确定性库。
+取 $e_a(s)=e^{-as}$，$a>0$。其线性张成稠密。若 $x$ 与之全正交，则右半平面解析的 Laplace 变换在正实轴上恒零。解析唯一性给出整条垂直线 $1+i\omega$ 上为零。由 Plancherel 可知 $e^{-s}x(s)$ 的零延拓为零。这个论证也用于 [Hardy 逆定理的移植](../output/O4/Hardy/Trace.lean)，无需额外的矩确定性库。
 
 对任意两个探针 $u,v$，各自取 $p$ 或 $Ne_a$，分别配有理函数 $r_p(z)=1/(1-z)$ 或 $r_a(z)=1/(a+z)$。由于 $G_+(t)/G_-(t)=iR(it)$ 对 $t>0$ 成立，负频半线换元后有
 $$
@@ -61,7 +61,7 @@ $$
 
 ## 投影与独立能量
 
-根据 [Bethe 的半平面推导](../draft/Bethe/Physical.md)，把去掉源极点后的负正则部分记作 $U$，把归一化密度变换记作 $Y$。需要由有限区间方程证明二者在右半平面的 Hardy 条件。令 $Nx=U(i\omega)$，$\mathcal Y=Y(-i\omega)$。Paley–Wiener 与互补半轴支撑给
+根据 [Bethe 的半平面推导](../draft/Bethe/Physical.md)，把去掉源极点后的负正则部分记作 $U$，把归一化密度变换记作 $Y$。[Bethe.Boundary](../output/O4/Bethe/Boundary.lean) 已从有限区间方程证明二者在右半平面的 Hardy 条件。令 $Nx=U(i\omega)$，$\mathcal Y=Y(-i\omega)$。Paley–Wiener 与互补半轴支撑给
 $$
 N^*\mathcal Y=N^*p=0,\qquad
 \mathcal Y=(p-Nx)+J_B(p-Nx),\qquad

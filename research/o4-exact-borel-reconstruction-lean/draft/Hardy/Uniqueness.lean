@@ -35,8 +35,9 @@ theorem ae_eq_zero_Ioi_of_forall_halfPlaneLaplace_eq_zero {σ : ℝ → ℂ}
     rw [hz] at this
     exact this.trans (Lp.coeFn_zero ℂ 2 volume).symm
   have hzero' : hmem.toLp (dampedSlice σ 1) = 0 := by
-    rw [← FourierPair.fourierInv_fourier_eq (hmem.toLp (dampedSlice σ 1)), hzero]
-    simp
+    apply (Lp.fourierTransformₗᵢ ℝ ℂ).injective
+    rw [map_zero]
+    exact hzero
   have hd : dampedSlice σ 1 =ᵐ[volume] (0 : ℝ → ℂ) := by
     have h := hmem.coeFn_toLp
     rw [hzero'] at h

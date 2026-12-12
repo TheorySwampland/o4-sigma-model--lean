@@ -127,3 +127,12 @@ lake env lean audit/Growth.lean
 lake build O4.Bethe.Boundary
 lake env lean audit/Physical.lean
 ```
+
+## Half-line projection
+
+[Hardy.Trace](O4/Hardy/Trace.lean) adapts the converse Paley–Wiener theorem from PaperLib. The local uniqueness argument applies the Fourier isometry on a vertical line in the right half-plane. [Hankel.Fourier](O4/Hankel/Fourier.lean) embeds the half-line by zero extension and Fourier transformation. [Hankel.Boundary](O4/Hankel/Boundary.lean) constructs the shifted reflection and its compression. [Hankel.Match](O4/Hankel/Match.lean) projects the actual Bethe functions. The projected equation and the pairing formula follow from the density equation at every positive rapidity. The inverse formula in this module takes invertibility as a hypothesis.
+
+```sh
+lake build O4.Hankel.Match
+lake env lean audit/Frequency.lean
+```

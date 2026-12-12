@@ -1,0 +1,174 @@
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.HalfLine →L[ℂ]
+  ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Frequency :=
+↑↑(MeasureTheory.Lp.fourierTransformₗᵢ ℝ ℂ) ∘SL
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.inclusion.toContinuousLinearMap
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Frequency :=
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.reflect
+  (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.test
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole._proof_1))
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.symbol : ℝ → ℝ → ℂ :=
+fun B ξ =>
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.shift B
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.angular ξ) *
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.side
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.angular ξ)
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X : ℝ →
+  ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.HalfLine →L[ℂ]
+    ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.HalfLine :=
+fun B =>
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.block
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.J B)
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.W : ℝ →
+  ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.HalfLine :=
+fun B =>
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.forcing
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.J B)
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.direct : ℝ → ℂ :=
+fun B =>
+  Inner.inner ℂ ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole
+    ((ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.J B)
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole)
+@Complex.ae_eq_zero_Ioi_of_forall_halfPlaneLaplace_eq_zero : ∀ {σ : ℝ → ℂ},
+  MeasureTheory.MemLp σ 2 (MeasureTheory.MeasureSpace.volume.restrict (Set.Ioi 0)) →
+    (∀ (w : ℝ), 0 < w → Complex.halfPlaneLaplace σ ↑w = 0) →
+      σ =ᵐ[MeasureTheory.MeasureSpace.volume.restrict (Set.Ioi 0)] 0
+'Complex.ae_eq_zero_Ioi_of_forall_halfPlaneLaplace_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Complex.paleyWiener_converse : ∀ {F : ℂ → ℂ},
+  Complex.IsInHalfPlaneHardy F →
+    ∃ σ,
+      MeasureTheory.MemLp σ 2 (MeasureTheory.MeasureSpace.volume.restrict (Set.Ioi 0)) ∧
+        (∀ z ∈ Complex.openRightHalfPlane, F z = Complex.halfPlaneLaplace σ z) ∧
+          Complex.halfPlaneHardyNormSq F = ∫ (t : ℝ) in Set.Ioi 0, ‖σ t‖ ^ 2 ∧
+            (∀ᵐ (y : ℝ), F (Complex.I * ↑y) = Complex.halfPlaneLaplaceExt σ (Complex.I * ↑y)) ∧
+              ∀ (μ : ℝ → ℂ),
+                MeasureTheory.MemLp μ 2 (MeasureTheory.MeasureSpace.volume.restrict (Set.Ioi 0)) →
+                  (∀ z ∈ Complex.openRightHalfPlane, F z = Complex.halfPlaneLaplace μ z) →
+                    μ =ᵐ[MeasureTheory.MeasureSpace.volume.restrict (Set.Ioi 0)] σ
+'Complex.paleyWiener_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N_inner : ∀
+  (f g : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.HalfLine),
+  Inner.inner ℂ (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N f)
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N g) =
+    Inner.inner ℂ f g
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N_inner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N_orthogonal : ∀
+  (x : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.HalfLine),
+  (ContinuousLinearMap.adjoint ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N)
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.reflect
+        (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N x)) =
+    0
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N_orthogonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N_of_hardy : ∀ {F : ℂ → ℂ},
+  Complex.IsInHalfPlaneHardy F →
+    ∃ x,
+      (∀ z ∈ Complex.openRightHalfPlane, F z = Complex.halfPlaneLaplace (↑↑x) z) ∧
+        ∀ᵐ (ξ : ℝ),
+          ↑↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N x) ξ =
+            F (Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.angular ξ))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N_of_hardy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.test_ext : ∀
+  {x y : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.HalfLine},
+  (∀ (a : ℝ) (ha : 0 < a),
+      Inner.inner ℂ (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.test ha) x =
+        Inner.inner ℂ (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.test ha) y) →
+    x = y
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.test_ext' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N_test : ∀ {a : ℝ} (ha : 0 < a),
+  ∀ᵐ (ξ : ℝ),
+    ↑↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N
+              (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.test ha))
+        ξ =
+      (↑a + Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.angular ξ))⁻¹
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N_test' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole_mass : Inner.inner ℂ
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole =
+  1 / 2
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole_mass' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole_eval : ∀
+  (y : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.HalfLine),
+  Inner.inner ℂ ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.reflect
+        (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N y)) =
+    Complex.halfPlaneLaplace (↑↑y) 1
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole_eval' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.J_selfAdjoint : ∀ (B : ℝ),
+  IsSelfAdjoint (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.J B)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.J_selfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X_selfAdjoint : ∀ (B : ℝ),
+  IsSelfAdjoint (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X B)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X_selfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X_contracts : ∀ (B : ℝ)
+  (f : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.HalfLine),
+  ‖(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X B) f‖ ≤ ‖f‖
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X_contracts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.physical_trace : ∀ {B : ℝ}
+  {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+  0 < B →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+      ∃ x y,
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.reflect
+              (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N y) =
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole -
+                ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N x +
+              (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.J B)
+                (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole -
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N x) ∧
+          ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) =
+            2 *
+              Inner.inner ℂ ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole
+                (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.reflect
+                  (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N y))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.physical_trace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.physical_projected : ∀ {B : ℝ}
+  {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+  0 < B →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+      ∃ x,
+        (1 + ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X B) x =
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.W B ∧
+          ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) =
+            1 + 2 * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.direct B -
+              2 * Inner.inner ℂ (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.W B) x
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.physical_projected' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.energy_compressed : ∀ {B : ℝ}
+  {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+  0 < B →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+      IsUnit (1 + ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X B) →
+        ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) =
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.compressed
+            (1 + ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X B)
+            (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.W B)
+            (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.direct B)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.energy_compressed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

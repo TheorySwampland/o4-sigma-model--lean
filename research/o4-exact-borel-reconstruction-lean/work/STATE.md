@@ -43,7 +43,7 @@
 
 自 03:50 UTC 起按 Owner 降优先指令，四个子端停止发起编译。核对单元锁、子进程和共享锁持有者后，仅撤回本端未启动的旧请求。03:51:34 的退出码 −15 对应等待旧锁的包装进程，AnalyticLp 没有启动 Lean。未打断运行中的核验。现在仅由主端提交确需短验收的单个命令，前缀见 [queue.py](../draft/queue.py) 中的 `ising.lock` 与 `nice -n 12`。全编与整套重放暂缓。旧时段累计经过时间含锁等待，11:55 UTC+8 的共享周额度 46%，仅用于停机条件。
 
-[Bethe 后续](../draft/Bethe/Physical.md)与[Gamma 后续](../draft/Gamma/STATUS.md)单独列出已验证和待验证范围。后续所需的 [SectorBounds](../output/TauCeti/Analysis/Complex/SectorBounds.lean) 保留在草稿区。上游半平面逆定理的[移植](../draft/Hardy/Trace.lean)也在草稿区。使用指数衰减的垂直切片与 Fourier 唯一性代替矩的确定性证明，目前未验收。
+[Bethe 后续](../draft/Bethe/Physical.md)与[Gamma 后续](../draft/Gamma/STATUS.md)单独列出已验证和待验证范围。后续所需的 [SectorBounds](../output/TauCeti/Analysis/Complex/SectorBounds.lean) 保留在草稿区。上游半平面逆定理的[移植](../output/O4/Hardy/Trace.lean)也在草稿区。使用指数衰减的垂直切片与 Fourier 唯一性代替矩的确定性证明，目前未验收。
 
 ## 04:14 UTC
 
@@ -104,3 +104,15 @@
 [Bethe.Physical](../output/O4/Bethe/Physical.lean) 592 行与 [Bethe.Boundary](../output/O4/Bethe/Boundary.lean) 115 行通过，无诊断。成功单项含队列约 40、48 秒，CPU 约 3.43、1.41 秒。O4 目录共 8,220 行，其中 Bethe 2,457 行。[13 条核验](check/Physical.txt)含排队约 41 秒，CPU 2.264 秒，传递公理仅有 `propext`、`Classical.choice`、`Quot.sound`。全题依赖图在本节点尚余 33 份待验源码，含 Solution。
 
 对任意正 B 和任意题定密度，实轴分解在零频亦成立。证明了两个 Hardy 代表、去极点的 Cauchy 投影方程与独立能量在参数 1 的积分等式。下一步把这些真实边值转成半轴投影。未将等式的扇区展开作为前提。旁支 Endpoint 和 Sample 不在主依赖图中。
+
+## 04:54 UTC
+
+[Hardy.Trace](../output/O4/Hardy/Trace.lean) 807 行含 GDM 移植及本地唯一性证明，[Hankel.Fourier](../output/O4/Hankel/Fourier.lean) 222 行。修正 Fourier 同构单射的类型推断、零延拓加法代表及指数积分后分别编译通过，无诊断，含排队约 39、21 秒，CPU 为 6.000、3.539 秒。移植范围见[上游](UPSTREAM.md#逆-paleywiener)，本批行数未全算为自写。
+
+`N_of_hardy` 以同一半轴向量给出内点取值与边界迹。 `N_isometry`、`N_orthogonal`、`test_ext`、`pole_mass`、`pole_eval` 分别给出等距性、反射正交、指数测试的分离性、源质量和源测试值。尚需把实际频率乘子接到该等距嵌入。
+
+## 04:57 UTC
+
+[Hankel.Boundary](../output/O4/Hankel/Boundary.lean) 150 行、[Hankel.Match](../output/O4/Hankel/Match.lean) 69 行已通过。含队列约 36、39 秒，CPU 2.414、2.101 秒。Boundary 第 64 行有一处化简后不再需要环正规化的提示。O4 目录累计 9,468 行，含刚移植的 Hardy 段。[15 条核验](check/Frequency.txt)含等待 32 秒，CPU 1.774 秒。累计 124 项声明的传递公理仅见标准三项。
+
+[当前归约](../output/O4/Hankel/Projection.lean) 的真实边值前提已由 `physical_trace` 给出。 `physical_projected` 从所有正 B 的题定密度得到半轴方程和能量配对。逆算子形式还需实际压缩的正下界。为独立核验这一点，另列 [Energy](../draft/Hankel/Energy.lean) 草稿，只汇合实轴的两个证明分支。全题依赖图剩 30 份待验源码，共 6,143 行。04:56 UTC codex1 共享周额度读数为 77%，不分摊为本端用量。

@@ -101,7 +101,7 @@ theorem pairing_of_symbol {m : ℝ → ℂ} (hm : MemLp m ∞ volume)
     rw [RCLike.inner_apply, ha, hm', hb, angular_neg, ofReal_neg, mul_neg]
     simp [Complex.star_def, rational_star, g]
   rw [L2.inner_def, integral_congr_ae he]
-  refine real_of_reflection ((L2.integrable_inner _ _).congr he) ?_ _ ?_
+  refine real_of_reflection ((L2.integrable_inner (𝕜 := ℂ) (vector a) (weightedReflection hm (vector b))).congr he) ?_ _ ?_
   · intro ξ
     simp [g, hs, angular_neg, rational_star]
   · intro ξ hξ

@@ -28,3 +28,9 @@
 ## 声明复核
 
 04:24 UTC 本机 Comparator 的 HEAD 进到 `41b69a05b610ec9399c26c761bac8edb16fb6721`。相对 `72201c4` 仅更新其它题目的验收状态及汇总文件。用 `git show` 与 `cmp` 分别核对了两个提交的 #62 Definition 和 Challenge，均与输入归档逐字节相同。输出项目的 Definition 与锁定原件一致。工具链、依赖锁和 #62 题目目录没有变化，验收版本仍固定为 Owner 指定的 `72201c4`。
+
+## 逆 Paley–Wiener
+
+[Hardy.Trace](../output/O4/Hardy/Trace.lean) 在上述基础上补齐 [GDM 原文件](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/Complex/HardySpace/PaleyWiener.lean#L861) 中右半平面 Hardy 表示的逆方向，04:52 UTC 在题定工具链编译通过。原件的 SHA-256 仍为[同一项](../input/upstream/halfplane.sha256)。[提取程序](../draft/Hardy/port.py)记录具体选段和改名。该部分使用 Apache-2.0 许可。
+
+直接移植了垂直线的 $L^2$ 恒等式、虚轴 Fourier 迹、逆变换在负半轴几乎处处为零的论证和 `paleyWiener_converse`。该定理要求 `IsInHalfPlaneHardy`，结论同时给出同一代表的内点值、范数、边界几乎处处等式和唯一性。原文对正实 Laplace 值的唯一性论证换成[本地证明](../draft/Hardy/Uniqueness.lean)。先用解析唯一性把正实零值推广到整右半平面，取实部为 1 的截面，由 [Bethe.Plancherel](../output/O4/Bethe/Plancherel.lean) 和 Fourier 等距同构得到零延拓后乘 $e^{-t}$ 的函数为零，再去掉正权。这样可直接复用已编译的 Fourier 桥，无须额外的矩问题库。
