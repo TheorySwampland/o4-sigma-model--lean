@@ -58,7 +58,7 @@ theorem mode_gram (j k : ℕ) :
     _ = _ := by
       rw [integral_complex_ofReal, integral_exp_mul_Ioi
         (neg_neg_of_pos (add_pos (rate_pos j) (rate_pos k))) 0]
-      simp [one_div]
+      rw [mul_zero, Real.exp_zero, neg_div_neg_eq, one_div]
 
 theorem mode_norm_sq (j : ℕ) : ‖mode j‖ ^ 2 = (4 * ((j : ℝ) + 1))⁻¹ := by
   have h := congrArg Complex.re (mode_gram j j)
@@ -78,7 +78,7 @@ theorem mode_inner (x : Continuum) (j : ℕ) :
   refine integral_congr_ae ?_
   filter_upwards [mode_apply j] with t ht
   rw [ht, RCLike.inner_apply']
-  simp [modeFn]
+  simp only [modeFn, Complex.conj_ofReal]
 
 variable {B : ℝ}
 
@@ -217,7 +217,7 @@ theorem weight_sq (B : ℝ) (j : ℕ) : residueWeight B j ^ 2 = residueMass B j 
     conj (residueMass B j) = residueMass B j := by rw [← weight_sq, map_pow, conj_residueWeight]
 
 @[simp] theorem conj_modeFn (j : ℕ) (t : ℝ) : conj (modeFn j t) = modeFn j t := by
-  simp [modeFn]
+  simp only [modeFn, Complex.conj_ofReal]
 
 @[simp] theorem conj_dampingKernel (B t : ℝ) :
     conj (dampingKernel B t) = dampingKernel B t := by

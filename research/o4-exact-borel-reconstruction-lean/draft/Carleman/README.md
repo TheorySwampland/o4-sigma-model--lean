@@ -64,7 +64,7 @@ theorem existsUnique_perturbativeBasis : ∃! p : WeightedBasis, IsPerturbativeB
 | 12 | [Gevrey](../../output/O4/Carleman/Gevrey.lean) | 11 | `actualEntry_on_cone_regular`、`actualEntry_on_cone` |
 | 13 | [Cone](../../output/O4/Carleman/Cone.lean) | 12、[Borel.Angle](../../output/O4/Borel/Angle.lean) | `entry_hasConeExpansion` |
 
-第 7 步引用的 `O4.Gamma.Sector` 已通过单模块验收。第 11、13 步使用的 `O4.Borel.Upper` 与 `O4.Borel.Angle` 已分别通过单模块验收。第 1 步也用于 [Sector.Physical](../Sector/Source/Physical.lean) 的复参数 $L^\infty$ 权重。第 4、9 步分别供 [Sector.Scale](../Sector/Source/Scale.lean) 与 [Sector.Matching](../Sector/Source/Matching.lean) 使用。此顺序不要求 Carleman 先导入任何 Sector 的实际射线方程。
+第 7 步引用的 `O4.Gamma.Sector` 已通过单模块验收。第 11、13 步使用的 `O4.Borel.Upper` 与 `O4.Borel.Angle` 已分别通过单模块验收。第 1 步也用于 [Sector.Physical](../Sector/Source/Physical.lean) 的复参数 $L^\infty$ 权重。第 4、9 步分别供 [Sector.Scale](../../output/O4/Sector/Scale.lean) 与 [Sector.Matching](../Sector/Source/Matching.lean) 使用。此顺序不要求 Carleman 先导入任何 Sector 的实际射线方程。
 
 ## 数学接口和原稿映射
 

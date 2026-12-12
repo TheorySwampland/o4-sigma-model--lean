@@ -28,7 +28,7 @@
 | 4 | [O4.Gamma.Wedge](Source/Wedge.lean) | Diagonal、Pole | 解析分子、有限主部消去、梯形边界的对数分支与方向。此支可在第 1 步前独立开始 |
 | 5 | [O4.Gamma.Jump](Source/Jump.lean) | Wedge、Factor | 两条分离射线的无穷跃变，近端与远端封口的充分条件，以及奇数竖线估计 |
 | 6 | [O4.Gamma.Hankel](Source/Hankel.lean) | Jump、Sector、Weight | 验证 A>0、0≤k≤2 的全部射线积分和留数级数条件，给出归一化后的三种共轭差 |
-| 7 | [O4.Gamma.Correction](Source/Correction.lean) | Hankel、[O4.Sector.Mode](../Sector/Source/Mode.lean) | 对接 `dampingKernel`、`sourceCorrection`、`scalarCorrection`。Mode 还需要 Reconstruction 与 Carleman.Schur |
+| 7 | [O4.Gamma.Correction](Source/Correction.lean) | Hankel、[O4.Sector.Mode](../../output/O4/Sector/Mode.lean) | 对接 `dampingKernel`、`sourceCorrection`、`scalarCorrection`。Mode 还需要 Reconstruction 与 Carleman.Schur |
 | 8 | [Audit.lean](Audit.lean) | Phase、HalfPlane、Correction | 查类型和公理，保留真实输出。如果部分模块仍未验收，可以先检查相应已过的子集 |
 
 Phase 160 行、Sector 391 行、HalfPlane 177 行由主端实编后移入正式项目，最后一项于 04:39:34 UTC 通过。各文件的 `public import` 保留原模块布局，后续转移以 [STATE](../../work/STATE.md) 和 [实际核验表](../../work/check/Build.tsv) 为准。仍在草稿区的源码不计入已通过行数。

@@ -109,7 +109,7 @@ theorem analytic_swapped_inverse [CompleteSpace E]
     AnalyticAt 𝕜 (fun y => Ring.inverse (1 + U y ∘L Z y)) x := by
   have hi : AnalyticAt 𝕜 Ring.inverse (1 + U x ∘L Z x) :=
     analyticAt_inverse (swapped_unit hu).unit
-  exact hi.comp (analyticAt_const.add (analytic_operator_comp hU hZ))
+  exact hi.comp_of_eq (analyticAt_const.fun_add (analytic_operator_comp hU hZ)) rfl
 
 end
 end ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector
@@ -317,7 +317,6 @@ theorem kernel_identity (hB : 0 < B) (hX : HasHankelKernel X k) (hT : HasHankelK
     rw [hd]
     exact kernel_integral hB x ht (hk t ht) hb
   rw [he, dissipative, add_sub_assoc]
-  rfl
 
 theorem source_identity (hB : 0 < B)
     (hg : ∀ᵐ t ∂Carleman.μ, g t = W t - Complex.I * sourceCorrection B t) :
@@ -350,7 +349,6 @@ theorem output_identity (hB : 0 < B)
   have hz' : conj (z t) = z t := by
     change conj (synthesis B (poleVector B) t) = _
     rw [hz, conj_sourceCorrection]
-    exact hz.symm
   change ⟪W t, x t⟫_ℂ = g t * x t + Complex.I * ⟪z t, x t⟫_ℂ
   rw [RCLike.inner_apply', RCLike.inner_apply', hr, hz', ht, add_mul, mul_assoc]
 
@@ -371,7 +369,13 @@ theorem boundary_reconstruction {δ : ℝ} {U : Continuum →L[ℂ] F}
       compressed (1 + X) W J = -2 * Complex.I * (nu B : ℂ) +
         ∑' n, (nu B : ℂ) ^ (2 * n) * evalSector (contourEntry U Z u l) n := by
   have hW := source_identity hB hg
-  refine contour_reconstruction hB hA ((IsSelfAdjoint.one _).add hs)
+  have hs' : IsSelfAdjoint (1 + X) := by
+    apply ContinuousLinearMap.isSelfAdjoint_iff_isSymmetric.mpr
+    intro x y
+    change ⟪x + X x, y⟫_ℂ = ⟪x, y + X y⟫_ℂ
+    rw [inner_add_left, inner_add_right]
+    exact congrArg (⟪x, y⟫_ℂ + ·) (hs.isSymmetric x y)
+  refine contour_reconstruction hB hA hs'
     (kernel_identity hB hX hZU hk hb) hW ?_ hJ
   intro x
   rw [hl]

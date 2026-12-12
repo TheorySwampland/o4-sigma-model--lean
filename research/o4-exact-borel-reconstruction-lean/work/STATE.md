@@ -153,3 +153,18 @@
 [Equation](../output/O4/Carleman/Equation.lean)、[Gevrey](../output/O4/Carleman/Gevrey.lean)、[Cone](../output/O4/Carleman/Cone.lean) 180、124、39 行全部通过，无诊断。成功检查含队列分别约 5、3、14 秒，CPU 2.775、1.723、1.630 秒。[27 条核验](check/Cone.txt)含排队约 11 秒，CPU 1.595 秒。共核验 172 项声明，未发现标准三公理之外的依赖。O4 目录累计 12,277 行，含 Carleman 3,407 行。
 
 `actualEntry_on_cone_regular` 已证明对全部标号同时存在可用的角域半径，每一对标号的展开保持原题各阶系数。 `entry_hasConeExpansion` 尚需把各射线与固定物理条目的短实段值对齐。余下 14 个待验模块共 3,354 行，主要涉及离散列、所有跃变、射线等同与实际模型实例化。
+
+## 05:13 UTC
+
+| 已通过模块 | 行 | 含等待秒 | CPU 秒 |
+| --- | ---: | ---: | ---: |
+| [Sector.Mode](../output/O4/Sector/Mode.lean) | 314 | 3.54 | 3.260 |
+| [Sector.Contour](../output/O4/Sector/Contour.lean) | 385 | 13.10 | 4.298 |
+| [Sector.Tilted](../output/O4/Sector/Tilted.lean) | 308 | 14.25 | 2.996 |
+| [Sector.Ray](../output/O4/Sector/Ray.lean) | 237 | 6.17 | 4.816 |
+| [Sector.Scale](../output/O4/Sector/Scale.lean) | 87 | 3.22 | 2.029 |
+| [Hankel.Real](../output/O4/Hankel/Real.lean) | 96 | 12.86 | 1.891 |
+
+这六个模块共 1,427 行，成功检查均无诊断。 `analyticAt_multiplierEntry` 原先类型推断超过 200,000 心跳，已显式指定射线、算子和源，并单独提高本引理的有限心跳预算。[27 条核验](check/Ray.txt)含等待 5.9 秒，CPU 2.046 秒。累计 199 项声明的传递公理只见标准三项。O4 共 13,704 行。主路径剩 8 份待验源码共 1,940 行。
+
+`output_identity` 验证源测试的共轭位置，`contourEntry_eq_hankelEntry` 保留标号四种组合。`ray_reconstruction` 还要求三项标量跃变和实核表示。05:11 UTC 协调端明确准许在完整无额外前提的整题通过后独立导出，使用固定版默认 Comparator，继续单队列，暂缓整套重放。

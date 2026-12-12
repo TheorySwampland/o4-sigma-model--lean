@@ -9,7 +9,7 @@ These files describe the remaining physical comparison. Consult the [verificatio
 | [Boundary](../../output/O4/Hankel/Boundary.lean) | Construct the shifted self-adjoint Fourier reflection, including a specified value at zero. |
 | [Match](../../output/O4/Hankel/Match.lean) | Derive the compressed energy from the independent Bethe boundary data and invertibility. |
 | [Probe](../../output/O4/Hankel/Probe.lean) | Reduce each matrix element of the compression to an angular-frequency integral on the imaginary axis with two rational test factors. |
-| [Real](Real.lean) | Realize the real part of an integral kernel as a complex-linear operator by conjugation on both sides. |
+| [Real](../../output/O4/Hankel/Real.lean) | Realize the real part of an integral kernel as a complex-linear operator by conjugation on both sides. |
 | [Rotate](../../output/O4/Hankel/Rotate.lean) | Move the matrix element to a fixed first-quadrant ray by [logarithmic coordinates and quadratic decay](../../output/O4/Contour/Rotate.lean). |
 | [Representation](Representation.lean) | Derive the same three real-part moments for every ray, separately identifying the operator, forcing and scalar. |
 | [Gap](../../output/O4/Hankel/Gap.lean) | Approximate the imaginary-axis phase by the midpoint of a chord, compute the compressed reference form, and bound the remaining operator in norm. |

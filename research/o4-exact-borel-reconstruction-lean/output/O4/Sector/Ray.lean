@@ -38,7 +38,8 @@ theorem horizontal_mem {z : ℂ} (hz : z.im ≠ 0) :
       ring
     rw [norm_inv, inv_pow, hnorm, ← mul_inv]
     congr 1
-    field_simp [hz] <;> ring
+    field_simp [hz]
+    ring
   rw [memLp_two_iff_integrable_sq_norm (by fun_prop), he]
   exact (((integrable_inv_one_add_sq.comp_div hz).comp_sub_right z.re).const_mul _).integrableOn
 
@@ -116,7 +117,7 @@ theorem contourTest_eq (hr : 0 < ρ.re) (hi : 0 < ρ.im) (hw : MemLp w ∞ μ) (
       pairing (multiply hw (raySource hi (j+1))) x
     rw [mode_pairing, ← tiltedLaplace_pairing, pairing_multiply,
       ← contourSource_eq hr hi (j+1), contourSource, map_neg, map_neg,
-      ContinuousLinearMap.neg_apply]
+      _root_.neg_apply]
 
 theorem rayTest_laplace (hr : 0 < ρ.re) (hi : 0 < ρ.im) (hw : MemLp w ∞ μ)
     (a : ℕ) (x : Continuum) :
@@ -153,17 +154,21 @@ def multiplierEntry (hr : 0 < ρ.re) (hi : 0 < ρ.im) (v : Lp ℂ ∞ μ) : ℕ 
 theorem multiplierEntry_eq (hr : 0 < ρ.re) (hi : 0 < ρ.im) (hw : MemLp w ∞ μ) :
     multiplierEntry hr hi (hw.toLp w) = rayEntry hr hi hw := (rayEntry_eq hr hi hw).symm
 
+set_option maxHeartbeats 550000 in
 theorem analyticAt_multiplierEntry (hr : 0 < ρ.re) (hi : 0 < ρ.im)
     {v : Lp ℂ ∞ μ}
     (hu : IsUnit (1 + tiltedLaplace hr ∘L (tiltedLaplace hr ∘L multiplication v))) (a b : ℕ) :
     AnalyticAt ℂ (fun u => multiplierEntry hr hi u a b) v := by
   have hM : AnalyticAt ℂ (fun u : Lp ℂ ∞ μ => multiplication u) v :=
-    multiplication.analyticAt v
-  exact contourEntry_analyticAt (analyticAt_const (v := tiltedLaplace hr))
-    (analytic_operator_comp (analyticAt_const (v := tiltedLaplace hr)) hM)
-    (analyticAt_const (v := raySource hi 0))
-    ((pairing.analyticAt _).comp (analytic_operator_apply hM
-      (analyticAt_const (v := raySource hi 0)))) (swapped_unit hu) a b
+    (multiplication (𝕜 := ℂ)).analyticAt v
+  refine contourEntry_analyticAt (F := Continuum) (z := v)
+    (U := fun _ => tiltedLaplace hr) (Z := fun m => tiltedLaplace hr ∘L multiplication m)
+    (u := fun _ => raySource hi 0) (l := fun m => pairing (multiplication m (raySource hi 0)))
+    analyticAt_const ?_ analyticAt_const ?_ ?_ a b
+  · exact analytic_operator_comp (analyticAt_const (v := tiltedLaplace hr)) hM
+  · exact ((pairing (𝕜 := ℂ)).analyticAt _).comp_of_eq (analytic_operator_apply hM
+      (analyticAt_const (v := raySource hi 0))) rfl
+  · exact swapped_unit (Z := tiltedLaplace hr) (U := tiltedLaplace hr ∘L multiplication v) hu
 
 theorem analyticAt_rayEntry (hr : 0 < ρ.re) (hi : 0 < ρ.im) (hw : MemLp w ∞ μ)
     (hu : IsUnit (1 + rayOperator hr hw)) (a b : ℕ) :

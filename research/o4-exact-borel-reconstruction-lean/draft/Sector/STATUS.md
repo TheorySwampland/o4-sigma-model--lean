@@ -1,5 +1,7 @@
 # Sector status
 
+05:13 UTC 增补。Mode、Contour、Tilted、Ray、Scale 已在锁定版本编译通过，见 [Ray](../../work/check/Ray.txt)。以下较早记录保留当时的草稿范围。更新进度以[全图状态](../../work/STATE.md)为准。
+
 记录时间为 2026-12-12 04:00 UTC，04:17 UTC 更新。以下各项均属于 Atlas 0062 的条件结果。题面采用 [原始定义](../../output/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Definition.lean)，工具链为 Lean 4.37.0-rc1、Mathlib 31ce06eaadf4a200c0e1407c5f10953cf606b8f8。上游复核范围见 [UPSTREAM](../../work/UPSTREAM.md)。本支未改动原稿、题面、Lake 锁、公共编译队列或远程配置。
 
 ## Verification

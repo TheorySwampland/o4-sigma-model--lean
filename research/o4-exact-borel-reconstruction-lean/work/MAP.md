@@ -124,3 +124,10 @@
 * [Gevrey](../output/O4/Carleman/Gevrey.lean) 的 `actualEntry_on_cone_regular` 给出同一角域上所有条目的全纯性和原系数的一致 Gevrey-1 展开。[Cone](../output/O4/Carleman/Cone.lean) 的 `entry_hasConeExpansion` 要求各旋转解在各自的短正实段与同一函数相等。
 
 [Cone](check/Cone.txt) 包括主要定义和 27 条实际声明。按原题 `basisEntry` 中正次系数的编号，`rotatedReadout` 的 0 阶对应原级数的一次系数。
+
+## Ray and mode
+
+* [Mode](../output/O4/Sector/Mode.lean) 证明全部指数模式的 Gram 公式、留数列的绝对可和性、合成算子逐列作用和极点向量坐标。 `scalarCorrection_eq` 把标量修正写成离散向量的内积。
+* [Contour](../output/O4/Sector/Contour.lean) 的 `contourEntry_eq_hankelEntry` 逐一核验物理源和内标号的四种配对。 `kernel_identity`、`source_identity`、`output_identity` 区分核、列和双线性输出行，符号见[补证](BRIDGE.md)。
+* [Tilted](../output/O4/Sector/Tilted.lean) 实现倾斜 Laplace 的平方可积性和无共轭配对对称性。[Ray](../output/O4/Sector/Ray.lean) 把这些作用放回每个题定标号的 Cauchy 核。[Scale](../output/O4/Sector/Scale.lean) 在缩放假设下给出同一条目的加权方程公式，不要求指数阻尼本身有有界逆。
+* [Real](../output/O4/Hankel/Real.lean) 用两侧的共轭算子实现核的实部，所得算子仍为复线性。[Ray 核验](check/Ray.txt)给出全部所用定义、27 条选择声明的类型与传递公理。

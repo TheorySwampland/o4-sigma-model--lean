@@ -83,8 +83,10 @@ theorem realOperator_kernel {T : HalfLine →L[ℂ] HalfLine} {k : ℝ → ℂ}
     (hm t ht).integrable_mul (Lp.memLp x)
   have h₂ : Integrable (fun s ↦ k (t+s) * mirror x s) μ :=
     (hm t ht).integrable_mul (Lp.memLp _)
+  have h₂' : Integrable (fun s ↦ conj (k (t+s) * mirror x s)) μ :=
+    Complex.conjCLE.toContinuousLinearMap.integrable_comp h₂
   rw [hs, Pi.smul_apply, smul_eq_mul, ha, Pi.add_apply, hr, hx, hy, ← integral_conj,
-    ← integral_add h₁ h₂.conj, ← integral_const_mul]
+    ← integral_add h₁ h₂', ← integral_const_mul]
   refine integral_congr_ae ?_
   filter_upwards [mirror_ae x] with s he
   rw [he, map_mul, conj_conj, ← add_mul, Complex.add_conj, ofReal_mul, ofReal_ofNat]

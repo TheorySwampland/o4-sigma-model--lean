@@ -61,7 +61,7 @@ theorem rayExp_integral_sq (hρ : 0 < ρ.re) (hs : 0 < s) :
     ring
   simp_rw [h]
   rw [integral_exp_mul_Ioi (neg_neg_of_pos (by positivity : 0 < 2 * (ρ.re * s))) 0]
-  simp [one_div]
+  rw [mul_zero, Real.exp_zero, neg_div_neg_eq, one_div]
 
 /-- Canonical pointwise value before taking the half-line equivalence class. -/
 def tiltedTransform (ρ : ℂ) (f : ℝ → ℂ) (s : ℝ) :=
@@ -166,6 +166,8 @@ theorem tilted_integrable_pair (hρ : 0 < ρ.re) (hf : MemLp f 2 μ) (hg : MemLp
     exact (hf.integrable_mul (rayExp_mem hρ hs)).mul_const (g s)
   · refine ((transform_dilation hρ hf.norm).integrable_mul hg.norm).congr ?_
     filter_upwards with s
+    change transform (fun t => ‖f t‖) (ρ.re * s) * ‖g s‖ =
+      ∫ t, ‖f t * rayExp ρ s t * g s‖ ∂μ
     rw [transform, ← integral_mul_const]
     refine integral_congr_ae ?_
     filter_upwards with t
@@ -264,7 +266,7 @@ theorem weightedLaplace_kernel (hρ : 0 < ρ.re) (hw : MemLp w ∞ μ) :
 theorem rayExp_integral {z : ℂ} (hz : 0 < z.re) :
     (∫ t, Complex.exp (-z * (t : ℂ)) ∂μ) = z⁻¹ := by
   rw [integral_exp_mul_complex_Ioi (a := -z) (by simpa using hz) 0]
-  simp [one_div]
+  rw [Complex.ofReal_zero, mul_zero, Complex.exp_zero, neg_div_neg_eq, one_div]
 
 theorem tiltedLaplace_column (hρ : 0 < ρ.re) (ht : 0 < t) :
     ⇑(tiltedLaplace hρ (rayColumn hρ ht)) =ᵐ[μ] fun s => (ρ * ((t : ℂ) + s))⁻¹ := by

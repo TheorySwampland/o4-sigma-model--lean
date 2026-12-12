@@ -162,3 +162,12 @@ lake env lean audit/Gap.lean
 lake build O4.Carleman.Cone
 lake env lean audit/Cone.lean
 ```
+
+## Ray operator
+
+[Mode](O4/Sector/Mode.lean) identifies the discrete weights with exponential columns. [Contour](O4/Sector/Contour.lean) proves the four source and index combinations, including the sign of the complex-linear output functional. [Tilted](O4/Sector/Tilted.lean) and [Ray](O4/Sector/Ray.lean) implement the actual integral operators. [Scale](O4/Sector/Scale.lean) identifies their entries with those of the damped equation when the weights agree. The conditional reconstruction theorem in Ray takes a real-kernel representation and three scalar contour identities.
+
+```sh
+lake build O4.Sector.Scale O4.Hankel.Real
+lake env lean audit/Ray.lean
+```
