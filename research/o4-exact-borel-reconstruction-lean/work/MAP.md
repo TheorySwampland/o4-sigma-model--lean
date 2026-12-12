@@ -101,3 +101,15 @@
 * [Hankel.Match](../output/O4/Hankel/Match.lean) 从独立密度证明 `physical_trace` 和 `physical_projected`。此处不需要可逆性。写成逆算子形式的 `energy_compressed` 另有 `IsUnit (1 + X B)` 前提。
 
 [Frequency](check/Frequency.txt) 保留频率算子定义和 15 条定理的 Lean 类型与公理。
+
+## Uniform inverse
+
+[Contour.Rotate](../output/O4/Contour/Rotate.lean)、[Hankel.Probe](../output/O4/Hankel/Probe.lean) 和 [Hankel.Rotate](../output/O4/Hankel/Rotate.lean) 对应[测试配对](BRIDGE.md#由测试函数旋转到虚轴)。 `directed_to_axis` 是无极点闭角域中的二次衰减估计。 `pairing_at_axis` 到 `pairing_on_ray` 适用于每个指数测试和物理源的混合搭配。射线的复切向量和角频率换元因子均保留。
+
+[Carleman.ComplexLaplace](../output/O4/Carleman/ComplexLaplace.lean) 以复 Hilbert–Carleman 界构造通常的复 Laplace 算子，证明它对 Hermitian 内积和不取共轭的双线性配对均对称。 `complexOperator_embed` 和 `complexOperator_apply` 分别证明其规范化平方与实问题的对应和核公式。 `leading_complex_bound` 实例化了旋转首项逆界。
+
+[Hankel.Gap](../output/O4/Hankel/Gap.lean) 对应[独立正下界](BRIDGE.md#不依赖-b-的正下界)。 `X₀_eq` 用不含源极点的测试把参考反射的压缩写成 $D^*D/(2\pi)$。 `X_distance` 给出差在每个向量上的界。由此 `X_gap` 对每个正 B 给出相同的 $1-1/\sqrt2$ 下界。
+
+[Hankel.Energy](../output/O4/Hankel/Energy.lean) 对应[投影与独立能量](BRIDGE.md#投影与独立能量)。 `X_inverse_bound` 和 `X_solvable` 分别给出统一逆界与任意右端的唯一解。 `energy_exact` 对任一题定密度成立， `energy_identity` 把密度存在唯一一并证明。到这一步唯一的前提为 $B>0$。从这一能量到逐扇区 Borel 和另需射线表示、跃变和全阶展开。
+
+[Gap](check/Gap.txt) 保留常数、阻尼 Laplace 算子、正下界、能量表达式与 21 条声明的真实类型和传递公理。

@@ -101,6 +101,7 @@ theorem directed_eq {v : ℂ} (hv : v ≠ 0) (f : ℂ → ℂ) : directed f v = 
   unfold directed radial
   refine Eq.trans ?_ h
   refine integral_congr_ae (ae_of_all _ fun t ↦ ?_)
+  change v * f (v * t) = ‖v‖ • along f v.arg (‖v‖ * t)
   rw [real_smul, along, ray_tangent, ray_eq, ofReal_mul, ← mul_assoc,
     norm_mul_exp_arg_mul_I, mul_right_comm, norm_mul_exp_arg_mul_I]
 
@@ -114,7 +115,7 @@ theorem exp_eq_ray (z : ℂ) : exp z = ray z.im (Real.exp z.re) := by
 
 theorem bound_arc {a b : ℝ} (hab : a ≤ b) {f : ℂ → ℂ} {l : Filter ℝ}
     {c : ℝ → ℝ} (hc : Tendsto c l (𝓝 0))
-    (h : ∀ x y, y ∈ Icc a b → ‖lift f ((x : ℂ) + y * I)‖ ≤ c x) :
+    (h : ∀ x y : ℝ, y ∈ Icc a b → ‖lift f ((x : ℂ) + y * I)‖ ≤ c x) :
     Tendsto (fun x : ℝ ↦ ∫ y in a..b, lift f ((x : ℂ) + y * I)) l (𝓝 0) := by
   rw [tendsto_zero_iff_norm_tendsto_zero]
   have hh := hc.mul_const |b - a|

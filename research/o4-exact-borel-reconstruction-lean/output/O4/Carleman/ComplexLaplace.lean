@@ -106,7 +106,9 @@ theorem integrable_complex_pair {f g : ℝ → ℂ} (hf : MemLp f 2 μ) (hg : Me
       (Real.exp (-(p.1 * p.2)) : ℂ))).aestronglyMeasurable).mul
       hf.aestronglyMeasurable.comp_fst).mul hg.aestronglyMeasurable.comp_snd
   filter_upwards with p
-  simp [norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
+  obtain ⟨x,s⟩ := p
+  simp only [Function.uncurry_apply_pair, norm_mul, Complex.norm_real, Real.norm_eq_abs,
+    abs_of_pos (Real.exp_pos _), le_rfl]
 
 theorem integral_complexTransform_swap {f g : ℝ → ℂ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     (∫ s, complexTransform f s * g s ∂μ) = ∫ x, f x * complexTransform g x ∂μ := by
@@ -175,7 +177,11 @@ def complexOperator : HC →L[ℂ] HC := normalizedLaplace * normalizedLaplace
 
 theorem complexOperator_eq :
     complexOperator = ((π : ℂ)⁻¹) • (complexLaplace * complexLaplace) := by
-  rw [complexOperator, normalizedLaplace, smul_mul_assoc, mul_smul_comm, smul_smul,
+  apply ContinuousLinearMap.ext
+  intro f
+  change (((√π)⁻¹ : ℝ) : ℂ) • complexLaplace ((((√π)⁻¹ : ℝ) : ℂ) • complexLaplace f) =
+    (π : ℂ)⁻¹ • complexLaplace (complexLaplace f)
+  rw [map_smul, smul_smul,
     ← Complex.ofReal_mul, ← mul_inv, Real.mul_self_sqrt Real.pi_pos.le, Complex.ofReal_inv]
 
 theorem norm_complexOperator : ‖complexOperator‖ ≤ 1 :=
@@ -186,8 +192,14 @@ theorem complexOperator_embed (f : H) : complexOperator (embed f) = embed (opera
   rw [complexOperator_eq]
   change (π : ℂ)⁻¹ • complexLaplace (complexLaplace (embed f)) =
     embed (π⁻¹ • laplace (laplace f))
-  rw [complexLaplace_embed, complexLaplace_embed, map_smul, ← Complex.ofReal_inv,
-    Complex.coe_smul]
+  rw [complexLaplace_embed, complexLaplace_embed]
+  let g := laplace (laplace f)
+  apply Lp.ext
+  filter_upwards [Lp.coeFn_smul (π : ℂ)⁻¹ (embed g), embed_apply g, embed_apply (π⁻¹ • g),
+    Lp.coeFn_smul π⁻¹ g] with x hs he h' hs'
+  change ((π : ℂ)⁻¹ • embed g) x = embed (π⁻¹ • g) x
+  rw [hs, Pi.smul_apply, he, h', hs', Pi.smul_apply, smul_eq_mul, smul_eq_mul,
+    Complex.ofReal_mul, Complex.ofReal_inv]
 
 /-- Uniform estimate for the leading term of the rotated weighted equation. -/
 theorem leading_complex_bound {ε K : ℝ} {z : ℂ}

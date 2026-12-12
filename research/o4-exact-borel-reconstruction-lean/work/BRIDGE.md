@@ -57,7 +57,7 @@ $$
 N^*J_0N=\frac1{2\pi} D^*D,\qquad
 I+X\ \ge\ (1-1/\sqrt2)I .
 $$
-这是 [Hankel.Gap](../draft/Hankel/Gap.lean) 的论证。它避开紧扰动和特征值排除。在已验证的 [Sector.Dissipative](../output/O4/Sector/Dissipative.lean) 中，任意这样的正下界即足以推出离散转移范数严格小于一。
+这是 [Hankel.Gap](../output/O4/Hankel/Gap.lean) 的论证。它避开紧扰动和特征值排除。在已验证的 [Sector.Dissipative](../output/O4/Sector/Dissipative.lean) 中，任意这样的正下界即足以推出离散转移范数严格小于一。
 
 ## 投影与独立能量
 
@@ -71,7 +71,7 @@ $$
 $$
 (I+X)x=W,\qquad E=1+2j-2\langle W,(I+X)^{-1}W\rangle.
 $$
-此处 $E$ 始终来自题面的独立密度。随后才使用轮廓的跃变与离散消去。在双源矩中 $z=1$ 的简单极点留数为 $-e^{-2B}$，故保留独立体项 $-2i\nu$。有关留数和归一化见 [Gamma 记录](../draft/Gamma/STATUS.md)，有关按扇区总阶绝对收敛见 [Sector 记录](../draft/Sector/STATUS.md)。
+此处 $E$ 始终来自题面的独立密度。[Hankel.Energy](../output/O4/Hankel/Energy.lean) 的 `energy_identity` 已由 Lean 核验，见[类型及传递公理](check/Gap.txt)。随后才使用轮廓的跃变与离散消去。在双源矩中 $z=1$ 的简单极点留数为 $-e^{-2B}$，故保留独立体项 $-2i\nu$。有关留数和归一化见 [Gamma 记录](../draft/Gamma/STATUS.md)，有关按扇区总阶绝对收敛见 [Sector 记录](../draft/Sector/STATUS.md)。
 
 ## English terminology
 

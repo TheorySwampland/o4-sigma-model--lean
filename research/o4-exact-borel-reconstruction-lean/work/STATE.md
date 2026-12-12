@@ -4,8 +4,8 @@
 
 ## 当前结论
 
-* [无条件结果](MAP.md)包括指定加权基底的全部阶存在唯一、所有正快度上独立 Bethe 密度的存在唯一及其边值方程和能量积分、逐个有序分拆扇区的导数 Borel 芽收敛。其余单项见[编译表](check/Build.tsv)与类型实录。
-* [上侧和条件](../output/O4/Borel/Upper.lean)、[两尺度拼合](../output/O4/Borel/Angle.lean)、[全阶扇区汇总](../output/O4/Sector/Reconstruction.lean)和[全题条件归约](../output/O4/Hankel/Projection.lean)已分别编译。归约的额外前提为真实算子数据的有效性、独立 Bethe 边值的算子表示、物理边的表示和解析估计。
+* [无条件结果](MAP.md)包括指定加权基底的全部阶存在唯一、所有正快度上独立 Bethe 密度的存在唯一、边值方程和[无附加假设的能量公式](check/Gap.txt)、逐个有序分拆扇区的导数 Borel 芽收敛。其余单项见[编译表](check/Build.tsv)与类型实录。
+* [上侧和条件](../output/O4/Borel/Upper.lean)、[两尺度拼合](../output/O4/Borel/Angle.lean)、[全阶扇区汇总](../output/O4/Sector/Reconstruction.lean)和[全题条件归约](../output/O4/Hankel/Projection.lean)已分别编译。真实边值的半轴投影和压缩正下界已核验。归约仍需离散数据、物理边的表示和解析估计。
 * [拟议的完整源码](../draft/Solution.lean)仍有未通过核验的传递依赖。只读命令 `uv run --no-project draft/tree.py` 列出尚在草稿区的依赖路径，按导入顺序排列。未通过整题 Comparator。不可将文字比对或条件归约列为整题验收。
 * 现行调度遵循 03:50 UTC 降优先指令，详见 [接续导航](../draft/README.md)。旧的三队列说明仅作历史记录。
 
@@ -115,4 +115,21 @@
 
 [Hankel.Boundary](../output/O4/Hankel/Boundary.lean) 150 行、[Hankel.Match](../output/O4/Hankel/Match.lean) 69 行已通过。含队列约 36、39 秒，CPU 2.414、2.101 秒。Boundary 第 64 行有一处化简后不再需要环正规化的提示。O4 目录累计 9,468 行，含刚移植的 Hardy 段。[15 条核验](check/Frequency.txt)含等待 32 秒，CPU 1.774 秒。累计 124 项声明的传递公理仅见标准三项。
 
-[当前归约](../output/O4/Hankel/Projection.lean) 的真实边值前提已由 `physical_trace` 给出。 `physical_projected` 从所有正 B 的题定密度得到半轴方程和能量配对。逆算子形式还需实际压缩的正下界。为独立核验这一点，另列 [Energy](../draft/Hankel/Energy.lean) 草稿，只汇合实轴的两个证明分支。全题依赖图剩 30 份待验源码，共 6,143 行。04:56 UTC codex1 共享周额度读数为 77%，不分摊为本端用量。
+[当前归约](../output/O4/Hankel/Projection.lean) 的真实边值前提已由 `physical_trace` 给出。 `physical_projected` 从所有正 B 的题定密度得到半轴方程和能量配对。逆算子形式还需实际压缩的正下界。为独立核验这一点，另列 [Energy](../output/O4/Hankel/Energy.lean) 草稿，只汇合实轴的两个证明分支。全题依赖图剩 30 份待验源码，共 6,143 行。04:56 UTC codex1 共享周额度读数为 77%，不分摊为本端用量。
+
+## 05:00 UTC
+
+| 通过的模块 | 行 | 含等待秒 | CPU 秒 | 结论 |
+| --- | ---: | ---: | ---: | --- |
+| [Contour.Rotate](../output/O4/Contour/Rotate.lean) | 179 | 15.27 | 1.515 | 对数坐标中的无极点移线与二次衰减的任意射线旋转 |
+| [Hankel.Probe](../output/O4/Hankel/Probe.lean) | 125 | 9.89 | 1.751 | 指数测试、物理源的角频率积分及其共轭对称性 |
+| [Hankel.Rotate](../output/O4/Hankel/Rotate.lean) | 129 | 26.33 | 1.723 | 两个测试因子、Gamma 商与平移相位的联合估计，真实配对在任一第一象限射线上成立 |
+| [Carleman.ComplexLaplace](../output/O4/Carleman/ComplexLaplace.lean) | 306 | 14.32 | 3.019 | 复 Laplace 的有界性、对称性、与实算子的一致性及首项逆界 |
+
+前三项只在轮廓间没有极点的情形使用，尚未处理正实轴上的无穷多极点。Probe 第 102 行有一个未使用的化简参数提示。ComplexLaplace 复用 PaperLib 的 Hilbert–Carleman 界，算子乘法通过逐向量比较，实嵌入用几乎处处代表核对。O4 共 10,207 行。
+
+## 05:02 UTC
+
+[Hankel.Gap](../output/O4/Hankel/Gap.lean) 187 行与 [Hankel.Energy](../output/O4/Hankel/Energy.lean) 40 行一次通过。含排队约 10、19 秒，CPU 为 3.672、1.453 秒。Gap 第 50 行有一个已由化简关闭的目标对应的未执行策略提示。[21 条核验](check/Gap.txt)含排队约 22 秒，CPU 2.392 秒。累计 145 项声明均未超出标准三公理。O4 源码累计 10,434 行，主图尚余 24 份待验文件，共 5,190 行。
+
+对任意正 B，`X_gap` 给出与 B 无关的压缩正下界 $1-1/\sqrt2$。 `energy_identity` 无额外算子或可和性前提，已证独立密度存在唯一及能量的逆算子公式。接下来还需识别任意倾斜射线上的实部算子、证明正实轴的全极点跃变和真实加权方程的旋转 Gevrey 展开。此处未验整题。

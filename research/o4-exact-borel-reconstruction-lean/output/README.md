@@ -136,3 +136,18 @@ lake env lean audit/Physical.lean
 lake build O4.Hankel.Match
 lake env lean audit/Frequency.lean
 ```
+
+## Exact real-axis energy
+
+[Hankel.Gap](O4/Hankel/Gap.lean) proves a uniform lower bound $1-1/\sqrt2$ for the real part of the compressed equation at every $B>0$. The proof compares the shifted angular-frequency reflection with the midpoint of a quarter of the unit circle. The compressed comparison operator is exactly $D^*D/(2\pi)$ for a damped Laplace transform $D$.
+
+[Hankel.Energy](O4/Hankel/Energy.lean) discharges the invertibility hypothesis. Its theorem `energy_identity` asserts existence and uniqueness of the original density together with the complex identity
+$$
+E=1+2\langle p,J_Bp\rangle-2\langle W,(I+X_B)^{-1}W\rangle.
+$$
+Here $p$ is the reflected pole source, $N$ the half-line embedding, $X_B=N^*J_BN$ and $W=N^*J_Bp$. This step is independent of any summability claim.
+
+```sh
+lake build O4.Hankel.Energy
+lake env lean audit/Gap.lean
+```

@@ -44,11 +44,11 @@ theorem phase_sub_center {t : ℝ} (ht : 0 < t) :
 
 theorem side_sub_center (t : ℝ) : ‖side t - centralSide t‖ ≤ 1 / Real.sqrt 2 := by
   rcases lt_trichotomy 0 t with ht|rfl|ht
-  · rw [side, centralSide, if_pos ht, if_pos ht, ← map_sub, norm_conj]
+  · rw [side, centralSide, ite_eq_left ht, ite_eq_left ht, ← map_sub, norm_conj]
     exact phase_sub_center ht
   · simp [side, centralSide]
     <;> positivity
-  · rw [side, centralSide, if_neg ht.not_gt, if_pos ht, if_neg ht.not_gt, if_pos ht]
+  · rw [side, centralSide, ite_eq_right ht.not_gt, ite_eq_left ht, ite_eq_right ht.not_gt, ite_eq_left ht]
     exact phase_sub_center (neg_pos.mpr ht)
 
 def reference (B ξ : ℝ) : ℂ := shift B (angular ξ) * centralSide (angular ξ)
