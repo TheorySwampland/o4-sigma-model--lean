@@ -1,0 +1,91 @@
+module
+
+public import O4.Carleman.Cone
+public import O4.Sector.Matching
+public import O4.Hankel.Match
+public import O4.Hankel.Gap
+public import O4.Bethe.Density
+public import O4.Borel.Upper
+import Mathlib.Tactic.Ring
+
+/-!
+# O(4) reconstruction
+
+DRAFT. This file is the end of a source tree still awaiting kernel checks.
+Its imports depend on additional pending drafts. It is excluded from the
+verified project. The input challenge is never imported.
+-/
+
+@[expose] public section
+namespace ResearchAtlas.Atlas0062O4ExactBorelReconstruction
+noncomputable section
+
+/-- Inverse of the specified coupling. -/
+def rapidity (v : ℝ) : ℝ := v⁻¹ / 2 - Real.log 2
+
+theorem rapidity_coupling (B : ℝ) : rapidity (coupling B) = B := by
+  rw [rapidity, coupling, inv_inv]
+  ring
+
+/-- The values at all positive couplings come from one fixed physical ray. -/
+def physicalEdge (a b : ℕ) (v : ℝ) : ℂ := Sector.fixedEntry (rapidity v) a b
+
+theorem physicalEdge_analytic (a b : ℕ) :
+    AnalyticOnNhd ℝ (physicalEdge a b) physicalInterval := by
+  intro v hv
+  apply Sector.analyticAt_fixedEntry _ hv a b
+  intro B hB
+  exact ⟨Hankel.X B, _, Hankel.X_gap hB,
+    (Hankel.represents (ρ := 1 + Complex.I) hB (by simp) (by simp)).kernel⟩
+
+theorem physicalEdge_cone (a b : ℕ) :
+    HasConeExpansion (basisEntry Carleman.basis a b) (physicalEdge a b) := by
+  apply Carleman.entry_hasConeExpansion
+  intro z hz hi
+  obtain ⟨ε,hε,he⟩ := Sector.fixedEntry_eq_actual_initial hz hi
+    (fun B hB ↦ ⟨Hankel.X B,Hankel.W B,Hankel.direct B,_,Hankel.X_gap hB,
+      fun _ hr hi ↦ Hankel.represents hB hr hi⟩)
+  refine ⟨ε,hε,fun v hv ↦ ?_⟩
+  exact congrFun (congrFun (he v hv) a) b
+
+theorem physicalEdge_upper (a b : ℕ) :
+    HasUpperGevrey (basisEntry Carleman.basis a b) (physicalEdge a b) :=
+  (physicalEdge_cone a b).upper (physicalEdge_analytic a b)
+
+/-- These sectors use the original order over all compositions of n. -/
+def physicalSector (n : ℕ) (v : ℝ) : ℂ := evalSector (Sector.fixedEntry (rapidity v)) n
+
+theorem physicalSector_upper (n : ℕ) :
+    IsUpperSum (sector Carleman.basis n) (physicalSector n) :=
+  sector_isUpperSum (A := physicalEdge) physicalEdge_upper n
+
+theorem physicalSector_energy {B : ℝ} (hB : 0 < B)
+    {χ : RapiditySpace B} (hχ : IsRapidityDensity B χ) :
+    Summable (fun n : ℕ => nu B ^ (2*n) * ‖physicalSector n (coupling B)‖) ∧
+    (energy B χ : ℂ) = -2 * Complex.I * (nu B : ℂ) +
+      ∑' n : ℕ, (nu B : ℂ) ^ (2*n) * physicalSector n (coupling B) := by
+  have h := Hankel.represents (ρ := 1 + Complex.I) hB (by simp) (by simp)
+  have ha := Hankel.X_gap hB
+  obtain ⟨hs,he⟩ := Sector.fixed_reconstruction h hB ha (Hankel.X_selfAdjoint B)
+  simp only [physicalSector, rapidity_coupling]
+  exact ⟨hs,(Hankel.energy_compressed hB hχ ha.isUnit).trans he⟩
+
+end
+
+/-- Atlas 62. The fixed upper lateral sums of the O(4) energy sectors extend
+along the entire physical coupling interval. Their absolutely convergent sum,
+together with the separate bulk term, recovers the independent Bethe energy. -/
+theorem exact_borel_reconstruction :
+    ∃ (p : WeightedBasis) (s : ℕ → ℝ → ℂ),
+      IsPerturbativeBasis p ∧
+      (∀ n, IsUpperSum (sector p n) (s n)) ∧
+      ∀ B : ℝ, 0 < B → ∃ χ : RapiditySpace B, IsRapidityDensity B χ ∧
+        Summable (fun n : ℕ => nu B ^ (2 * n) * ‖s n (coupling B)‖) ∧
+        (energy B χ : ℂ) = -2 * Complex.I * (nu B : ℂ) +
+          ∑' n : ℕ, (nu B : ℂ) ^ (2 * n) * s n (coupling B) := by
+  refine ⟨Carleman.basis, physicalSector, Carleman.isBasis, physicalSector_upper, ?_⟩
+  intro B hB
+  obtain ⟨χ,hχ,_⟩ := existsUnique_rapidityDensity hB
+  exact ⟨χ,hχ,physicalSector_energy hB hχ⟩
+
+end ResearchAtlas.Atlas0062O4ExactBorelReconstruction

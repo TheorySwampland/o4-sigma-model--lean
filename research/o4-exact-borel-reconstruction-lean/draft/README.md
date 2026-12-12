@@ -1,0 +1,31 @@
+# 接续核验
+
+本目录有一条贯穿题面全部量词的源码草案。草案包含待检查模块，不能用来声称整题已通过 Lean。[状态记录](../work/STATE.md)给出按时间区分的实测结果。题面是 [Comparator 的原始声明](../input/atlas/lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Challenge.lean)，项目只导入无占位证明的 Definition。
+
+## 导航
+
+* [Solution](Solution.lean) 连接固定物理射线、短正实段、一般角域、逐扇区求和与独立 Bethe 密度。目标声明文本与原题逐字核对。该源是拟议证明，尚未通过 Lean。
+* [Carleman](Carleman/README.md) 处理加权形式解、全阶系数、复缩放、解析性和 Gevrey 估计。[Borel](Borel/Angle.lean) 只用两条第一象限射线覆盖任一上侧相切圆盘。两域交集由短正实段唯一确定。
+* [Gamma](Gamma/STATUS.md) 处理上角扇区一致估计、虚轴相位、锥形轮廓与三个跃变。备选的 GammaRatio 移植不在主路径。
+* [Bethe](Bethe/Physical.md) 从独立密度导出外部方程，处理零频与半平面条件。[Hardy](Hardy/Trace.lean) 用经选取的 GDM Paley–Wiener 逆定理和本项目的 Fourier 识别把两个解析函数变为真实半轴向量。
+* [Hankel](Hankel/README.md) 用指数测试函数把实频反射压缩为核的实部，并由虚轴相位证明定量正界。[补证](../work/BRIDGE.md)给出这部分所用等式与规范。
+* [Sector](Sector/STATUS.md) 给出耗散消去、按总阶的绝对收敛和实部核到原轮廓条目的转换。备选的紧性论证与 Bethe 端额外采样模块均不作为本次主路径依赖。
+
+## 源码与核验
+
+在本单元目录运行以下只读命令。它递归解析本项目导入，检查是否混入 Challenge 和是否缺少本地源码，并把最终定理的声明文本与题面相比较。
+
+```sh
+uv run --no-project draft/tree.py
+```
+
+输出先列尚在草稿区的模块并按导入顺序排序。最后两行文件数只统计 Solution 的传递依赖，独立阶段成果可能不在该依赖图中。程序不调用 Lean。核验必须使用实际 Lean，并检查传递公理。
+
+本机单个待核验模块可由 `queue.py stage` 处理。脚本把当次源文件放在忽略的临时源码树，保持逻辑模块名，复用现有依赖。每次至多运行一项 Lean 命令，并经协调端指定的共享低优先队列。成功后可用 `tree.py promote` 将该文件移动到正式项目，程序先核对上次通过的字节哈希和直接依赖的位置。每次移动后同步更新文字说明、源文件链接和核验记录。未获准恢复批量编译前不遍历执行整图。
+
+```sh
+uv run --no-project draft/queue.py stage O4.Sector.Reconstruction
+uv run --no-project draft/tree.py promote O4.Sector.Reconstruction
+```
+
+独立环境按 [output 的恢复说明](../output/README.md)准备锁定工具链和依赖。将待编译模块按模块名对应的路径放进项目即可。例如 `O4.Borel.Angle` 位于 `output/O4/Borel/Angle.lean`。不需要原有共享路径或移植选取脚本。完整证明具备后还须处理顶层 Solution 的 Lake 目标、[最终核验文件](Final.lean)及锁定版 Comparator 验收。输入和当前已通过的分项均应保留。

@@ -15,6 +15,7 @@ with (cache / 'lean.lock').open('a') as lock:
     fcntl.flock(lock, fcntl.LOCK_EX)
     start = time.monotonic()
     args = sys.argv[1:]
+    staged = None
     if not args:
         raise SystemExit('Specify a file path relative to output, or lake build <target>')
     if args[0] == 'lake':
@@ -25,7 +26,14 @@ with (cache / 'lean.lock').open('a') as lock:
             pathfile.write_bytes(subprocess.check_output(['lake','env','printenv','LEAN_PATH']))
         os.environ['LEAN_PATH'] = pathfile.read_text().strip()
         cmd = ['lean','-j1','-DautoImplicit=false','-DrelaxedAutoImplicit=false']
-        if args[0] == 'emit':
+        if args[0] == 'stage':
+            import tree
+            _, staged = args
+            src = tree.stage(staged)
+            out = (tree.compiled / tree.rel(staged)).with_suffix('.olean')
+            out.parent.mkdir(parents=True, exist_ok=True)
+            args = ['--root='+str(tree.staging), '-o',str(out),str(src)]
+        elif args[0] == 'emit':
             args = args[1:]
             out = Path('.lake/build/lib/lean') / Path(args[0]).with_suffix('.olean')
             if '..' in out.parts or out.is_absolute():
@@ -39,6 +47,8 @@ with (cache / 'lean.lock').open('a') as lock:
               '/Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock',
               '/usr/bin/nice','-n','12','/usr/bin/env','LEAN_NUM_THREADS=1']
     code = subprocess.call(prefix + cmd)
+    if code == 0 and staged is not None:
+        tree.record(staged)
     with (cache / 'queue.tsv').open('a') as log:
         print(time.strftime('%FT%TZ', time.gmtime()), round(time.monotonic()-start,2),
               code, ' '.join(cmd), sep='\t',file=log)

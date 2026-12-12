@@ -1,0 +1,28 @@
+O4/Sector/Reconstruction.lean:74:66: error: unsolved goals
+L : ↥Channel →L[ℂ] ↥Channel
+N m : ℕ
+v : ℕ → ℂ
+f : ↥Channel := ∑ k ∈ range m, lp.single 2 k (v k)
+hf : ‖f‖ ^ 2 = ∑ k ∈ range m, ‖v k‖ ^ 2
+j : ℕ
+⊢ (∑ i ∈ range m, ↑(L (lp.single 2 i (v i)))) j = ∑ k ∈ range m, entries L j k * v k
+O4/Sector/Reconstruction.lean:75:41: warning: This simp argument is unused:
+  sum_apply
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, map_sum, lp.coeFn_sum, single_image]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+O4/Sector/Reconstruction.lean:75:52: warning: This simp argument is unused:
+  single_image
+
+Hint: Omit it from the simp argument list.
+  [apply] simp only [f, map_sum, lp.coeFn_sum, sum_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+O4/Sector/Reconstruction.lean:174:39: error: Invalid rewrite argument: Expected an equality or iff proof or definition name, but `betweenPath A a j
+  ?a✝` is a value of type
+  ℂ
+O4/Sector/Reconstruction.lean:219:77: error: unsolved goals
+j : ℕ
+⊢ (starRingEnd ℂ) 2 = 2 ∨ ↑j + 1 = 0
