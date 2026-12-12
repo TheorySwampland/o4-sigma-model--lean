@@ -13,3 +13,14 @@
 * Mathlib 为题面锁定的 `31ce06ea`。GDM [PaperLib](https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819) 与 [TauCeti](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0) 原工具链均为 4.36.0，采用原依赖锁的固定提交，在本题版本逐模块编译。[许可](../output/license/)和[上游原始配置](../input/upstream/)一并保存。原始 SHA-256 清单按导入拓扑顺序列出选取的上游文件，包含待核文件。实际实测范围以状态和核验记录为准。
 * 实轴因子直接使用 [GammaReflection](../output/PaperLib/Analysis/SpecialFunctions/GammaReflection.lean) 的两条纯虚移位 Gamma 乘积恒等式。实半轴估计引用 [RpowLaplace](../output/TauCeti/MeasureTheory/Integral/RpowLaplace.lean)。Fourier 桥的逐项裁取与原始 SHA-256 见 [Bethe 来源](../draft/Bethe/Source.md)。本单元证明具体频率压缩、加权方程、离散总阶收敛与算子余项。
 * [StripResidue](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/Complex/StripResidue.lean) 的全带位移要求带内总共只有有限个极点。对数变量的无穷长带含所有正偶极点，不能直接调用。以同一 TauCeti 锁递归解析其导入得到 226 个非 Mathlib 文件、56,269 行，未编译该闭包。
+
+## 实际选取
+
+[主清单](../input/upstream/original.sha256) 22 项均已在锁定版本生成 olean。除以下两项外与原始 SHA-256 一致。
+
+* [DirectionalBorel](../output/PaperLib/Analysis/Asymptotics/GevreyBorel/DirectionalBorel.lean) 保留原文件定向积分部分第 152 至 396 行及必要的上下文。移除没有调用的幂级数代数依赖。
+* [BorelDisc](../output/PaperLib/Analysis/Asymptotics/GevreyBorel/BorelDisc.lean) 两处为新版 `ContinuousLinearMap.smulRightL` 显式给出额外的标量参数。[AnalyticBorelTransform](../output/PaperLib/Analysis/Asymptotics/GevreyBorel/AnalyticBorelTransform.lean) 原文未变。
+* [PaleyWiener](../output/PaperLib/Analysis/Complex/HardySpace/PaleyWiener.lean) 单独摘取实半轴到右半平面的 Laplace 积分、微分和 Hilbert–Carleman 平方界。原文及分段行号由[校验值](../input/upstream/halfplane.sha256)和[提取脚本](../draft/halfplane.py)固定。该文件未包括逆 Paley–Wiener，不能把支撑结论归给这段代码。
+* [Gamma 候选清单](../input/upstream/gamma.sha256) 反映候选导入闭包。[缩减清单](../input/upstream/gamma-selection.sha256)只选用 GammaReflection 及 SectorBounds。其余 GammaRatio 导入不构成项目依赖。实轴相位可用 Euler 有限乘积的代数递推另证。
+
+在研究单元目录运行 `uv run --no-project draft/upstream.py` 可从原提交提取主清单，附加 `gamma` 提取缩减清单。运行 `uv run --no-project draft/halfplane.py` 提取半平面片段。上述脚本供出处复核，正常恢复直接使用项目内源码。

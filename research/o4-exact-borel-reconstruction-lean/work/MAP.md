@@ -21,3 +21,11 @@
 | [Gevrey estimate](../input/manuscript/work/borel-structure.md#gevrey-estimate) | `O4.Gevrey.Solves.coeff_bound`, `O4.Gevrey.Solves.remainder_bound` | 在已给形式递推、首项逆、实际逆与输入界下控制各阶。适用于不同的源、靶空间 |
 
 [合并核验](check/Object.txt)给出 17 条声明的精确类型和传递公理，另有[加权半轴证明核验](../draft/Carleman/Audit.txt)。
+
+## Operator
+
+| 原稿位置 | 实现 | 适用范围 |
+| --- | --- | --- |
+| [Hankel 逆](../input/manuscript/work/analytic-bridge.md) | [Hankel.Compression](../output/O4/Hankel/Compression.lean) 的 `Extends.minus_one` | 若压缩值能解析延到稍长区间且整体范数受控，等号强迫其在新增区间为零。由实解析唯一性排除负单位特征值 |
+| [全区间算子](../input/manuscript/work/analytic-bridge.md) | [Sector.Gap](../output/O4/Sector/Gap.lean) 的 `gap_of_compact_difference` | 假设收缩、与正算子的差紧以及核平凡，从 Fredholm 选择定理得到强制性 |
+| [离散转移](../input/manuscript/work/sector-convergence.md) | [Sector.Dissipative](../output/O4/Sector/Dissipative.lean) 的 `transfer_pythagoras` 与 `transfer_norm_lt_one` | 对任意正下界的自伴 A 和有界 V，耗散逆存在且离散转移范数严格小于 1 |

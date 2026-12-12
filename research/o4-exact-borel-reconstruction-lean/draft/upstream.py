@@ -7,7 +7,8 @@ import sys
 
 root = Path(__file__).resolve().parent.parent
 saved = root / 'draft/.cache/source'
-targets = ['PaperLib.Analysis.Asymptotics.GevreyBorel.AnalyticBorelTransform']
+targets = ['PaperLib.Analysis.Asymptotics.GevreyBorel.AnalyticBorelTransform',
+           'PaperLib.Analysis.Complex.HardySpace.HalfPlane']
 pins = {
     'PaperLib': ('google-deepmind/formal-papers','6fbdced1be1cb1154052f19f5ca64052e32dc819'),
     'TauCeti': ('TauCetiProject/TauCeti','d91980bdc255e6e50506be147ad9bcb88eb9fcc0'),
@@ -58,7 +59,7 @@ end Asymptotics
         visit(dep)
     done[module] = (hashlib.sha256(data).hexdigest(), path)
     print(module, len(source.splitlines()), flush=True)
-    if group not in ['candidate','candidatepw']:
+    if not group.startswith('candidate'):
         place(root / 'output' / path,source.encode())
 
 for pkg in pins:
@@ -74,10 +75,12 @@ if group == "candidate":
 if group == "candidatepw":
     targets = ["PaperLib.Analysis.Complex.HardySpace.PaleyWiener"]
 if group == "gamma":
-    targets=["PaperLib.Analysis.SpecialFunctions.GammaReflection","PaperLib.Analysis.SpecialFunctions.GammaRatio"]
+    targets=["PaperLib.Analysis.SpecialFunctions.GammaReflection","TauCeti.Analysis.Complex.SectorBounds"]
 if not group.isalnum():
     raise ValueError(group)
 for module in targets+sys.argv[2:]:
     visit(module)
+if group == 'gamma':
+    group = 'gamma-selection'
 dest = root / (f'draft/.cache/{group}.sha256' if group.startswith('candidate') else f'input/upstream/{group}.sha256')
 dest.write_text(''.join(f'{sha}  {path}\n' for sha,path in done.values()))

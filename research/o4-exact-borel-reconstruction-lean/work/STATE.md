@@ -19,3 +19,11 @@
 第二批新增 2,710 行项目 Lean，其中 95 行是 Fourier 与 Plancherel 的移植适配文件。另含 535 行未改动的直接上游模块。已分别生成 Carleman、Bethe、Gamma、Sector 和 Gevrey 相关模块并做 [17 条合并声明检查](check/Object.txt)。两边的实值见证均在原谓词下无条件存在唯一，检查均限标准三公理。另查[半轴部分 13 条](../draft/Carleman/Audit.txt)，有重叠。Plancherel 的一处 section 变量警告已在源文件调整，后续项目级重建覆盖该调整。时间均为本端经过的墙钟时间，含共享队列等待。
 
 `Sector.sum_of_transfer` 仍以边阵界和收缩为前提，`Solves.remainder_bound` 以实际算子及系数估计为前提。主要缺口是物理参数的有界逆及边值、各角 Gevrey 与原系数的识别、实频到复轮廓的移位与能量配对。尚无完整 Comparator 解答。
+
+## 03:45 UTC
+
+已生成主清单全 22 项和 Paley–Wiener 直接部分的 olean，包括 GDM 原样的 Nevanlinna–Sokal 主定理。23 个文件 10,947 行，本批新增上游及适配源码 10,661 行，另 286 行先前已收入。原始文件按清单逐一重新比对 SHA-256，差异仅限[记录的三处文件](UPSTREAM.md#实际选取)。个别旧名有弃用警告。
+
+新增 357 行本地证明，分别为 `O4.Hankel.Compression`、`O4.Sector.Dissipative`、`O4.Sector.Gap`。三项均独立核验通过。紧扰动与解析延长是条件，真实 X 的这些性质尚未由轮廓给出。下一次合并核验同时检查上游主定理和这里的传递公理。
+
+距上一批 24 分钟，含等待。03:27 至 03:38 UTC，单条命令含等待约 711 秒，期间未中断别端。共享周额度在 03:42 UTC 约 56%，仅作停机阈值参考。
