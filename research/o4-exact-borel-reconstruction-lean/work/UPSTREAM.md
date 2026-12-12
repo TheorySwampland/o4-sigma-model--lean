@@ -34,3 +34,5 @@
 [Hardy.Trace](../output/O4/Hardy/Trace.lean) 在上述基础上补齐 [GDM 原文件](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/Complex/HardySpace/PaleyWiener.lean#L861) 中右半平面 Hardy 表示的逆方向，04:52 UTC 在题定工具链编译通过。原件的 SHA-256 仍为[同一项](../input/upstream/halfplane.sha256)。[提取程序](../draft/Hardy/port.py)记录具体选段和改名。该部分使用 Apache-2.0 许可。
 
 直接移植了垂直线的 $L^2$ 恒等式、虚轴 Fourier 迹、逆变换在负半轴几乎处处为零的论证和 `paleyWiener_converse`。该定理要求 `IsInHalfPlaneHardy`，结论同时给出同一代表的内点值、范数、边界几乎处处等式和唯一性。原文对正实 Laplace 值的唯一性论证换成[本地证明](../draft/Hardy/Uniqueness.lean)。先用解析唯一性把正实零值推广到整右半平面，取实部为 1 的截面，由 [Bethe.Plancherel](../output/O4/Bethe/Plancherel.lean) 和 Fourier 等距同构得到零延拓后乘 $e^{-t}$ 的函数为零，再去掉正权。这样可直接复用已编译的 Fourier 桥，无须额外的矩问题库。
+
+05:15 UTC 再次核对本机 Comparator 最新提交 `7ef5dba19eafb45ca622c236980032d7e76ab6a7`。#62 的题目目录、Lean 声明目录、工具链与依赖锁相对 `72201c4` 均无变化。Challenge Git blob 为 `90e7410ea1f7e270d48cdaa3b45ebd745bfe20f9`，Definition 为 `176ff571513a2f1662bc79244f0937285e0d57b1`。验证仍针对指定提交。

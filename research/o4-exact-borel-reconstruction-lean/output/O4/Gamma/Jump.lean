@@ -61,7 +61,8 @@ theorem innerCut_le_outerCut {v : ℂ} (hr : 0 < v.re) (n : ℕ) :
 theorem tendsto_innerCut {v : ℂ} (hr : 0 < v.re) :
     Tendsto (innerCut v) atTop (𝓝[>] 0) := by
   refine tendsto_nhdsWithin_iff.mpr ⟨?_, Eventually.of_forall (innerCut_pos hr)⟩
-  simpa only [Function.comp_def, zero_div, innerCut] using
+  change Tendsto (fun n => (oddCut n)⁻¹ / v.re) atTop (𝓝 0)
+  simpa only [Function.comp_def, zero_div] using
     (tendsto_inv_atTop_zero.comp tendsto_oddCut).div_const v.re
 
 theorem tendsto_outerCut {v : ℂ} (hr : 0 < v.re) : Tendsto (outerCut v) atTop atTop :=
@@ -138,7 +139,7 @@ private lemma jumpMass_sum (b : ℂ) (r : ℕ → ℂ) (m n : ℕ) (h : n + 2 �
     simp only [Finset.mem_filter, Finset.mem_range, jumpSite_lt_iff]
     omega
   rw [← Finset.sum_filter, hS, Finset.sum_range_succ', add_comm]
-  <;> rfl
+  rfl
 
 /-- The lower and upper sides are traversed with the same positive parameter.
 The two vertical edges are retained explicitly. -/
@@ -279,8 +280,10 @@ theorem norm_gammaRatio_one_add_imaginary (y : ℝ) :
   simp only [norm_mul, norm_conj, norm_inv, norm_neg, mul_inv]
   calc
     _ = (‖w‖ * ‖u‖⁻¹) * ((‖Gamma u‖ * ‖Gamma u‖⁻¹) * (‖Gamma v‖ * ‖Gamma v‖⁻¹)) := by ring
-    _ ≤ 1 := mul_le_one₀ (mul_inv_le_one_of_le₀ hwu (norm_nonneg _)) (by positivity)
-      (mul_le_one₀ mul_inv_le_one (by positivity) mul_inv_le_one)
+    _ ≤ 1 := by
+      refine (mul_le_of_le_one_left (by positivity)
+        (mul_inv_le_one_of_le₀ hwu (norm_nonneg _))).trans ?_
+      exact (mul_le_of_le_one_left (by positivity) mul_inv_le_one).trans mul_inv_le_one
 
 /-- One shift propagates the estimate without dividing by a possibly vanishing quotient. -/
 lemma norm_gammaRatio_shift_le {z : ℂ} (hz : 0 < z.re) (h : ‖gammaRatio z‖ ≤ ‖z‖) :
@@ -361,7 +364,6 @@ theorem verticalCap_far {v : ℂ} (hr : 0 < v.re) (hi : 0 < v.im)
     dsimp [B, outerCut]
     rw [neg_mul]
     field_simp
-    <;> ring
   refine cap_tendsto_zero_of_bound (C := B) hi (Eventually.of_forall fun n =>
     (outerCut_pos hr n).le) hlim (Eventually.of_forall fun n => ?_)
   intro y hy

@@ -1,5 +1,11 @@
 # Lean 形式化
 
+**整题已完成，Comparator 判定为 `accepted`。** [主定理](output/Solution.lean#L112) · [最终类型和传递公理](work/check/Final.txt) · [原始判定](work/check/Comparator.json) · [导出散列](work/check/Export.json)
+
+[复现说明](output/README.md) · [双语证明索引](output/PROOF.md) · [原稿映射](work/MAP.md) · [证明补充](work/BRIDGE.md) · [查重与移植](work/UPSTREAM.md) · [状态](work/STATE.md)
+
+按协调端指令使用固定版本的独立导出和 Lean 默认内核对照。macOS 上未启用沙箱，未运行整套重放。分批增量验收记录见[编译表](work/check/Build.tsv)。
+
 ## 任务
 
 ### 形式化目标

@@ -67,7 +67,7 @@ def physicalLp (ρ β : ℂ) : Lp ℂ ∞ μ := by
 theorem physicalLp_eq (hi : 0 < ρ.im) (hβ : 0 < (β * ρ).re) :
     physicalLp ρ β = (physicalWeight_mem hi hβ).toLp _ := by
   classical
-  rw [physicalLp, dif_pos (physicalWeight_mem hi hβ)]
+  rw [physicalLp, dite_eq_left (physicalWeight_mem hi hβ)]
 
 theorem analyticAt_physicalLp (hi : 0 < ρ.im) (hβ : 0 < (β * ρ).re) :
     AnalyticAt ℂ (physicalLp ρ) β := by
@@ -164,8 +164,8 @@ theorem analyticAt_physicalEntry (hr : 0 < ρ.re) (hi : 0 < ρ.im) (hB : 0 < B)
     rw [physicalLp_eq hi (physical_pos hr hB)]
     exact analyticAt_rayEntry hr hi (physical_mem hr hi hB)
       (physicalOperator_unit hr hi hB hA hX) a b
-  exact (hM.comp (analyticAt_physicalLp hi (physical_pos hr hB))).restrictScalars.comp
-    (Complex.ofRealCLM.analyticAt B)
+  exact (hM.comp (analyticAt_physicalLp hi (physical_pos hr hB))).restrictScalars.comp_of_eq
+    (Complex.ofRealCLM.analyticAt B) rfl
 
 /-- The exact choice of rapidity inverse used by the statement. -/
 theorem analyticAt_physicalEntry_coupling (hr : 0 < ρ.re) (hi : 0 < ρ.im)
@@ -181,7 +181,7 @@ theorem analyticAt_physicalEntry_coupling (hr : 0 < ρ.re) (hi : 0 < ρ.im)
   have ha : AnalyticAt ℝ (fun x : ℝ => x⁻¹ / 2 - Real.log 2) v := by
     have hn := hv.1.ne'
     fun_prop
-  exact (analyticAt_physicalEntry hr hi hp hA hX a b).comp ha
+  exact (analyticAt_physicalEntry hr hi hp hA hX a b).comp_of_eq ha rfl
 
 /-- Exact reconstruction on the physical ray. The as yet independent inputs
 are a real-part kernel with a positive gap and a representative of the forcing. -/

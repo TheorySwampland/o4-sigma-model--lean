@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | [Borel identification，Source and convention](../input/manuscript/work/borel-structure.md#source-and-convention) | `kernelCoeff_eq_complex`, `hasSum_complexKernelGerm` | 全部自然数阶，开单位圆盘上的实际幂级数 |
 | [Operator argument，O(4) kernel](../input/manuscript/work/analytic-bridge.md#o4-kernel) | `gammaRatio_pole`, `tendsto_gammaRatio_residue` | 每个正整数 ℓ 的极点 2ℓ，原题双阶乘归一化 |
-| [Exact reconstruction，Diagonal observable and bulk residue](../input/manuscript/work/exact-reconstruction.md#diagonal-observable-and-bulk-residue) | `hasDerivAt_gammaRatio_one`, `diagonal_bulk` | R(1)=0、R′(1)=−1 与固定体项。原稿中两项正则值允许任意有限复数，尚须从 Bethe 方程推出对角公式 |
+| [Exact reconstruction，Diagonal observable and bulk residue](../input/manuscript/work/exact-reconstruction.md#diagonal-observable-and-bulk-residue) | `hasDerivAt_gammaRatio_one`, `diagonal_bulk` | R(1)=0、R′(1)=−1 与固定体项。本引理允许任意有限正则值，独立 Bethe 对角公式见下文 Physical boundary 和 Uniform inverse |
 | [Borel identification，Angular gluing](../input/manuscript/work/borel-structure.md#angular-gluing-and-summability) | `IsBorelBranch.eq_on_ray`, `IsUpperSum.eq_on_physical`, `tendsto_ray_integral` | 唯一性与可积假设下的极限。每个方向只在自己的初始区间上计算 |
 | [Borel identification，Gevrey estimate](../input/manuscript/work/borel-structure.md#gevrey-estimate) | `O4.Gevrey.remainder_conv`, `O4.Gevrey.bound_conv` | 复 Banach 空间双线性配对，按三角截断逐项控制，系数界与两因子余项界为前提 |
 
@@ -36,7 +36,7 @@
 | --- | --- | --- |
 | [BBV (59)](../input/manuscript/work/borel-structure.md#weighted-equation) | [Carleman.Entry](../output/O4/Carleman/Entry.lean) | `basisEntry_succ` 和 `basisEntry_succ_complex` 把三重截断重排为配对卷积，复配对不含共轭。每一项均验证可积 |
 | [Gevrey estimate](../input/manuscript/work/borel-structure.md#gevrey-estimate) | [Gamma.Remainder](../output/O4/Gamma/Remainder.lean) | `kernelCoeff_geometric` 对每一自然数给出同一常数乘 2 的相应次幂 |
-| [Borel identification](../input/manuscript/work/borel-structure.md#angular-gluing-and-summability) | [Borel.Germ](../output/O4/Borel/Germ.lean) | `HasFactorialBound.germ` 从系数阶乘界得到导数芽和原题的实际 HasSum。局部芽尚需延拓至整条射线 |
+| [Borel identification](../input/manuscript/work/borel-structure.md#angular-gluing-and-summability) | [Borel.Germ](../output/O4/Borel/Germ.lean) | `HasFactorialBound.germ` 从系数阶乘界得到导数芽和原题的实际 HasSum。整条射线的延拓由下文 Lateral sum 另证 |
 | [Exact observable](../input/manuscript/work/exact-reconstruction.md) | [Bethe.Decay](../output/O4/Bethe/Decay.lean) | `kernel_bounds` 证明核非负且 x²K(x) ≤ 1，`integral_kernel` 给总积分 1。用于零频消去 |
 
 ## Lateral sum
@@ -52,7 +52,7 @@
 
 ## Reconstruction
 
-[Sector.Reconstruction](../output/O4/Sector/Reconstruction.lean) 把原稿 [Sector convergence](../input/manuscript/work/sector-convergence.md) 与 [Exact reconstruction](../input/manuscript/work/exact-reconstruction.md) 的离散消去接起来。`evalSector_flip` 通过反转全部有序分拆保留总阶。`physical_sum_of_solution` 在每个 B>0 使用题定的权，先证绝对收敛，后识别离散方程解。`reconstruction` 将三项轮廓修正与耗散求逆转成严格的压缩能量等式，仍须证明真实谱与端点前提。
+[Sector.Reconstruction](../output/O4/Sector/Reconstruction.lean) 把原稿 [Sector convergence](../input/manuscript/work/sector-convergence.md) 与 [Exact reconstruction](../input/manuscript/work/exact-reconstruction.md) 的离散消去接起来。`evalSector_flip` 通过反转全部有序分拆保留总阶。`physical_sum_of_solution` 在每个 B>0 使用题定的权，先证绝对收敛，后识别离散方程解。`reconstruction` 将三项轮廓修正与耗散求逆转成严格的压缩能量等式，真实谱与端点前提见下文 Uniform inverse 和 All residues。
 
 ## Angle
 
@@ -62,7 +62,7 @@
 
 [Hankel.Projection](../output/O4/Hankel/Projection.lean) 处理原稿 [Exact reconstruction](../input/manuscript/work/exact-reconstruction.md) 中与独立能量的接合。 `projected_equation`、`projected_energy` 只用投影方程、等距、正交性和首项可逆性。 `Model.edge` 显式定义耗散逆和三个留数修正。 `Model.Valid.series` 从正下界与指数权的坐标条件推出总阶绝对收敛。 `Model.Valid.observed` 将独立的 Bethe 边界测量换成压缩标量。
 
-`reconstruction_of_model` 的结论与原题逐字相同，**定理本身带前提**。在固定 H、K 和数据函数 D、边函数 F 后，需要证明每条边的 `HasUpperGevrey`、每个 B 的 `Valid`、独立密度给出的 `Matches` 及逐条边公式。完整目标草稿[Solution](../draft/Solution.lean)按这些接口组织。假设清单见[项目说明](../output/README.md#conditional-reduction-of-the-full-statement)。
+`reconstruction_of_model` 的结论与原题逐字相同，**定理本身带前提**。在固定 H、K 和数据函数 D、边函数 F 后，需要证明每条边的 `HasUpperGevrey`、每个 B 的 `Valid`、独立密度给出的 `Matches` 及逐条边公式。[Solution](../output/Solution.lean) 逐项证明这些前提。假设清单见[项目说明](../output/README.md#conditional-reduction-of-the-full-statement)。
 
 [归约的完整核查](check/Reduction.txt)含 `#print Hankel.Model.Valid`、`#print Hankel.Model.Matches`、`#print Hankel.Model.edge`，以及 17 个带隐式参数的精确类型和 `#print axioms`。其中 `Bethe.lp_norm_sq_eq_integral` 保留最初进行投影时的 `CompleteSpace` 实例。
 
@@ -131,3 +131,15 @@
 * [Contour](../output/O4/Sector/Contour.lean) 的 `contourEntry_eq_hankelEntry` 逐一核验物理源和内标号的四种配对。 `kernel_identity`、`source_identity`、`output_identity` 区分核、列和双线性输出行，符号见[补证](BRIDGE.md)。
 * [Tilted](../output/O4/Sector/Tilted.lean) 实现倾斜 Laplace 的平方可积性和无共轭配对对称性。[Ray](../output/O4/Sector/Ray.lean) 把这些作用放回每个题定标号的 Cauchy 核。[Scale](../output/O4/Sector/Scale.lean) 在缩放假设下给出同一条目的加权方程公式，不要求指数阻尼本身有有界逆。
 * [Real](../output/O4/Hankel/Real.lean) 用两侧的共轭算子实现核的实部，所得算子仍为复线性。[Ray 核验](check/Ray.txt)给出全部所用定义、27 条选择声明的类型与传递公理。
+
+## All residues
+
+[Wedge](../output/O4/Gamma/Wedge.lean) 的 `RayWedge.boundary_eq_sum` 在实轴截断梯形上逐一减去解析分子给出的主部。下射线减去上射线，两个竖边的方向相反。 [Jump](../output/O4/Gamma/Jump.lean) 的 `upperLowerJump` 取奇数竖截线趋于无穷、内截线趋于零的极限，把所有正偶极点和源点 1 的贡献分开。 [Hankel](../output/O4/Gamma/Hankel.lean) 的 `gammaMomentIntegral_jump` 验证加权 Gamma 商的全部条件，适用于 $A>0$ 及 $k=0,1,2$。
+
+[Correction](../output/O4/Gamma/Correction.lean) 分别在 $A=2B+x$ 和 $A=2B$ 识别核、源项和双源标量的三条公式。$k=2$ 在 $z=1$ 有留数 $-e^{-A}$，给能量保留独立的 $-2i\nu$ 体项。$k=0,1$ 在该点没有额外留数。参见[原稿对角项](../input/manuscript/work/exact-reconstruction.md#diagonal-observable-and-bulk-residue)、[逐项核验](check/Jump.txt)。
+
+## Exact equality
+
+[Physical](../output/O4/Sector/Physical.lean) 的 `Represents.entry` 从三项实矩和跃变推得逐条目表示，`fixed_reconstruction` 对按题面次序的总阶级数求和。[Matching](../output/O4/Sector/Matching.lean) 的 `fixedEntry_eq_actual_initial` 对每条尺度给出自己的正实初段。[Representation](../output/O4/Hankel/Representation.lean) 的 `operator_eq`、`forcing_eq`、`direct_eq` 分别给出真实压缩的三项表示，`Hankel.represents` 对任意 $B>0$ 和任意第一象限射线同时成立。
+
+[Solution](../output/Solution.lean) 将上面所有条件实例化，完整类型和传递公理见 [Final](check/Final.txt)。 [双语稿件索引](../output/PROOF.md)给出可直接引用的对应关系。

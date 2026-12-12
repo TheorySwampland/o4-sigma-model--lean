@@ -11,9 +11,11 @@ import Mathlib.Tactic.Ring
 /-!
 # O(4) reconstruction
 
-DRAFT. This file is the end of a source tree still awaiting kernel checks.
-Its imports depend on additional pending drafts. It is excluded from the
-verified project. The input challenge is never imported.
+The physical entries use one fixed ray on the full physical interval.
+For each admissible direction they agree with the rotated Carleman solution
+on a possibly shorter initial interval. The Fourier model comes from the
+independent finite-interval Bethe density. The proof imports the pinned
+definitions and does not import the challenge.
 -/
 
 @[expose] public section

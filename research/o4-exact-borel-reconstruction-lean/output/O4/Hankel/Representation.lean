@@ -53,8 +53,8 @@ theorem probeOnRay_ae (hr : 0 < ρ.re) (hi : 0 < ρ.im) (a : Probe) :
     ⇑(probeOnRay hr hi a) =ᵐ[μ] fun s ↦ rational a (ρ * (s : ℂ)) := by
   cases a with
   | none =>
-    simpa only [probeOnRay, rayPole, index, if_true, ofReal_one, rational]
-      using raySource_apply hi 0
+    filter_upwards [raySource_apply hi 0] with s hs
+    simp [probeOnRay, hs, rayPole, index, rational]
   | some a => exact tilted_test hr a
 
 theorem tilted_form (hB : 0 < B) (hr : 0 < ρ.re) (hi : 0 < ρ.im) (a b : Probe) :
@@ -73,7 +73,7 @@ theorem pairing_as_real (hB : 0 < B) (hr : 0 < ρ.re) (hi : 0 < ρ.im) (a b : Pr
     ⟪vector a, J B (vector b)⟫_ℂ =
       ((pairing (probeOnRay hr hi a)
         (multiply (physical_mem hr hi hB) (probeOnRay hr hi b))).re : ℂ) := by
-  rw [tilted_form, pairing_on_ray hB hr hi]
+  rw [tilted_form hB hr hi, pairing_on_ray hB hr hi]
 
 theorem operator_eq (hB : 0 < B) (hr : 0 < ρ.re) (hi : 0 < ρ.im) :
     X B = realOperator (weightedLaplace hr (physical_mem hr hi hB) ∘L tiltedLaplace hr) := by
@@ -97,7 +97,7 @@ theorem direct_eq (hB : 0 < B) (hr : 0 < ρ.re) (hi : 0 < ρ.im) :
   change direct B = _ at h
   have hform : form B gammaRatio none none = gammaMoment (2*B) 2 := by
     funext z
-    simp only [form, rational, gammaMoment, ofReal_mul, ofReal_ofNat, div_eq_mul_inv, inv_pow]
+    simp only [form, rational, gammaMoment, ofReal_mul, ofReal_ofNat, div_eq_mul_inv, ← inv_pow]
     ring
   rw [h, hform, realMoment, add_zero]
   rfl
@@ -109,7 +109,8 @@ theorem represents (hB : 0 < B) (hr : 0 < ρ.re) (hi : 0 < ρ.im) :
   · rw [operator_eq hB hr hi]
     have h := realOperator_kernel (weightedLaplace_kernel hr hw)
       (fun _ ht ↦ rayKernel_mem hr hw ht)
-    simpa only [physicalKernel_eq, realMoment] using h
+    simp only [physicalKernel_eq] at h
+    exact h
   · rw [forcing_eq hB hr hi]
     filter_upwards [realVector_ae (weightedLaplace hr hw (raySource hi 0)),
       weightedLaplace_source hr hi hw 0] with t h h'

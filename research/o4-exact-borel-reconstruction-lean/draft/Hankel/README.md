@@ -11,7 +11,7 @@ These files describe the remaining physical comparison. Consult the [verificatio
 | [Probe](../../output/O4/Hankel/Probe.lean) | Reduce each matrix element of the compression to an angular-frequency integral on the imaginary axis with two rational test factors. |
 | [Real](../../output/O4/Hankel/Real.lean) | Realize the real part of an integral kernel as a complex-linear operator by conjugation on both sides. |
 | [Rotate](../../output/O4/Hankel/Rotate.lean) | Move the matrix element to a fixed first-quadrant ray by [logarithmic coordinates and quadratic decay](../../output/O4/Contour/Rotate.lean). |
-| [Representation](Representation.lean) | Derive the same three real-part moments for every ray, separately identifying the operator, forcing and scalar. |
+| [Representation](../../output/O4/Hankel/Representation.lean) | Derive the same three real-part moments for every ray, separately identifying the operator, forcing and scalar. |
 | [Gap](../../output/O4/Hankel/Gap.lean) | Approximate the imaginary-axis phase by the midpoint of a chord, compute the compressed reference form, and bound the remaining operator in norm. |
 | [Energy](../../output/O4/Hankel/Energy.lean) | Combine the uniform inverse estimate, the independent density and the physical projection to give the exact energy before the contour expansion. |
 

@@ -13,7 +13,7 @@
     $$
     每一角域 $|u|<r_\pm$、$\operatorname{Im}(uz_\pm)>\eta|u|$ 都开且凸。选 $R=\min(r_+,r_-)$。两域的交含整个短正实段。若两种真实方程解在该段给出同一条目，则复解析唯一性使它们在交集上一致。一致 Gevrey 估计分别取两组常数的较大值即可。此法无需把扇形估计统一到 $d=0$，也无需假定在整个复交集上的换射线等式。
 
-[Matching](../draft/Sector/Source/Matching.lean) 在短正实段取 $\rho=vz$。原始耦合使 $e^{-zx}4^{\rho x}=e^{-2B\rho x}$。用两种乘积次序的逆算子恒等式把加权方程的输出还原到轮廓条目。余下的同段一致性来自下文同一组实频数据。原稿对形式系数的逐阶方程仍全部保留，不能从实轴初段相等直接推出那些系数。
+[Matching](../output/O4/Sector/Matching.lean) 在短正实段取 $\rho=vz$。原始耦合使 $e^{-zx}4^{\rho x}=e^{-2B\rho x}$。用两种乘积次序的逆算子恒等式把加权方程的输出还原到轮廓条目。余下的同段一致性来自下文同一组实频数据。原稿对形式系数的逐阶方程仍全部保留，不能从实轴初段相等直接推出那些系数。
 
 ## 由测试函数旋转到虚轴
 
@@ -38,7 +38,7 @@ $$
 $$
 X=(T+KTK)/2,\qquad W=(g+Kg)/2,\qquad j=\operatorname{Re}C.
 $$
-第一式右边是复线性算子。其积分核是在核上取实部，并非在输出向量上取实部。两边都保持原本的 $L^2$ 语义。这三式就是 [Represents](../draft/Sector/Source/Physical.lean) 的来源。
+第一式右边是复线性算子。其积分核是在核上取实部，并非在输出向量上取实部。两边都保持原本的 $L^2$ 语义。这三式就是 [Represents](../output/O4/Sector/Physical.lean) 的来源。
 
 ## 不依赖 B 的正下界
 
@@ -100,6 +100,6 @@ $$
 f(x)=\int_0^\infty g(t)x(t)\,dt
 =\langle W,x\rangle-i\langle d,V^*x\rangle .
 $$
-这是 [commonTest](../draft/Sector/Source/Physical.lean) 和 [Model.edge](../output/O4/Hankel/Projection.lean) 所用的符号。内积第一槽共轭线性，直接写 $\langle g,x\rangle$ 会给 $+i$。标量中的 $+i\nu$ 来自双源在 1 的留数，最后解出独立能量时得到 $-2i\nu$。
+这是 [commonTest](../output/O4/Sector/Physical.lean) 和 [Model.edge](../output/O4/Hankel/Projection.lean) 所用的符号。内积第一槽共轭线性，直接写 $\langle g,x\rangle$ 会给 $+i$。标量中的 $+i\nu$ 来自双源在 1 的留数，最后解出独立能量时得到 $-2i\nu$。
 
 The output is a complex-linear functional of the second slot. The contour pairs without conjugating $g$. This distinction fixes the sign of the discrete row. The double-source residue contributes only to the scalar term. The row and the column must be checked separately before the finite ordered paths are summed.

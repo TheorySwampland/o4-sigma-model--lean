@@ -1,0 +1,62 @@
+{
+  "roots": [
+    "Quot",
+    "Quot.mk",
+    "Quot.lift",
+    "Quot.ind",
+    "ResearchAtlas.Atlas0062O4ExactBorelReconstruction.exact_borel_reconstruction",
+    "propext",
+    "Quot.sound",
+    "Classical.choice",
+    "Nat.add",
+    "Nat.sub",
+    "Nat.mul",
+    "Nat.pow",
+    "Nat.gcd",
+    "Nat.div",
+    "Nat.mod",
+    "Nat.beq",
+    "Nat.ble",
+    "Nat.land",
+    "Nat.lor",
+    "Nat.xor",
+    "Nat.shiftLeft",
+    "Nat.shiftRight",
+    "String.ofList",
+    "Char.ofNat",
+    "List",
+    "eagerReduce",
+    "Nat",
+    "String",
+    "String.mk",
+    "Char",
+    "optParam",
+    "autoParam",
+    "semiOutParam",
+    "outParam"
+  ],
+  "exports": [
+    {
+      "module": "Challenge",
+      "file": "Challenge.ndjson",
+      "bytes": 187785486,
+      "sha256": "f951bb8c61f6fa73d4a560099757f5da0d57f57c1282254e23a4e99ca5d5ddb9"
+    },
+    {
+      "module": "Solution",
+      "file": "Solution.ndjson",
+      "bytes": 483200509,
+      "sha256": "ffb72bcd2a784782c6187fb360fe5950830ab93036af931e141084e56c8f783f"
+    }
+  ],
+  "command": [
+    "lake",
+    "comparator",
+    "--inadvisably-no-sandbox",
+    "--json",
+    "--challenge-from-export",
+    "../draft/.cache/compare/Challenge.ndjson",
+    "--solution-from-export",
+    "../draft/.cache/compare/Solution.ndjson"
+  ]
+}

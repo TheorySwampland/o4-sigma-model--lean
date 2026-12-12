@@ -1,6 +1,6 @@
 name = "o4_borel"
 version = "0.1.0"
-defaultTargets = ["O4"]
+defaultTargets = ["Solution"]
 
 [leanOptions]
 autoImplicit = false
@@ -26,3 +26,11 @@ globs = ["PaperLib.+"]
 [[lean_lib]]
 name = "O4"
 globs = ["O4.+"]
+
+[[lean_lib]]
+name = "Solution"
+
+# Only the comparison uses this separate input. Solution imports Definition.
+[[lean_lib]]
+name = "Challenge"
+srcDir = "../input/atlas/lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction"

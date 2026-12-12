@@ -1,6 +1,10 @@
 # Gamma 商与轮廓跃变的续接说明
 
-## 核验边界
+## 当前核验
+
+05:16 UTC，主路径的 13 个 Gamma 模块均已通过 Lean。早期清单之后的验证结果见 [Growth](../../work/check/Growth.txt) 和 [Jump](../../work/check/Jump.txt)。[Audit.lean](Audit.lean) 保留原核验计划。实际执行了输出项目下分开的检查文件。整题核验见 [Final](../../work/check/Final.txt)。
+
+## 早期记录
 
 截至 2026-12-12 03:57 UTC，以下六个正式模块共 700 行，已分别在单元锁定的 Lean 4.37.0-rc1 环境通过编译。时间取自本单元的队列记录，含共享锁等待，不能推算账号使用量。所有结论以原始 Definition 为入口。完整 `exact_borel_reconstruction` 的核验仍需独立完成。
 
@@ -17,7 +21,7 @@
 
 ## 恢复顺序
 
-资源优先级变更后，暂停提交新的编译请求。后续验收按主端安排进行，继续使用同一依赖缓存和单线程增量，避免同时构建多个目标。下表以模块名标记逻辑位置，`Source/` 中的文件按同名放回 `output/O4/Gamma/` 后方能按常规路径导入。若已有同名文件，应先比较版本。
+主端在同一依赖缓存和共享低优先队列下逐项核验。表中各项指向核验后的源码。
 
 | 顺序 | 模块 | 先决模块 | 内容及验收点 |
 | --- | --- | --- | --- |
@@ -25,10 +29,10 @@
 | 1 | TauCeti.Analysis.Complex.SectorBounds | Mathlib.Analysis.SpecialFunctions.Complex.Arg | [原始 SHA-256 第 19 行](long/source.sha256#L19)，04:35:48 UTC 已原样通过，SHA-256 与原始文件相同 |
 | 2 | [O4.Gamma.Sector](../../output/O4/Gamma/Sector.lean) | SectorBounds、Factor、Remainder | Euler 乘积比，闭角扇区界，任意阶的全扇区 Taylor 余项。04:37:56 UTC 通过 |
 | 3 | [O4.Gamma.HalfPlane](../../output/O4/Gamma/HalfPlane.lean) | Sector | 右半平面除零点的解析与非零性，零点附近的平方根阶，以及闭半平面倒数模长不超过 1 |
-| 4 | [O4.Gamma.Wedge](Source/Wedge.lean) | Diagonal、Pole | 解析分子、有限主部消去、梯形边界的对数分支与方向。此支可在第 1 步前独立开始 |
-| 5 | [O4.Gamma.Jump](Source/Jump.lean) | Wedge、Factor | 两条分离射线的无穷跃变，近端与远端封口的充分条件，以及奇数竖线估计 |
-| 6 | [O4.Gamma.Hankel](Source/Hankel.lean) | Jump、Sector、Weight | 验证 A>0、0≤k≤2 的全部射线积分和留数级数条件，给出归一化后的三种共轭差 |
-| 7 | [O4.Gamma.Correction](Source/Correction.lean) | Hankel、[O4.Sector.Mode](../../output/O4/Sector/Mode.lean) | 对接 `dampingKernel`、`sourceCorrection`、`scalarCorrection`。Mode 还需要 Reconstruction 与 Carleman.Schur |
+| 4 | [O4.Gamma.Wedge](../../output/O4/Gamma/Wedge.lean) | Diagonal、Pole | 解析分子、有限主部消去、梯形边界的对数分支与方向。此支可在第 1 步前独立开始 |
+| 5 | [O4.Gamma.Jump](../../output/O4/Gamma/Jump.lean) | Wedge、Factor | 两条分离射线的无穷跃变，近端与远端封口的充分条件，以及奇数竖线估计 |
+| 6 | [O4.Gamma.Hankel](../../output/O4/Gamma/Hankel.lean) | Jump、Sector、Weight | 验证 A>0、0≤k≤2 的全部射线积分和留数级数条件，给出归一化后的三种共轭差 |
+| 7 | [O4.Gamma.Correction](../../output/O4/Gamma/Correction.lean) | Hankel、[O4.Sector.Mode](../../output/O4/Sector/Mode.lean) | 对接 `dampingKernel`、`sourceCorrection`、`scalarCorrection`。Mode 还需要 Reconstruction 与 Carleman.Schur |
 | 8 | [Audit.lean](Audit.lean) | Phase、HalfPlane、Correction | 查类型和公理，保留真实输出。如果部分模块仍未验收，可以先检查相应已过的子集 |
 
 Phase 160 行、Sector 391 行、HalfPlane 177 行由主端实编后移入正式项目，最后一项于 04:39:34 UTC 通过。各文件的 `public import` 保留原模块布局，后续转移以 [STATE](../../work/STATE.md) 和 [实际核验表](../../work/check/Build.tsv) 为准。仍在草稿区的源码不计入已通过行数。
@@ -43,4 +47,4 @@ Sector 的论证将 s=(1+z)/2 代入 D(s)=Γ(s)Γ(s+1)/Γ(s+1/2)²。每个 Eule
 
 Wedge 与 Jump 的目标轮廓有两个截断参数。近端实部趋于 0，远端实部依次取 3、5、7 等，始终避开正偶极点。用切于原点的圆盘包住每条有限轮廓，在盘内消去有限个主部并用 Mathlib 的 `DifferentiableOn.isExactOn_ball`。正方向给出下射线积分减上射线积分等于 2πi 乘留数和。[PaperLib 的 StripResidue](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/Analysis/Complex/StripResidue.lean)处理带域与有限极点，缺少本题的无限正偶序列和锥形截断，故此处采用局部主部消去。
 
-[对角 observable 和体项](../../input/manuscript/work/exact-reconstruction.md)需要两个源分母。Hankel 中权为 exp(−Az)R(z)/(1−z)^k。k=0、1 在 z=1 处的留数均为 0，k=2 的留数为 −exp(−A)。正偶极点处的权为 exp(−2A(j+1))/(1−2(j+1))^k。A=2B+x 时，对应的正偶留数和分别为 `dampingKernel B x` 与 `sourceCorrection B x`。A=2B 且 k=2 时，全留数和为 `scalarCorrection B − nu B`。这给出带符号的源修正。与独立 Bethe 对象的等式需由物理方程另行证明。
+[对角 observable 和体项](../../input/manuscript/work/exact-reconstruction.md)需要两个源分母。Hankel 中权为 exp(−Az)R(z)/(1−z)^k。k=0、1 在 z=1 处的留数均为 0，k=2 的留数为 −exp(−A)。正偶极点处的权为 exp(−2A(j+1))/(1−2(j+1))^k。A=2B+x 时，对应的正偶留数和分别为 `dampingKernel B x` 与 `sourceCorrection B x`。A=2B 且 k=2 时，全留数和为 `scalarCorrection B − nu B`。这给出带符号的源修正。与独立 Bethe 对象的等式见 [Hankel.Energy](../../output/O4/Hankel/Energy.lean) 和 [Solution](../../output/Solution.lean)。

@@ -1,10 +1,10 @@
 # 接续核验
 
-本目录有一条贯穿题面全部量词的源码草案。草案包含待检查模块，不能用来声称整题已通过 Lean。[状态记录](../work/STATE.md)给出按时间区分的实测结果。题面是 [Comparator 的原始声明](../input/atlas/lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Challenge.lean)，项目只导入无占位证明的 Definition。
+完整证明及其全部依赖已通过 Lean 并移至 [output](../output/)。本目录保留研发脚本、历史记录和不参与主定理的可选草稿。[状态记录](../work/STATE.md)给出按时间区分的实测结果。题面是 [Comparator 的原始声明](../input/atlas/lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Challenge.lean)，项目只导入无占位证明的 Definition。
 
 ## 导航
 
-* [Solution](Solution.lean) 连接固定物理射线、短正实段、一般角域、逐扇区求和与独立 Bethe 密度。目标声明文本与原题逐字核对。该源是拟议证明，尚未通过 Lean。
+* [Solution](../output/Solution.lean) 连接固定物理射线、短正实段、一般角域、逐扇区求和与独立 Bethe 密度。目标声明文本与原题逐字核对。实际类型与公理记录见 [Final](../work/check/Final.txt)。
 * [Carleman](Carleman/README.md) 处理加权形式解、全阶系数、复缩放、解析性和 Gevrey 估计。[Borel](../output/O4/Borel/Angle.lean) 只用两条第一象限射线覆盖任一上侧相切圆盘。两域交集由短正实段唯一确定。
 * [Gamma](Gamma/STATUS.md) 处理上角扇区一致估计、虚轴相位、锥形轮廓与三个跃变。备选的 GammaRatio 移植不在主路径。
 * [Bethe](Bethe/Physical.md) 从独立密度导出外部方程，处理零频与半平面条件。[Hardy](../output/O4/Hardy/Trace.lean) 用经选取的 GDM Paley–Wiener 逆定理和本项目的 Fourier 识别把两个解析函数变为真实半轴向量。

@@ -1,13 +1,12 @@
 # 状态
 
-整题尚未证明。按仓内 Alpha 流程建立独立项目，原声明与原稿见[输入](../input/README.md)，查重见[上游](UPSTREAM.md)。
+**整题已通过 Lean 和锁定版 Comparator。** [原题](../input/atlas/lean/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Challenge.lean)与[解答](../output/Solution.lean#L112)的声明相同。 [最终类型与传递公理](check/Final.txt) 仅含标准三项。[独立导出](check/Export.json)交由 [Comparator](check/Comparator.json) 核验，结论为 `accepted`。05:23 UTC 的验收范围与未执行项目见文末。
 
 ## 当前结论
 
-* [无条件结果](MAP.md)包括指定加权基底的全部阶存在唯一、所有正快度上独立 Bethe 密度的存在唯一、边值方程和[无附加假设的能量公式](check/Gap.txt)、逐个有序分拆扇区的导数 Borel 芽收敛。其余单项见[编译表](check/Build.tsv)与类型实录。
-* [上侧和条件](../output/O4/Borel/Upper.lean)、[两尺度拼合](../output/O4/Borel/Angle.lean)、[全阶扇区汇总](../output/O4/Sector/Reconstruction.lean)和[全题条件归约](../output/O4/Hankel/Projection.lean)已分别编译。真实边值的半轴投影和压缩正下界已核验。归约仍需离散数据、物理边的表示和解析估计。
-* [拟议的完整源码](../draft/Solution.lean)仍有未通过核验的传递依赖。只读命令 `uv run --no-project draft/tree.py` 列出尚在草稿区的依赖路径，按导入顺序排列。未通过整题 Comparator。不可将文字比对或条件归约列为整题验收。
-* 现行调度遵循 03:50 UTC 降优先指令，详见 [接续导航](../draft/README.md)。旧的三队列说明仅作历史记录。
+* [双语证明索引](../output/PROOF.md)和[逐模块对照](MAP.md)给出原稿、题定概念和 Lean 结果的对应。原始材料见[输入](../input/README.md)，外部成果与移植范围见[上游](UPSTREAM.md)。
+* [Solution](../output/Solution.lean) 完成有条件归约 `reconstruction_of_model` 的四个前提，另给 `physicalSector_energy`，对每个正 B 的任意题定密度证明绝对收敛与复等式。没有改写密度、基、Borel 分支或能量。
+* [编译表](check/Build.tsv)按模块记录成功的增量检查。下文按 UTC 保留当时的进度，早先的未验清单和队列状态均为历史记录。可选草稿不参与主定理。最终检查使用单队列、低进程优先级和一个 Lean 线程。
 
 ## 02:56 UTC
 
@@ -55,7 +54,7 @@
 
 ## 04:16 UTC
 
-已把最末端整题的拟议证明写在 [草案](../draft/Solution.lean)，仅作续接。对照原题时程序按字符比较完整声明，递归找出全部本地依赖，未发现 Challenge 导入。这个检查不检验 Lean 类型或证明。首次清点显示 Solution 的局部传递依赖含 output 下 61 个文件 15,832 行和草稿区 46 个文件 10,915 行，含第三方选取、注释与文件头。两个数字都不是独立新定理的行数。其后每次模块验收移动会改变这组统计。入口、次序和恢复脚本见[草稿导航](../draft/README.md)。
+已把最末端整题的拟议证明写在 [草案](../output/Solution.lean)，仅作续接。对照原题时程序按字符比较完整声明，递归找出全部本地依赖，未发现 Challenge 导入。这个检查不检验 Lean 类型或证明。首次清点显示 Solution 的局部传递依赖含 output 下 61 个文件 15,832 行和草稿区 46 个文件 10,915 行，含第三方选取、注释与文件头。两个数字都不是独立新定理的行数。其后每次模块验收移动会改变这组统计。入口、次序和恢复脚本见[草稿导航](../draft/README.md)。
 
 [补证](BRIDGE.md)给出跨射线平方可积性、相切圆盘两尺度拼接、虚轴矩阵元、第一象限代数归纳与投影公式。主线现以虚轴相位中点对应的正移位 Carleman 形式追求统一正界。早期已核验的紧性判据仍独立保留。后续只按交付所需单模块增量核验，每次一条实际 Lean 命令，继续服从 Ising 优先级。
 
@@ -168,3 +167,40 @@
 这六个模块共 1,427 行，成功检查均无诊断。 `analyticAt_multiplierEntry` 原先类型推断超过 200,000 心跳，已显式指定射线、算子和源，并单独提高本引理的有限心跳预算。[27 条核验](check/Ray.txt)含等待 5.9 秒，CPU 2.046 秒。累计 199 项声明的传递公理只见标准三项。O4 共 13,704 行。主路径剩 8 份待验源码共 1,940 行。
 
 `output_identity` 验证源测试的共轭位置，`contourEntry_eq_hankelEntry` 保留标号四种组合。`ray_reconstruction` 还要求三项标量跃变和实核表示。05:11 UTC 协调端明确准许在完整无额外前提的整题通过后独立导出，使用固定版默认 Comparator，继续单队列，暂缓整套重放。
+
+## 05:16 UTC
+
+| 已通过模块 | 行 | 含等待秒 | CPU 秒 |
+| --- | ---: | ---: | ---: |
+| [Gamma.Wedge](../output/O4/Gamma/Wedge.lean) | 532 | 2.26 | 2.216 |
+| [Gamma.Jump](../output/O4/Gamma/Jump.lean) | 377 | 33.41 | 2.338 |
+| [Gamma.Hankel](../output/O4/Gamma/Hankel.lean) | 243 | 3.94 | 1.857 |
+| [Gamma.Correction](../output/O4/Gamma/Correction.lean) | 91 | 1.84 | 1.286 |
+
+共 1,243 行，O4 累计 14,947 行。Wedge 第 387 行有一处未用化简参数提示。[23 项核验](check/Jump.txt)含等待约 2 秒，CPU 1.574 秒。第一个封口趋于零，第二个封口沿奇整数趋于无穷，未将无穷极点截为固定个数。源极点在两源时单独贡献 $-e^{-A}$。
+
+## 05:18 UTC
+
+| 已通过模块 | 行 | 含等待秒 | CPU 秒 |
+| --- | ---: | ---: | ---: |
+| [Sector.Physical](../output/O4/Sector/Physical.lean) | 318 | 8.63 | 2.817 |
+| [Sector.Matching](../output/O4/Sector/Matching.lean) | 141 | 13.94 | 1.710 |
+| [Hankel.Representation](../output/O4/Hankel/Representation.lean) | 120 | 1.87 | 1.848 |
+| [Solution](../output/Solution.lean) | 123 | 2.08 | 1.753 |
+
+本批 702 行通过，成功时无诊断。[最终 21 项类型与公理](check/Final.txt)在 05:18:02 UTC 通过，含队列 16.24 秒，CPU 1.603 秒。完整目标没有剩余假设。12 份核查共打印 243 次传递公理，覆盖 240 个不同名字。所有结果的公理均为标准三项的子集。05:18:22 UTC 单独构建归档的 Challenge，唯一的占位警告来自该原题输入。其构建发生在解答编译和最终类型检查之后。
+
+[编译清单](check/Build.tsv)中有 109 个模块。主定理依赖闭包含自身共 107 个本地文件 26,753 行。项目全部 O4 加 Solution 共 15,649 行，含注释、移植的 Hardy 逆定理与两个独立 Borel 芽模块。PaperLib 与 TauCeti 选用文件另有 25 份 11,267 行，题面定义 128 行，核验脚本 616 行。此前记录的各批行数均为当批通过的源码量，草稿移动到正式项目时不重复计算。
+
+## 05:23 UTC
+
+固定 Lean 4.37.0-rc1，Git `0b77e12952ad39077d80d8bd6b66d601f225c321`，lean4export 3.1.0。题面和解答分开导出，记录[根声明、文件大小、SHA-256 和命令](check/Export.json)。题面与解答的实际声明、许可公理集合和解答内核重验均通过，见[完整 JSON](check/Comparator.json)。默认内核给出 `success`，总判定 `accepted`，退出码 0。
+
+| UTC | 命令 | 含等待秒 | CPU 秒 |
+| --- | --- | ---: | ---: |
+| 05:18:22 | 仅构建 [Challenge](check/Challenge.txt) | 8.09 | 3.293 |
+| 05:19:39 | 独立导出 Challenge | 42.36 | 9.273 |
+| 05:21:12 | 独立导出 Solution | 76.66 | 23.653 |
+| 05:23:10 | 两份导出送默认 Comparator | 100.69 | 92.087 |
+
+四项均在指定的 ising.lock、nice 12、LEAN_NUM_THREADS=1 下单独执行。报告中解析依赖、构建和导出为 `skipped`，因为输入就是已分别生成的两份原始导出。声明、公理和默认内核三项均实际执行。按固定版仓内 macOS 流程使用 `--inadvisably-no-sandbox`，报告为 `sandboxed: false`。使用共享缓存。按 Owner 降优先安排及协调端指示，没有全量重建、整套重放或 `--paranoid` 外部检查器结果。没有据共享账号额度计算本端消耗。

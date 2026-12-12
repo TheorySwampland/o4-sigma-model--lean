@@ -1,0 +1,291 @@
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator : (ℂ → ℂ) → ℂ → ℂ → Prop :=
+fun f c r => ∃ g, AnalyticAt ℂ g c ∧ g c = r ∧ ∀ᶠ (z : ℂ) in nhdsWithin c {c}ᶜ, (z - c) * f z = g z
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RayWedge.boundary : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RayWedge →
+  (ℂ → ℂ) → ℂ :=
+fun w f => w.lower.integral f - w.upper.integral f + (w.cross w.b).integral f - (w.cross w.a).integral f
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap : ℂ → ℝ → (ℂ → ℂ) → ℂ :=
+fun v t f => ∫ (y : ℝ) in -(v.im * t)..v.im * t, Complex.I * f (↑(v.re * t) + Complex.I * ↑y)
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.oddCut : ℕ → ℝ :=
+fun n => 2 * (↑n + 1) + 1
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment : ℝ → ℕ → ℂ → ℂ :=
+fun A k z => Complex.exp (-↑A * z) * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaRatio z / (1 - z) ^ k
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentMass : ℝ → ℕ → ℕ → ℂ :=
+fun A k j =>
+  ↑(Real.exp (-2 * A)) ^ (j + 1) * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residue (j + 1) /
+    (1 - 2 * (↑j + 1)) ^ k
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral : ℝ → ℕ → ℂ → ℂ :=
+fun A k v =>
+  (∫ (t : ℝ) in Set.Ioi 0, v * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment A k (v * ↑t)) / ↑Real.pi
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator.remove : ∀ {f : ℂ → ℂ} {c r : ℂ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator f c r →
+    ∃ g, AnalyticAt ℂ g c ∧ ∀ (z : ℂ), z ≠ c → g z = f z - r * (z - c)⁻¹
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator.remove' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.analytic_subtract_poles : ∀ {ι : Type u_1} (S : Finset ι)
+  (c r : ι → ℂ),
+  Function.Injective c →
+    ∀ (U : Set ℂ) (f : ℂ → ℂ),
+      (∀ z ∈ U, (∀ i ∈ S, z ≠ c i) → AnalyticAt ℂ f z) →
+        (∀ i ∈ S, ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator f (c i) (r i)) →
+          ∃ G, AnalyticOnNhd ℂ G U ∧ ∀ (z : ℂ), (∀ i ∈ S, z ≠ c i) → f z = G z + ∑ i ∈ S, r i * (z - c i)⁻¹
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.analytic_subtract_poles' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaRatio_hasPoleNumerator : ∀ (j : ℕ),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaRatio (2 * (↑j + 1))
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residue (j + 1))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaRatio_hasPoleNumerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.diagonal_hasPoleNumerator : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator
+  (fun z => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.regularSource z / (1 - z)) 1 (-1)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.diagonal_hasPoleNumerator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.exists_right_tangent_ball : ∀ {K : Set ℂ},
+  IsCompact K → (∀ z ∈ K, 0 < z.re) → ∃ L > 0, K ⊆ Metric.ball (↑L) L
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.exists_right_tangent_ball' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RayWedge.boundary_principal : ∀
+  (w : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RayWedge) {c : ℝ},
+  w.admissible c → (w.boundary fun z => (z - ↑c)⁻¹) = if c < w.v.re * w.b then 2 * ↑Real.pi * Complex.I else 0
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RayWedge.boundary_principal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RayWedge.boundary_eq_sum : ∀
+  (w : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RayWedge) {ι : Type u_1} (S : Finset ι) (c : ι → ℝ)
+  (r : ι → ℂ),
+  Function.Injective c →
+    (∀ i ∈ S, w.admissible (c i)) →
+      ∀ {L : ℝ},
+        w.carrier ⊆ Metric.ball (↑L) L →
+          ∀ {f : ℂ → ℂ},
+            (∀ z ∈ Metric.ball (↑L) L, (∀ i ∈ S, z ≠ ↑(c i)) → AnalyticAt ℂ f z) →
+              (∀ i ∈ S, ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator f (↑(c i)) (r i)) →
+                w.boundary f = 2 * ↑Real.pi * Complex.I * ∑ i ∈ S, if c i < w.v.re * w.b then r i else 0
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RayWedge.boundary_eq_sum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.cappedJump : ∀ {f : ℂ → ℂ} {v b : ℂ} {r : ℕ → ℂ},
+  0 < v.re →
+    0 < v.im →
+      (∀ (z : ℂ), 0 < z.re → z ≠ 1 → (∀ (j : ℕ), z ≠ 2 * (↑j + 1)) → AnalyticAt ℂ f z) →
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator f 1 b →
+          (∀ (j : ℕ), ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator f (2 * (↑j + 1)) (r j)) →
+            ∀ (n : ℕ),
+              ((∫ (t : ℝ) in
+                        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.innerCut v
+                          n..ResearchAtlas.Atlas0062O4ExactBorelReconstruction.outerCut v n,
+                        (starRingEnd ℂ) v * f ((starRingEnd ℂ) v * ↑t)) -
+                      ∫ (t : ℝ) in
+                        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.innerCut v
+                          n..ResearchAtlas.Atlas0062O4ExactBorelReconstruction.outerCut v n,
+                        v * f (v * ↑t)) +
+                    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap v
+                      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.outerCut v n) f -
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap v
+                    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.innerCut v n) f =
+                2 * ↑Real.pi * Complex.I * (b + ∑ j ∈ Finset.range (n + 1), r j)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.cappedJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.upperLowerJump : ∀ {f : ℂ → ℂ} {v b : ℂ} {r : ℕ → ℂ},
+  0 < v.re →
+    0 < v.im →
+      (∀ (z : ℂ), 0 < z.re → z ≠ 1 → (∀ (j : ℕ), z ≠ 2 * (↑j + 1)) → AnalyticAt ℂ f z) →
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator f 1 b →
+          (∀ (j : ℕ), ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator f (2 * (↑j + 1)) (r j)) →
+            MeasureTheory.IntegrableOn (fun t => (starRingEnd ℂ) v * f ((starRingEnd ℂ) v * ↑t)) (Set.Ioi 0)
+                MeasureTheory.MeasureSpace.volume →
+              MeasureTheory.IntegrableOn (fun t => v * f (v * ↑t)) (Set.Ioi 0) MeasureTheory.MeasureSpace.volume →
+                Filter.Tendsto (fun t => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap v t f)
+                    (nhdsWithin 0 (Set.Ioi 0)) (nhds 0) →
+                  Filter.Tendsto
+                      (fun n =>
+                        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap v
+                          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.outerCut v n) f)
+                      Filter.atTop (nhds 0) →
+                    Summable r →
+                      (∫ (t : ℝ) in Set.Ioi 0, (starRingEnd ℂ) v * f ((starRingEnd ℂ) v * ↑t)) -
+                          ∫ (t : ℝ) in Set.Ioi 0, v * f (v * ↑t) =
+                        2 * ↑Real.pi * Complex.I * (b + ∑' (j : ℕ), r j)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.upperLowerJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.norm_gammaRatio_oddCut : ∀ (n : ℕ) (y : ℝ),
+  ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaRatio
+        (↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.oddCut n) + Complex.I * ↑y)‖ ≤
+    ‖↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.oddCut n) + Complex.I * ↑y‖
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.norm_gammaRatio_oddCut' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap_near : ∀ {v : ℂ},
+  0 < v.re →
+    0 < v.im →
+      ∀ {f : ℂ → ℂ},
+        ContinuousWithinAt f {z | 0 < z.re} 0 →
+          Filter.Tendsto (fun t => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap v t f)
+            (nhdsWithin 0 (Set.Ioi 0)) (nhds 0)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap_near' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap_far : ∀ {v : ℂ},
+  0 < v.re →
+    0 < v.im →
+      ∀ {f : ℂ → ℂ} {A C : ℝ},
+        0 < A →
+          0 ≤ C →
+            (∀ (n : ℕ) (y : ℝ),
+                |y| ≤ v.im * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.outerCut v n →
+                  ‖f (↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.oddCut n) + Complex.I * ↑y)‖ ≤
+                    C * Real.exp (-A * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.oddCut n) *
+                      ‖↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.oddCut n) + Complex.I * ↑y‖) →
+              Filter.Tendsto
+                (fun n =>
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap v
+                    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.outerCut v n) f)
+                Filter.atTop (nhds 0)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap_far' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment_source : ∀ (A : ℝ) {k : ℕ},
+  k ≤ 2 →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment A k) 1
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaSourceMass A k)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment_even : ∀ (A : ℝ) (k j : ℕ),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasPoleNumerator
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment A k) (2 * (↑j + 1))
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentMass A k j)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment_even' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment_far : ∀ {v : ℂ},
+  0 < v.re →
+    0 < v.im →
+      ∀ {A : ℝ},
+        0 < A →
+          ∀ (k : ℕ),
+            Filter.Tendsto
+              (fun n =>
+                ResearchAtlas.Atlas0062O4ExactBorelReconstruction.verticalCap v
+                  (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.outerCut v n)
+                  (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment A k))
+              Filter.atTop (nhds 0)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment_far' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment_jump : ∀ {v : ℂ},
+  0 < v.re →
+    0 < v.im →
+      ∀ {A : ℝ},
+        0 < A →
+          ∀ {k : ℕ},
+            k ≤ 2 →
+              (∫ (t : ℝ) in Set.Ioi 0,
+                    (starRingEnd ℂ) v *
+                      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment A k ((starRingEnd ℂ) v * ↑t)) -
+                  ∫ (t : ℝ) in Set.Ioi 0,
+                    v * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment A k (v * ↑t) =
+                2 * ↑Real.pi * Complex.I *
+                  (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaSourceMass A k +
+                    ∑' (j : ℕ), ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentMass A k j)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMoment_jump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral_jump : ∀ {v : ℂ},
+  0 < v.re →
+    0 < v.im →
+      ∀ {A : ℝ},
+        0 < A →
+          ∀ {k : ℕ},
+            k ≤ 2 →
+              (starRingEnd ℂ) (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral A k v) -
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral A k v =
+                2 * Complex.I *
+                  (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaSourceMass A k +
+                    ∑' (j : ℕ), ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentMass A k j)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral_jump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.hankelJump : ∀ {v : ℂ},
+  0 < v.re →
+    0 < v.im →
+      ∀ {A : ℝ},
+        0 < A →
+          (starRingEnd ℂ) (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral A 0 v) -
+              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral A 0 v =
+            2 * Complex.I *
+              ∑' (j : ℕ),
+                ↑(Real.exp (-2 * A)) ^ (j + 1) * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residue (j + 1)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.hankelJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.sourceJump : ∀ {v : ℂ},
+  0 < v.re →
+    0 < v.im →
+      ∀ {A : ℝ},
+        0 < A →
+          (starRingEnd ℂ) (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral A 1 v) -
+              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral A 1 v =
+            2 * Complex.I *
+              ∑' (j : ℕ),
+                ↑(Real.exp (-2 * A)) ^ (j + 1) * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residue (j + 1) /
+                  (1 - 2 * (↑j + 1))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.sourceJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.diagonalJump : ∀ {v : ℂ},
+  0 < v.re →
+    0 < v.im →
+      ∀ {A : ℝ},
+        0 < A →
+          (starRingEnd ℂ) (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral A 2 v) -
+              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral A 2 v =
+            2 * Complex.I *
+              (-↑(Real.exp (-A)) +
+                ∑' (j : ℕ),
+                  ↑(Real.exp (-2 * A)) ^ (j + 1) * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residue (j + 1) /
+                    (1 - 2 * (↑j + 1)) ^ 2)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.diagonalJump' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral_damping : ∀ {v : ℂ} {B x : ℝ},
+  0 < v.re →
+    0 < v.im →
+      0 < B →
+        0 ≤ x →
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral (2 * B + x) 0 v =
+            ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral (2 * B + x) 0 v).re -
+              Complex.I * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.dampingKernel B x
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral_damping' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral_source : ∀ {v : ℂ} {B x : ℝ},
+  0 < v.re →
+    0 < v.im →
+      0 < B →
+        0 ≤ x →
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral (2 * B + x) 1 v =
+            ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral (2 * B + x) 1 v).re -
+              Complex.I * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.sourceCorrection B x
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral_scalar : ∀ {v : ℂ} {B : ℝ},
+  0 < v.re →
+    0 < v.im →
+      0 < B →
+        ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral (2 * B) 2 v).re =
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral (2 * B) 2 v +
+              Complex.I * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.scalarCorrection B -
+            Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaMomentIntegral_scalar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -59,7 +59,7 @@ theorem scalarCorrection_jump (hr : 0 < v.re) (hi : 0 < v.im) (hB : 0 < B) :
       2 * I * (scalarCorrection B - (nu B : ℂ)) := by
   have h := gammaMomentIntegral_jump hr hi (by positivity : 0 < 2 * B) (k := 2) (by decide)
   rw [sub_eq_add_neg (scalarCorrection B), add_comm (scalarCorrection B)]
-  simpa only [gammaSourceMass, if_pos rfl, gammaMomentMass_unshifted, scalarCorrection, nu,
+  simpa only [gammaSourceMass, ite_true, gammaMomentMass_unshifted, scalarCorrection, nu,
     neg_mul] using h
 
 /-- Restoring the upper-side value from its real part and the signed pole sum. -/

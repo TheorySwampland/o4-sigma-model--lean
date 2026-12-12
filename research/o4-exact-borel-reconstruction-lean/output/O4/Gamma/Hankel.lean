@@ -61,17 +61,17 @@ lemma gammaMoment_source (A : ℝ) {k : ℕ} (hk : k ≤ 2) :
     HasPoleNumerator (gammaMoment A k) 1 (gammaSourceMass A k) := by
   have ha : AnalyticAt ℂ (fun z => exp (-(A : ℂ) * z)) 1 := by fun_prop
   interval_cases k
-  · rw [gammaSourceMass, if_neg (by decide : (0 : ℕ) ≠ 2)]
+  · rw [gammaSourceMass, ite_eq_right (by decide : (0 : ℕ) ≠ 2)]
     unfold gammaMoment
     simp only [pow_zero, div_one]
     exact HasPoleNumerator.regular (ha.fun_mul (analyticAt_gammaRatio_strip (by simp) (by simp)))
   · have hr := HasPoleNumerator.regular (ha.fun_mul analyticAt_regularSource_one)
-    rw [gammaSourceMass, if_neg (by decide : (1 : ℕ) ≠ 2)]
+    rw [gammaSourceMass, ite_eq_right (by decide : (1 : ℕ) ≠ 2)]
     apply hr.congr
     filter_upwards [self_mem_nhdsWithin] with z (hz : z ≠ 1)
     rw [gammaMoment, pow_one, regularSource_eq_div hz, mul_div_assoc]
   · have hr := diagonal_hasPoleNumerator.analytic_mul ha
-    rw [gammaSourceMass, if_pos rfl, ofReal_exp, ofReal_neg]
+    rw [gammaSourceMass, ite_eq_left rfl, ofReal_exp, ofReal_neg]
     rw [mul_one, mul_neg_one] at hr
     apply hr.congr
     filter_upwards [self_mem_nhdsWithin] with z (hz : z ≠ 1)
@@ -110,7 +110,7 @@ lemma summable_gammaMomentMass {A : ℝ} (hA : 0 < A) (k : ℕ) :
     (summable_geometric_of_lt_one hq.le (Real.exp_lt_one_iff.mpr (by linarith)))
   refine hs.of_norm_bounded fun j => ?_
   have hden : 1 ≤ ‖1 - 2 * ((j : ℂ) + 1)‖ :=
-    one_le_norm_one_sub (by simp; linarith [Nat.cast_nonneg (α := ℝ) j])
+    one_le_norm_one_sub (by simp)
   rw [gammaMomentMass, norm_div, norm_mul, norm_pow, norm_pow, norm_real,
     Real.norm_of_nonneg hq.le]
   exact (div_le_self (by positivity) (one_le_pow₀ hden)).trans
@@ -211,7 +211,6 @@ theorem gammaMomentIntegral_jump {v : ℂ} (hr : 0 < v.re) (hi : 0 < v.im)
     gammaMoment_jump hr hi hA hk]
   have hpi : (Real.pi : ℂ) ≠ 0 := ofReal_ne_zero.mpr Real.pi_ne_zero
   field_simp
-  <;> ring
 
 /-- The Hankel kernel itself, with no source term. -/
 theorem hankelJump {v : ℂ} (hr : 0 < v.re) (hi : 0 < v.im)
@@ -237,7 +236,7 @@ theorem diagonalJump {v : ℂ} (hr : 0 < v.re) (hi : 0 < v.im)
       2 * I * (-(Real.exp (-A) : ℂ) +
         ∑' j : ℕ, (Real.exp (-2 * A) : ℂ) ^ (j + 1) * residue (j + 1) /
           (1 - 2 * ((j : ℂ) + 1)) ^ 2) := by
-  simpa only [gammaMomentMass, gammaSourceMass, if_pos rfl] using
+  simpa only [gammaMomentMass, gammaSourceMass, ite_true] using
     gammaMomentIntegral_jump hr hi hA (k := 2) (by decide)
 
 end

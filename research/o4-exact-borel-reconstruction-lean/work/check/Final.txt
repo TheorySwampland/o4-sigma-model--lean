@@ -1,0 +1,306 @@
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum : PowerSeries ℂ → (ℝ → ℂ) → Prop :=
+fun F s =>
+  (∀ v ∈ Set.Ioo 0 (2 * Real.log 2)⁻¹, AnalyticAt ℝ s v) ∧
+    ∃ δ ∈ Set.Ioc 0 (Real.pi / 2),
+      ∀ θ ∈ Set.Ioo 0 δ,
+        ∃ f,
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsBorelBranch F θ f ∧
+            ∃ ε > 0,
+              ∀ v ∈ Set.Ioo 0 ε,
+                Filter.Tendsto
+                  (fun R =>
+                    (PowerSeries.coeff 0) F +
+                      ∫ (t : ℝ) in 0..R,
+                        Complex.exp (-ResearchAtlas.Atlas0062O4ExactBorelReconstruction.ray θ t / ↑v) *
+                            f (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.ray θ t) *
+                          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.ray θ 1)
+                  Filter.atTop (nhds (s v))
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsPerturbativeBasis : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.WeightedBasis →
+  Prop :=
+fun p =>
+  ∀ (a m : ℕ),
+    ∀ᵐ (x : ℝ) ∂MeasureTheory.MeasureSpace.volume.restrict (Set.Ioi 0),
+      ↑↑(p a m) x +
+          ∑ j ∈ Finset.range (m + 1),
+            ∫ (y : ℝ) in Set.Ioi 0,
+              Real.exp (-(x + y) / 2) * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.kernelCoeff j * y ^ j *
+                  ↑↑(p a (m - j)) y /
+                (Real.pi * (x + y)) =
+        Real.exp (-x / 2) * x ^ m / ResearchAtlas.Atlas0062O4ExactBorelReconstruction.index a ^ (m + 1)
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity : (B : ℝ) →
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B → Prop :=
+fun B χ =>
+  ∀ᵐ (x : ℝ) ∂MeasureTheory.MeasureSpace.volume.restrict (Set.Icc (-B) B),
+    ↑↑χ x - ∫ (y : ℝ) in Set.Icc (-B) B, ResearchAtlas.Atlas0062O4ExactBorelReconstruction.betheKernel (x - y) * ↑↑χ y =
+      Real.cosh x
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixedEntry : ℝ → ℕ → ℕ → ℂ :=
+fun B =>
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.physicalEntry
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixedEntry._proof_1
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixedEntry._proof_2 B
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalEdge : ℕ → ℕ → ℝ → ℂ :=
+fun a b v =>
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixedEntry
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.rapidity v) a b
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalSector : ℕ → ℝ → ℂ :=
+fun n v =>
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixedEntry
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.rapidity v))
+    n
+def ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalModel : ℝ →
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Model
+    ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.HalfLine
+    ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.Frequency :=
+fun B =>
+  { N := ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.N,
+    J := ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.J B,
+    p := ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.pole,
+    e := ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.mode,
+    V := ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.synthesis B,
+    d := ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.poleVector B }
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Represents.entry : ∀ {ρ : ℂ} {B δ : ℝ}
+  {X :
+    ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Continuum →L[ℂ]
+      ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Continuum}
+  {W : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Continuum} {J : ℂ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Represents ρ B X W J →
+    ∀ (hr : 0 < ρ.re) (hi : 0 < ρ.im),
+      0 < B →
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.HasGap (1 + X) δ →
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.physicalEntry hr hi B =
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.commonEntry B X W J
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Represents.entry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.analyticAt_fixedEntry : (∀ (B : ℝ),
+    0 < B →
+      ∃ X δ,
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.HasGap (1 + X) δ ∧
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.HasHankelKernel X
+            (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.realMoment (1 + Complex.I) B 0)) →
+  ∀ {v : ℝ},
+    v ∈ ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalInterval →
+      ∀ (a b : ℕ),
+        AnalyticAt ℝ
+          (fun x => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixedEntry (x⁻¹ / 2 - Real.log 2) a b) v
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.analyticAt_fixedEntry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixed_reconstruction : ∀ {B δ : ℝ}
+  {X :
+    ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Continuum →L[ℂ]
+      ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Continuum}
+  {W : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Continuum} {J : ℂ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Represents (1 + Complex.I) B X W J →
+    0 < B →
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.HasGap (1 + X) δ →
+        IsSelfAdjoint X →
+          (Summable fun n =>
+              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B ^ (2 * n) *
+                ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector
+                    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixedEntry B) n‖) ∧
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.compressed (1 + X) W J =
+              -2 * Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) +
+                ∑' (n : ℕ),
+                  ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) ^ (2 * n) *
+                    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector
+                      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixedEntry B) n
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixed_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.physicalEntry_eq_actual : ∀ {ρ z : ℂ} {B δ : ℝ}
+  {X :
+    ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Continuum →L[ℂ]
+      ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Continuum}
+  {W : ↥ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Continuum} {J : ℂ},
+  0 < B →
+    ∀ (ha : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.Admissible z ρ),
+      ρ = ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.coupling B) * z →
+        ∀ (hr : 0 < ρ.re),
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Represents ρ B X W J →
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.HasGap (1 + X) δ →
+              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.physicalEntry hr ⋯ B =
+                ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry z ρ
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.physicalEntry_eq_actual' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixedEntry_eq_actual_initial : ∀ {z : ℂ},
+  0 < z.re →
+    0 < z.im →
+      (∀ B > 0,
+          ∃ X W J δ,
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.HasGap (1 + X) δ ∧
+              ∀ (ρ : ℂ),
+                0 < ρ.re → 0 < ρ.im → ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Represents ρ B X W J) →
+        ∃ ε > 0,
+          ∀ v ∈ Set.Ioo 0 ε,
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixedEntry (v⁻¹ / 2 - Real.log 2) =
+              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry z (↑v * z)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.fixedEntry_eq_actual_initial' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.operator_eq : ∀ {ρ : ℂ} {B : ℝ} (hB : 0 < B) (hr : 0 < ρ.re)
+  (hi : 0 < ρ.im),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X B =
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.realOperator
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.weightedLaplace hr ⋯ ∘SL
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.tiltedLaplace hr)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.operator_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.forcing_eq : ∀ {ρ : ℂ} {B : ℝ} (hB : 0 < B) (hr : 0 < ρ.re)
+  (hi : 0 < ρ.im),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.W B =
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.realVector
+      ((ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.weightedLaplace hr ⋯)
+        (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.raySource hi 0))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.forcing_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.direct_eq : ∀ {ρ : ℂ} {B : ℝ},
+  0 < B →
+    0 < ρ.re →
+      0 < ρ.im →
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.direct B =
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.realMoment ρ B 2 0
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.direct_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.represents : ∀ {ρ : ℂ} {B : ℝ},
+  0 < B →
+    0 < ρ.re →
+      0 < ρ.im →
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Represents ρ B
+          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X B)
+          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.W B)
+          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.direct B)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.represents' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X_gap : ∀ {B : ℝ},
+  0 < B →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.HasGap
+      (1 + ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X B) (1 - 1 / √2)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.energy_compressed : ∀ {B : ℝ}
+  {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+  0 < B →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+      IsUnit (1 + ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X B) →
+        ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) =
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.compressed
+            (1 + ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.X B)
+            (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.W B)
+            (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.direct B)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Hankel.energy_compressed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry_on_cone : ∀ {z : ℂ} {η : ℝ},
+  0 < z.re →
+    0 < η →
+      η < z.im →
+        ∀ (a b : ℕ),
+          ∃ r > 0,
+            have T := {u | ‖u‖ < r ∧ η * ‖u‖ < (u * z).im};
+            DifferentiableOn ℂ
+                (fun u => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry z (u * z) a b) T ∧
+              Asymptotics.HasUniformGevrey1On T
+                (fun u => ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry z (u * z) a b)
+                (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.formalCoeff
+                  (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.basisEntry
+                    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.basis a b))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.actualEntry_on_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalEdge_analytic : ∀ (a b : ℕ),
+  AnalyticOnNhd ℝ (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalEdge a b)
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalInterval
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalEdge_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalEdge_cone : ∀ (a b : ℕ),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasConeExpansion
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.basisEntry
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.basis a b)
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalEdge a b)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalEdge_cone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalEdge_upper : ∀ (a b : ℕ),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.HasUpperGevrey
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.basisEntry
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.basis a b)
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalEdge a b)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalEdge_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalSector_upper : ∀ (n : ℕ),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.sector
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.basis n)
+    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalSector n)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalSector_upper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalSector_energy : ∀ {B : ℝ},
+  0 < B →
+    ∀ {χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B},
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        (Summable fun n =>
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B ^ (2 * n) *
+              ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalSector n
+                  (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.coupling B)‖) ∧
+          ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) =
+            -2 * Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) +
+              ∑' (n : ℕ),
+                ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) ^ (2 * n) *
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalSector n
+                    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.coupling B)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalSector_energy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalModel_valid : ∀ (B : ℝ),
+  0 < B → (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalModel B).Valid B
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalModel_valid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalModel_matches : ∀ (B : ℝ),
+  0 < B →
+    ∀ (χ : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.RapiditySpace B),
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ →
+        (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalModel B).Matches χ
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalModel_matches' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalModel_edge : ∀ (B : ℝ),
+  0 < B →
+    (fun a b =>
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalEdge a b
+          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.coupling B)) =
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalModel B).edge B
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalModel_edge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.exact_borel_reconstruction : ∃ p s,
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsPerturbativeBasis p ∧
+    (∀ (n : ℕ),
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum
+          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.sector p n) (s n)) ∧
+      ∀ (B : ℝ),
+        0 < B →
+          ∃ χ,
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ ∧
+              (Summable fun n =>
+                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B ^ (2 * n) *
+                    ‖s n (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.coupling B)‖) ∧
+                ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.energy B χ) =
+                  -2 * Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) +
+                    ∑' (n : ℕ),
+                      ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) ^ (2 * n) *
+                        s n (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.coupling B)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.exact_borel_reconstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

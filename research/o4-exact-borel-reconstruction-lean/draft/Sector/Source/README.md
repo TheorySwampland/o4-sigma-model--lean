@@ -12,12 +12,12 @@ Use the pinned toolchain and the original module names. The [ray audit](../../..
 | 2 | [Contour](../../../output/O4/Sector/Contour.lean) | `O4.Sector.Gap` | `swapped_push`, `contourEntry_eq_hankelEntry`, `contourEntry_analyticAt`, `boundary_reconstruction` |
 | 3 | [Tilted](../../../output/O4/Sector/Tilted.lean) | `O4.Carleman.Multiplier`, `O4.Bethe.Plancherel`, `PaperLib.Analysis.Complex.HardySpace.PaleyWiener` | `norm_tiltedLaplace`, `tiltedLaplace_pairing`, `weightedLaplace_kernel`, `tiltedLaplace_cauchy` |
 | 4 | [Ray](../../../output/O4/Sector/Ray.lean) | `O4.Sector.Tilted` | `rayOperator_unit`, `analyticAt_rayEntry`, `ray_reconstruction` |
-| 5 | [Physical](Physical.lean) | `O4.Gamma.Correction`, `O4.Borel.Uniqueness`, `O4.Carleman.AnalyticLp` | `Represents.entry`, `analyticAt_fixedEntry`, `fixed_reconstruction` |
+| 5 | [Physical](../../../output/O4/Sector/Physical.lean) | `O4.Gamma.Correction`, `O4.Borel.Uniqueness`, `O4.Carleman.AnalyticLp` | `Represents.entry`, `analyticAt_fixedEntry`, `fixed_reconstruction` |
 | 6 | [Scale](../../../output/O4/Sector/Scale.lean) | `O4.Sector.Ray`, `O4.Carleman.ComplexLaplace` | `Scaled.operator`, `Scaled.unit_iff`, `Scaled.entry` |
-| 7 | [Matching](Matching.lean) | `O4.Sector.Physical`, `O4.Sector.Scale`, `O4.Carleman.Actual` | `actualOperator_unit_of_represents`, `fixedEntry_eq_actual_initial` |
+| 7 | [Matching](../../../output/O4/Sector/Matching.lean) | `O4.Sector.Physical`, `O4.Sector.Scale`, `O4.Carleman.Actual` | `actualOperator_unit_of_represents`, `fixedEntry_eq_actual_initial` |
 | Optional | [Compact](Compact.lean) | `O4.Sector.Mode`, `O4.Bethe.Plancherel` | `compact_of_kernel` gives a sufficient condition for a Hilbert–Schmidt estimate |
 
-After stage 1 the [Gamma correction draft](../../Gamma/Source/Correction.lean) can use the concrete modes. After stage 7 [Audit](../Audit.lean) lists the proposed type and axiom checks. First verify the dependencies in the [Carleman draft](../../Carleman/) against their actual names. The scale argument uses `Carleman.Admissible` and the `actualSource_apply`, `actualOutput_apply`, `actualWeight_apply` declarations in [Actual](../../../output/O4/Carleman/Actual.lean).
+After stage 1 the [Gamma correction draft](../../../output/O4/Gamma/Correction.lean) can use the concrete modes. After stage 7 [Audit](../Audit.lean) lists the proposed type and axiom checks. First verify the dependencies in the [Carleman draft](../../Carleman/) against their actual names. The scale argument uses `Carleman.Admissible` and the `actualSource_apply`, `actualOutput_apply`, `actualWeight_apply` declarations in [Actual](../../../output/O4/Carleman/Actual.lean).
 
 ## Physical interface
 

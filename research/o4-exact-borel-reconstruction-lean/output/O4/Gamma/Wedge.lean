@@ -52,7 +52,7 @@ theorem principal (c r : ℂ) :
 theorem mul_analytic (hf : HasPoleNumerator f c r) (hg : AnalyticAt ℂ g c) :
     HasPoleNumerator (fun z => f z * g z) c (r * g c) := by
   obtain ⟨p, hp, hpc, h⟩ := hf
-  exact ⟨fun z => p z * g z, hp.fun_mul hg, by rw [hpc],
+  exact ⟨fun z => p z * g z, hp.fun_mul hg, congrArg (· * g c) hpc,
     h.mono fun z hz => by rw [← mul_assoc, hz]⟩
 
 theorem analytic_mul (hf : HasPoleNumerator f c r) (hg : AnalyticAt ℂ g c) :
@@ -259,6 +259,7 @@ theorem integral_decompose {ι : Type*} (S : Finset ι) (c r : ι → ℂ)
     e.integral f = ∫ t in e.lo..e.hi, e.tangent * g (e.point t) + ∑ i ∈ S, H i t := by
       apply intervalIntegral.integral_congr
       intro t ht
+      dsimp only
       rw [he _ (e.mem_carrier ht), mul_add, Finset.mul_sum]
       congr 1
       exact Finset.sum_congr rfl fun i _ => mul_left_comm _ _ _
@@ -379,11 +380,11 @@ theorem compact_carrier : IsCompact w.carrier :=
 
 theorem cross_begin (t : ℝ) :
     (w.cross t).point (w.cross t).lo = conj w.v * t := by
-  ext <;> simp [cross, ContourEdge.point, neg_mul]
+  apply Complex.ext <;> simp [cross, ContourEdge.point, neg_mul]
 
 theorem cross_end (t : ℝ) :
     (w.cross t).point (w.cross t).hi = w.v * t := by
-  ext <;> simp [cross, ContourEdge.point, neg_mul]
+  apply Complex.ext <;> simp [cross, ContourEdge.point, neg_mul]
 
 theorem cross_re {t : ℝ} {z : ℂ} (hz : z ∈ (w.cross t).carrier) :
     z.re = w.v.re * t := by
@@ -473,16 +474,16 @@ theorem boundary_principal {c : ℝ} (hc : w.admissible c) :
   · have h₄ : ∀ z ∈ (w.cross w.b).carrier, z - c ∈ slitPlane := by
       intro z hz
       exact mem_slitPlane_iff.mpr (Or.inl (by rw [sub_re, ofReal_re, w.cross_re hz]; exact sub_pos.mpr h))
-    have h₊ : 0 < (w.v * w.b - (c : ℂ)).im := by
+    have hAbove : 0 < (w.v * w.b - (c : ℂ)).im := by
       simpa only [sub_im, ofReal_im, sub_zero, im_mul_ofReal] using
         mul_pos w.him (w.ha.trans_le w.hab)
-    have h₋ : (conj w.v * w.b - (c : ℂ)).im < 0 := by
+    have hBelow : (conj w.v * w.b - (c : ℂ)).im < 0 := by
       simp only [sub_im, ofReal_im, sub_zero, im_mul_ofReal, conj_im, neg_mul]
       exact neg_neg_of_pos (mul_pos w.him (w.ha.trans_le w.hab))
     rw [(w.cross w.b).integral_inv_sub_log h₄, cross_end, cross_begin]
     simp only [lower, upper, ContourEdge.point, zero_add]
     rw [← neg_sub (conj w.v * (w.b : ℂ)) (c : ℂ),
-        ← neg_sub (w.v * (w.b : ℂ)) (c : ℂ), log_neg_below h₋, log_neg_above h₊]
+        ← neg_sub (w.v * (w.b : ℂ)) (c : ℂ), log_neg_below hBelow, log_neg_above hAbove]
     ring
   · have h₄ : ∀ z ∈ (w.cross w.b).carrier, (c : ℂ) - z ∈ slitPlane := by
       intro z hz

@@ -64,7 +64,7 @@ theorem existsUnique_perturbativeBasis : ∃! p : WeightedBasis, IsPerturbativeB
 | 12 | [Gevrey](../../output/O4/Carleman/Gevrey.lean) | 11 | `actualEntry_on_cone_regular`、`actualEntry_on_cone` |
 | 13 | [Cone](../../output/O4/Carleman/Cone.lean) | 12、[Borel.Angle](../../output/O4/Borel/Angle.lean) | `entry_hasConeExpansion` |
 
-第 7 步引用的 `O4.Gamma.Sector` 已通过单模块验收。第 11、13 步使用的 `O4.Borel.Upper` 与 `O4.Borel.Angle` 已分别通过单模块验收。第 1 步也用于 [Sector.Physical](../Sector/Source/Physical.lean) 的复参数 $L^\infty$ 权重。第 4、9 步分别供 [Sector.Scale](../../output/O4/Sector/Scale.lean) 与 [Sector.Matching](../Sector/Source/Matching.lean) 使用。此顺序不要求 Carleman 先导入任何 Sector 的实际射线方程。
+第 7 步引用的 `O4.Gamma.Sector` 已通过单模块验收。第 11、13 步使用的 `O4.Borel.Upper` 与 `O4.Borel.Angle` 已分别通过单模块验收。第 1 步也用于 [Sector.Physical](../../output/O4/Sector/Physical.lean) 的复参数 $L^\infty$ 权重。第 4、9 步分别供 [Sector.Scale](../../output/O4/Sector/Scale.lean) 与 [Sector.Matching](../../output/O4/Sector/Matching.lean) 使用。此顺序不要求 Carleman 先导入任何 Sector 的实际射线方程。
 
 ## 数学接口和原稿映射
 
@@ -84,7 +84,7 @@ theorem existsUnique_perturbativeBasis : ∃! p : WeightedBasis, IsPerturbativeB
 * [PaleyWiener 节选](../../output/PaperLib/Analysis/Complex/HardySpace/PaleyWiener.lean) 第 378、383 行分别给出 `Complex.integrableOn_norm_halfPlaneLaplace_sq_Ioi` 和 `Complex.integral_Ioi_norm_halfPlaneLaplace_sq_le`。第 4 步直接调用这两条有明确 `MemLp` 前提的定理。该节选不声称包含 Hardy 边界等距或逆变换的全部结果。
 * 第 1 步用 [Mathlib Schwarz](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/Complex/Schwarz.lean) 的 `Complex.norm_dslope_le_div_of_mapsTo_ball` 与 [可去奇点定理](https://github.com/leanprover-community/mathlib4/blob/31ce06eaadf4a200c0e1407c5f10953cf606b8f8/Mathlib/Analysis/Complex/RemovableSingularity.lean) 的 `Complex.differentiableOn_dslope`。已有积分下求导不能直接给出 $L^\infty$ 范数下的可微性。第 7 步的有理源项分母下界使用 TauCeti 的扇区平移估计，经 `O4.Gamma.Sector` 模块内的 `sector_translate` 接入。输出系数通过 Mathlib 的 `hasSum_sum_range_mul_of_summable_norm` 合并两级数。
 * 第 12 步直接使用 [PaperLib BorelDisc](../../output/PaperLib/Analysis/Asymptotics/GevreyBorel/BorelDisc.lean) 中的 `Asymptotics.HasUniformGevrey1On` 及其 `const`、`add`、`smul`、`id_smul_of_norm_le`。这里保留原定义的 $n!$ 阶余项及每个 $n$，不从单个角度推断统一半径。
-* [Sector.Matching](../Sector/Source/Matching.lean) 中 `fixedEntry_eq_actual_initial` 的结论为每个 $z$ 给出正实初段上的完整条目函数相等。给定标号 $a,b$，对该函数等式应用两次 `congrFun` 即可取得下述条件引理的前提。该射线表示另需真实 Hankel 数据。全区间正下界和独立能量已由 [Hankel.Energy](../../output/O4/Hankel/Energy.lean) 证明。
+* [Sector.Matching](../../output/O4/Sector/Matching.lean) 中 `fixedEntry_eq_actual_initial` 的结论为每个 $z$ 给出正实初段上的完整条目函数相等。给定标号 $a,b$，对该函数等式应用两次 `congrFun` 即可取得下述条件引理的前提。该射线表示另需真实 Hankel 数据。全区间正下界和独立能量已由 [Hankel.Energy](../../output/O4/Hankel/Energy.lean) 证明。
 
 下式为[已验收接口](../../output/O4/Carleman/Cone.lean)的条件声明。
 
