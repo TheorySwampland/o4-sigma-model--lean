@@ -55,3 +55,29 @@ theorem existsUnique_rapidityDensity {B : ℝ} (hB : 0 < B) :
 * [Gevrey.Equation](O4/Gevrey/Equation.lean) propagates factorial estimates through a bounded operator equation with separate lower bounds for its leading coefficient and its exact value.
 
 The Lean sources depend on [Mathlib](https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8), selected files from [TauCeti](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0) and [PaperLib](https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819). Their Apache-2.0 licenses are in [license/](license/). Files taken from the latter two projects are included locally. [Plancherel.lean](O4/Bethe/Plancherel.lean) credits the selected portions of their Fourier theory. None of the large upstream Lake packages needs a second build tree.
+
+## Borel germ and lateral criterion
+
+Use the same pinned toolchain for the following incremental targets.
+
+```sh
+export LEAN_NUM_THREADS=1
+lake build O4.Borel.Coefficient O4.Borel.Upper O4.Sector.Gap O4.Hankel.Compression O4.Bethe.Decay PaperLib.Analysis.Complex.HardySpace.PaleyWiener
+lake env lean audit/Lateral.lean
+```
+
+[Coefficient](O4/Borel/Coefficient.lean) proves an unconditional theorem for every formal sector of the canonical basis. The radius is allowed to depend on the sector.
+
+```lean
+theorem sector_borel_germ (n : ℕ) :
+    ∃ r > (0 : ℝ), ∀ z : ℂ, ‖z‖ < r →
+      AnalyticAt ℂ (borelJet (sector Carleman.basis n)).sum z ∧
+      HasSum (fun k : ℕ ↦ PowerSeries.coeff (k+1) (sector Carleman.basis n) *
+        z ^ k / k.factorial) ((borelJet (sector Carleman.basis n)).sum z)
+```
+
+* [Entry](O4/Carleman/Entry.lean) proves integrability and reindexes the exact coefficient in BBV (59). [Remainder](O4/Gamma/Remainder.lean) gives a geometric bound for the pinned coefficients. The triangular estimate gives a uniform factorial bound on positive-degree edge coefficients. [Germ](O4/Borel/Germ.lean) uses the Cauchy-product theorem in PaperLib and constructs the analytic function with the shifted coefficients.
+* [Upper](O4/Borel/Upper.lean) derives `sector_isUpperSum` under a hypothesis on **each edge**. The edge must have a common real trace analytic throughout the specified physical interval. For each sufficiently small positive direction it must also have a holomorphic representative with the prescribed uniform Gevrey-1 expansion on a tangent disc, agreeing with that trace on a short positive interval. The diameters and matching intervals may depend on the direction. A quantitative bilinear estimate proves closure for finite path products. PaperLib's Nevanlinna–Sokal theorem then gives the ray tube, growth and integral formula. The passage to the exact integral limit uses the tangent `ray θ 1`.
+* [Dissipative](O4/Sector/Dissipative.lean) proves strict norm contraction for the discrete transfer built from a self-adjoint operator with a positive lower bound. [Gap](O4/Sector/Gap.lean) and [Compression](O4/Hankel/Compression.lean) give sufficient conditions involving compactness and analytic extension. [Decay](O4/Bethe/Decay.lean) proves positivity, integrability, a quadratic decay bound and total mass one for the Bethe kernel.
+
+The existence of the local Borel germ does not supply the all-direction analytic extension, the physical coercivity bound, or the energy identity. See the research unit's status log for the verified frontier.

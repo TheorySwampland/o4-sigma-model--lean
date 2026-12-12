@@ -35,3 +35,11 @@
 自 03:50 UTC 起按 Owner 降优先指令，四个子端停止发起编译。核对单元锁、子进程和共享锁持有者后，仅撤回本端未启动的旧请求。03:51:34 的退出码 −15 对应等待旧锁的包装进程，AnalyticLp 没有启动 Lean。未打断运行中的核验。现在仅由主端提交确需短验收的单个命令，前缀见 [queue.py](../draft/queue.py) 中的 `ising.lock` 与 `nice -n 12`。全编与整套重放暂缓。旧时段累计经过时间含锁等待，11:55 UTC+8 的共享周额度 46%，仅用于停机条件。
 
 [Bethe 后续](../draft/Bethe/Physical.md)与[Gamma 后续](../draft/Gamma/STATUS.md)单独列出已验证和待验证范围。后续所需的 [SectorBounds](../draft/Gamma/Library/SectorBounds.lean) 保留在草稿区。上游半平面逆定理的[移植](../draft/Hardy/Trace.lean)也在草稿区。使用指数衰减的垂直切片与 Fourier 唯一性代替矩的确定性证明，目前未验收。
+
+## 04:14 UTC
+
+新增 497 行项目 Lean。上侧和判据 `O4.Borel.Upper` 与无条件逐扇区收敛芽 `O4.Borel.Coefficient` 已由降优先单队列分别通过，等待与编译合计约 986 秒和 143 秒。另一次独立导入检查用约 147 秒，输出见 [25 条类型与公理](check/Lateral.txt)，每条都只报告 `propext`、`Classical.choice`、`Quot.sound`。其中包括实际引用的 GDM Nevanlinna–Sokal、双线性 Gevrey 封闭、上侧和判据、四批新增结论及压缩和离散转移的条件定理。核验入口为 [Lateral.lean](../output/audit/Lateral.lean)。
+
+* `sector_borel_germ` 对唯一基底的每个原扇区无条件给出正半径、解析性以及移位系数的 HasSum。不声称所有扇区有同一个半径。
+* `sector_isUpperSum` 对每对边已有 `HasUpperGevrey` 的情形给出原始 `IsUpperSum`。尚须为实际 O(4) 物理条目证明前提。
+* 此时项目 O4 目录 4,799 行，含 95 行点选移植。收敛的总扇区级数与独立物理解之间的全区间复等式尚未完成，未运行整题 Comparator。周额度监测于 04:01 UTC 跨过重置点，前后读数分别使用，均非单元耗用量。

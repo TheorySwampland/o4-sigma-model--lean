@@ -38,3 +38,14 @@
 | [Gevrey estimate](../input/manuscript/work/borel-structure.md#gevrey-estimate) | [Gamma.Remainder](../output/O4/Gamma/Remainder.lean) | `kernelCoeff_geometric` 对每一自然数给出同一常数乘 2 的相应次幂 |
 | [Borel identification](../input/manuscript/work/borel-structure.md#angular-gluing-and-summability) | [Borel.Germ](../output/O4/Borel/Germ.lean) | `HasFactorialBound.germ` 从系数阶乘界得到导数芽和原题的实际 HasSum。局部芽尚需延拓至整条射线 |
 | [Exact observable](../input/manuscript/work/exact-reconstruction.md) | [Bethe.Decay](../output/O4/Bethe/Decay.lean) | `kernel_bounds` 证明核非负且 x²K(x) ≤ 1，`integral_kernel` 给总积分 1。用于零频消去 |
+
+## Lateral sum
+
+| 原稿位置 | 声明 | 已证明的量词 |
+| --- | --- | --- |
+| [Gevrey estimate](../input/manuscript/work/borel-structure.md#gevrey-estimate) | [Carleman.basis_bound 与 basisEntry_bound_succ](../output/O4/Borel/Coefficient.lean) | 对给定核系数几何界，逐阶获得全部标签一致的正次系数阶乘界。该几何界由 `kernelCoeff_geometric` 给出 |
+| [Borel identification](../input/manuscript/work/borel-structure.md#angular-gluing-and-summability) | [factorialBound_sector、sector_borel_germ](../output/O4/Borel/Coefficient.lean) | 无条件。原题每个有限扇区的全部有序分拆，原位移系数，开圆盘内真实幂级数求和及逐点复解析 |
+| [Angular gluing and summability](../input/manuscript/work/borel-structure.md#angular-gluing-and-summability) | [HasUpperGevrey.isUpperSum、sector_isUpperSum](../output/O4/Borel/Upper.lean) | 条件。每条边须满足该文件第 140 行起的 `HasUpperGevrey`。结论是原始 `IsUpperSum`，包括各角一致实芽、射线切向量、截断积分和整个物理区间的解析延拓 |
+| [Operator argument](../input/manuscript/work/analytic-bridge.md) | [O4.Gevrey.Solves.uniform_disc](../output/O4/Borel/Upper.lean) | 条件。在切圆上给定两重逆下界、真实方程及算子和源的 Gevrey 界时，保留形式递推的所有阶 |
+
+[合并核验实录](check/Lateral.txt)列出 25 条声明的精确 Lean 类型和传递公理。局部半径、射线管延拓和物理区间等式是不同结论。
