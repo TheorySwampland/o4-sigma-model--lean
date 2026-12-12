@@ -1,0 +1,105 @@
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsBorelBranch.eq_on_ray : ∀ {F : PowerSeries ℂ} {θ : ℝ}
+  {f g : ℂ → ℂ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsBorelBranch F θ f →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsBorelBranch F θ g →
+      ∀ {t : ℝ},
+        0 ≤ t →
+          f (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.ray θ t) =
+            g (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.ray θ t)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsBorelBranch.eq_on_ray' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum.eq_on_physical : ∀ {F : PowerSeries ℂ} {s t : ℝ → ℂ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum F s →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum F t →
+      Set.EqOn s t ResearchAtlas.Atlas0062O4ExactBorelReconstruction.physicalInterval
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum.eq_on_physical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum.eq_at_coupling : ∀ {F : PowerSeries ℂ} {s t : ℝ → ℂ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum F s →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum F t →
+      ∀ {B : ℝ},
+        0 < B →
+          s (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.coupling B) =
+            t (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.coupling B)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsUpperSum.eq_at_coupling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.tendsto_ray_integral : ∀ {θ v : ℝ} {φ : ℂ → ℂ} (c : ℂ),
+  MeasureTheory.IntegrableOn
+      (fun t => Complex.exp (-(↑t * Complex.exp (↑θ * Complex.I) / ↑v)) • φ (↑t * Complex.exp (↑θ * Complex.I)))
+      (Set.Ioi 0) MeasureTheory.MeasureSpace.volume →
+    Filter.Tendsto
+      (fun R =>
+        c +
+          ∫ (t : ℝ) in 0..R,
+            Complex.exp (-ResearchAtlas.Atlas0062O4ExactBorelReconstruction.ray θ t / ↑v) *
+                φ (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.ray θ t) *
+              ResearchAtlas.Atlas0062O4ExactBorelReconstruction.ray θ 1)
+      Filter.atTop
+      (nhds
+        (c +
+          Complex.exp (↑θ * Complex.I) •
+            ∫ (t : ℝ) in Set.Ioi 0,
+              Complex.exp (-(↑t * Complex.exp (↑θ * Complex.I) / ↑v)) • φ (↑t * Complex.exp (↑θ * Complex.I))))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.tendsto_ray_integral' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.kernelCoeff_eq_complex : ∀ (n : ℕ),
+  ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.kernelCoeff n) =
+    iteratedDeriv n ResearchAtlas.Atlas0062O4ExactBorelReconstruction.complexKernelGerm 0 / ↑n.factorial
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.kernelCoeff_eq_complex' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.hasSum_complexKernelGerm : ∀ {z : ℂ},
+  ‖z‖ < 1 →
+    HasSum (fun n => ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.kernelCoeff n) * z ^ n)
+      (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.complexKernelGerm z)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.hasSum_complexKernelGerm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaRatio_pole : ∀ {l : ℕ},
+  0 < l →
+    ∃ f,
+      AnalyticAt ℂ f (2 * ↑l) ∧
+        f (2 * ↑l) = ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residue l ∧
+          ∀ᶠ (z : ℂ) in nhdsWithin (2 * ↑l) {2 * ↑l}ᶜ,
+            (z - 2 * ↑l) * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaRatio z = f z
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaRatio_pole' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.tendsto_gammaRatio_residue : ∀ {l : ℕ},
+  0 < l →
+    Filter.Tendsto (fun z => (z - 2 * ↑l) * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaRatio z)
+      (nhdsWithin (2 * ↑l) {2 * ↑l}ᶜ) (nhds (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residue l))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.tendsto_gammaRatio_residue' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.hasDerivAt_gammaRatio_one : HasDerivAt
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaRatio (-1) 1
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.hasDerivAt_gammaRatio_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.diagonal_bulk : ∀ (B : ℝ) (u v : ℂ),
+  2 *
+      (-deriv (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.sourceResidue B) 1 +
+          2 * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.sourceResidue B 1 * u +
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.sourceResidue B 1 ^ 2 * v) =
+    -2 * Complex.I * ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.diagonal_bulk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@O4.Gevrey.bound_conv : ∀ {E : Type u_1} {F : Type u_2} {G : Type u_3} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] [inst_4 : NormedAddCommGroup G]
+  [inst_5 : NormedSpace ℂ G] (L : E →L[ℂ] F →L[ℂ] G) {A B M : ℝ},
+  0 ≤ A →
+    0 ≤ B →
+      0 ≤ M →
+        ∀ {x : E} {y : F} {c : ℕ → E} {d : ℕ → F} {z : ℂ},
+          (∀ (i : ℕ), ‖c i‖ ≤ A * M ^ i * ↑i.factorial) →
+            (∀ (n : ℕ), ‖x - O4.Gevrey.trunc c n z‖ ≤ O4.Gevrey.scale A M n z) →
+              (∀ (n : ℕ), ‖y - O4.Gevrey.trunc d n z‖ ≤ O4.Gevrey.scale B M n z) →
+                ∀ (n : ℕ),
+                  ‖(L x) y - O4.Gevrey.trunc (O4.Gevrey.conv L c d) n z‖ ≤ O4.Gevrey.scale (‖L‖ * A * B) (2 * M) n z
+'O4.Gevrey.bound_conv' depends on axioms: [propext, Classical.choice, Quot.sound]
