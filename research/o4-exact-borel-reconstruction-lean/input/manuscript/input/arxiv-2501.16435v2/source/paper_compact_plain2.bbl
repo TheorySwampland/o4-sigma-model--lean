@@ -1,0 +1,544 @@
+\providecommand{\href}[2]{#2}\begingroup\raggedright\begin{thebibliography}{10}
+
+\bibitem{Dyson:1952tj}
+F.~J. Dyson, ``Divergence of perturbation theory in quantum electrodynamics,''
+  \href{https://dx.doi.org/10.1103/PhysRev.85.631}{{\em Phys. Rev.} {\bfseries
+  85} (1952) 631--632}.
+
+\bibitem{Hurst:1952zh}
+C.~A. Hurst, ``The enumeration of graphs in the {Feynman-Dyson} technique,''
+  \href{https://dx.doi.org/10.1098/rspa.1952.0149}{{\em Proc. Roy. Soc. Lond.
+  A} {\bfseries 214} (1952) 44}.
+
+\bibitem{Lipatov:1976ny}
+L.~Lipatov, ``Divergence of the perturbation theory series and the
+  quasiclassical theory,'' {\em
+  \href{http://www.jetp.ac.ru/cgi-bin/e/index/e/45/2/p216?a=list}{Sov. Phys.
+  JETP}} {\bfseries 45} (1977) 216--223.
+
+\bibitem{Coleman:1978ae}
+S.~Coleman, {\em The Uses of Instantons},
+  \href{https://dx.doi.org/10.1007/978-1-4684-0991-8_16}{pp.~805--941}.
+\newblock Springer US, Boston, MA, 1979.
+
+\bibitem{Brezin:1976wa}
+E.~Brezin, J.-C. Le~Guillou, and J.~Zinn-Justin, ``Perturbation theory at large
+  order. 2. {R}ole of the vacuum instability,''
+  \href{https://dx.doi.org/10.1103/PhysRevD.15.1558}{{\em Phys. Rev. D}
+  {\bfseries 15} (1977) 1558--1564}.
+
+\bibitem{Beneke:1998ui}
+M.~Beneke, ``{Renormalons},''
+  \href{https://dx.doi.org/10.1016/S0370-1573(98)00130-6}{{\em Phys. Rept.}
+  {\bfseries 317} (1999) 1--142},
+  \href{https://arxiv.org/abs/hep-ph/9807443}{{\ttfamily
+  arXiv:hep-ph/9807443}}.
+
+\bibitem{Bauer:2011ws}
+C.~Bauer, G.~S. Bali, and A.~Pineda, ``Compelling evidence of renormalons in
+  {QCD} from high order perturbative expansions,''
+  \href{https://dx.doi.org/10.1103/PhysRevLett.108.242002}{{\em Phys. Rev.
+  Lett.} {\bfseries 108} (2012) 242002},
+  \href{https://arxiv.org/abs/1111.3946}{{\ttfamily arXiv:1111.3946 [hep-ph]}}.
+
+\bibitem{Dunne:2015ywa}
+G.~V. Dunne and M.~Unsal, ``{Resurgence and Dynamics of {$\text{O}(N)$} and
+  Grassmannian Sigma Models},''
+  \href{https://dx.doi.org/10.1007/JHEP09(2015)199}{{\em JHEP} {\bfseries 09}
+  (2015) 199}, \href{https://arxiv.org/abs/1505.07803}{{\ttfamily
+  arXiv:1505.07803 [hep-th]}}.
+
+\bibitem{Fujimori:2018kqp}
+T.~Fujimori, S.~Kamata, T.~Misumi, M.~Nitta, and N.~Sakai, ``{Bion
+  non-perturbative contributions versus infrared renormalons in two-dimensional
+  $\mathbb C \text{P}^{N-1}$ models},''
+  \href{https://dx.doi.org/10.1007/JHEP02(2019)190}{{\em JHEP} {\bfseries 02}
+  (2019) 190}, \href{https://arxiv.org/abs/1810.03768}{{\ttfamily
+  arXiv:1810.03768 [hep-th]}}.
+
+\bibitem{Bhattacharya:2024hhh}
+A.~Bhattacharya, J.~Cotler, A.~Dersy, and M.~D. Schwartz, ``{Renormalons as
+  Saddle Points},'' \href{https://arxiv.org/abs/2410.07351}{{\ttfamily
+  arXiv:2410.07351 [hep-th]}}.
+
+\bibitem{DiPietro:2021yxb}
+L.~Di~Pietro, M.~Mari\~no, G.~Sberveglieri, and M.~Serone, ``Resurgence and
+  {$1/N$} expansion in integrable field theories,''
+  \href{https://dx.doi.org/10.1007/JHEP10(2021)166}{{\em JHEP} {\bfseries 10}
+  (2021) 166}, \href{https://arxiv.org/abs/2108.02647}{{\ttfamily
+  arXiv:2108.02647 [hep-th]}}.
+
+\bibitem{Nishimura:2021lno}
+H.~Nishimura, T.~Fujimori, T.~Misumi, M.~Nitta, and N.~Sakai, ``{Resurgence and
+  semiclassical expansion in two-dimensional large-N sigma models},''
+  \href{https://dx.doi.org/10.1007/JHEP06(2022)151}{{\em JHEP} {\bfseries 06}
+  (2022) 151}, \href{https://arxiv.org/abs/2112.13999}{{\ttfamily
+  arXiv:2112.13999 [hep-th]}}.
+
+\bibitem{Marino:2021six}
+M.~Marino, R.~Miravitllas, and T.~Reis, ``{Testing the Bethe ansatz with large
+  $N$ renormalons},''
+  \href{https://dx.doi.org/10.1140/epjs/s11734-021-00252-4}{{\em Eur. Phys. J.
+  ST} {\bfseries 230} no.~12-13, (2021) 2641--2666},
+  \href{https://arxiv.org/abs/2102.03078}{{\ttfamily arXiv:2102.03078
+  [hep-th]}}.
+
+\bibitem{Gross:1974jv}
+D.~J. Gross and A.~Neveu, ``{Dynamical Symmetry Breaking in Asymptotically Free
+  Field Theories},'' \href{https://dx.doi.org/10.1103/PhysRevD.10.3235}{{\em
+  Phys. Rev. D} {\bfseries 10} (1974) 3235}.
+
+\bibitem{Polyakov:1975rr}
+A.~M. Polyakov, ``{Interaction of Goldstone Particles in Two-Dimensions.
+  Applications to Ferromagnets and Massive Yang-Mills Fields},''
+  \href{https://dx.doi.org/10.1016/0370-2693(75)90161-6}{{\em Phys. Lett. B}
+  {\bfseries 59} (1975) 79--81}.
+
+\bibitem{Polyakov:1983tt}
+A.~M. Polyakov and P.~Wiegmann, ``Theory of nonabelian {G}oldstone bosons,''
+  \href{https://dx.doi.org/10.1016/0370-2693(83)91104-8}{{\em Phys. Lett. B}
+  {\bfseries 131} (1983) 121--126}.
+
+\bibitem{Hasenfratz:1990zz}
+P.~Hasenfratz, M.~Maggiore, and F.~Niedermayer, ``{The Exact mass gap of the
+  $\text{O}(3)$ and $\text{O}(4)$ nonlinear sigma models in $d = 2$},''
+  \href{https://dx.doi.org/10.1016/0370-2693(90)90685-Y}{{\em Phys. Lett. B}
+  {\bfseries 245} (1990) 522--528}.
+
+\bibitem{Hasenfratz:1990ab}
+P.~Hasenfratz and F.~Niedermayer, ``The exact mass gap of the {$\text{O}(N)$}
+  sigma model for arbitrary {$ N \geq 3$ in $d = 2$ },''
+  \href{https://dx.doi.org/10.1016/0370-2693(90)90686-Z}{{\em Phys. Lett. B}
+  {\bfseries 245} (1990) 529--532}.
+
+\bibitem{Forgacs:1991rs}
+P.~Forgacs, F.~Niedermayer, and P.~Weisz, ``{The Exact mass gap of the
+  Gross-Neveu model. 1. The Thermodynamic Bethe ansatz},''
+  \href{https://dx.doi.org/10.1016/0550-3213(91)90044-X}{{\em Nucl. Phys. B}
+  {\bfseries 367} (1991) 123--143}.
+
+\bibitem{Forgacs:1991ru}
+P.~Forgacs, F.~Niedermayer, and P.~Weisz, ``{The Exact mass gap of the
+  Gross-Neveu model. 2. The {$1/N$} expansion},''
+  \href{https://dx.doi.org/10.1016/0550-3213(91)90045-Y}{{\em Nucl. Phys. B}
+  {\bfseries 367} (1991) 144--157}.
+
+\bibitem{Forgacs:1991nk}
+P.~Forgacs, S.~Naik, and F.~Niedermayer, ``{The Exact mass gap of the chiral
+  Gross-Neveu model},''
+  \href{https://dx.doi.org/10.1016/0370-2693(92)90020-5}{{\em Phys. Lett. B}
+  {\bfseries 283} (1992) 282--286}.
+
+\bibitem{Balog:1992cm}
+J.~Balog, S.~Naik, F.~Niedermayer, and P.~Weisz, ``Exact mass gap of the chiral
+  {$\text{SU}(n)\times \text{SU}(n)$} model,''
+  \href{https://dx.doi.org/10.1103/PhysRevLett.69.873}{{\em Phys. Rev. Lett.}
+  {\bfseries 69} (1992) 873--876}.
+
+\bibitem{Hollowood:1994np}
+T.~J. Hollowood, ``{The Exact mass gaps of the principal chiral models},''
+  \href{https://dx.doi.org/10.1016/0370-2693(94)91089-8}{{\em Phys. Lett. B}
+  {\bfseries 329} (1994) 450--456},
+  \href{https://arxiv.org/abs/hep-th/9402084}{{\ttfamily
+  arXiv:hep-th/9402084}}.
+
+\bibitem{Evans:1996ah}
+J.~M. Evans and T.~J. Hollowood, ``{Exact scattering in the {$\text{SU}(n)$}
+  supersymmetric principal chiral model},''
+  \href{https://dx.doi.org/10.1016/S0550-3213(97)00077-1}{{\em Nucl. Phys. B}
+  {\bfseries 493} (1997) 517--540},
+  \href{https://arxiv.org/abs/hep-th/9603190}{{\ttfamily
+  arXiv:hep-th/9603190}}.
+
+\bibitem{Fateev:1994dp}
+V.~A. Fateev, P.~B. Wiegmann, and V.~A. Kazakov, ``{Large {$N$} chiral field in
+  two-dimensions},'' \href{https://dx.doi.org/10.1103/PhysRevLett.73.1750}{{\em
+  Phys. Rev. Lett.} {\bfseries 73} (1994) 1750--1753}.
+
+\bibitem{Fateev:1994ai}
+V.~A. Fateev, V.~A. Kazakov, and P.~B. Wiegmann, ``{Principal chiral field at
+  large {$N$}},'' \href{https://dx.doi.org/10.1016/0550-3213(94)90405-7}{{\em
+  Nucl. Phys. B} {\bfseries 424} (1994) 505--520},
+  \href{https://arxiv.org/abs/hep-th/9403099}{{\ttfamily
+  arXiv:hep-th/9403099}}.
+
+\bibitem{Fendley:2000bw}
+P.~Fendley, ``{Integrable sigma models with
+  $\ensuremath{\theta}=\ensuremath{\pi}$ },''
+  \href{https://dx.doi.org/10.1103/PhysRevB.63.104429}{{\em Phys. Rev. B}
+  {\bfseries 63} (2001) 104429},
+  \href{https://arxiv.org/abs/cond-mat/0008372}{{\ttfamily
+  arXiv:cond-mat/0008372}}.
+
+\bibitem{Fendley:2001hc}
+P.~Fendley, ``{Integrable sigma models and perturbed coset models},''
+  \href{https://dx.doi.org/10.1088/1126-6708/2001/05/050}{{\em JHEP} {\bfseries
+  05} (2001) 050}, \href{https://arxiv.org/abs/hep-th/0101034}{{\ttfamily
+  arXiv:hep-th/0101034}}.
+
+\bibitem{Evans:1995dn}
+J.~M. Evans and T.~J. Hollowood, ``{Exact results for integrable asymptotically
+  - free field theories},''
+  \href{https://dx.doi.org/10.1016/0920-5632(95)00622-2}{{\em Nucl. Phys. B
+  Proc. Suppl.} {\bfseries 45} no.~1, (1996) 130--139},
+  \href{https://arxiv.org/abs/hep-th/9508141}{{\ttfamily
+  arXiv:hep-th/9508141}}.
+
+\bibitem{Lieb:1963rt}
+E.~H. Lieb and W.~Liniger, ``{Exact analysis of an interacting Bose gas. 1. The
+  General solution and the ground state},''
+  \href{https://dx.doi.org/10.1103/PhysRev.130.1605}{{\em Phys. Rev.}
+  {\bfseries 130} (1963) 1605--1616}.
+
+\bibitem{gaudin1967systeme}
+M.~Gaudin, ``Un systeme a une dimension de fermions en interaction,''
+  \href{https://dx.doi.org/https://doi.org/10.1016/0375-9601(67)90193-4}{{\em
+  Physics Letters A} {\bfseries 24} no.~1, (1967) 55--56}.
+
+\bibitem{yang1967some}
+C.-N. Yang, ``Some exact results for the many-body problem in one dimension
+  with repulsive delta-function interaction,''
+  \href{https://dx.doi.org/10.1103/PhysRevLett.19.1312}{{\em Physical Review
+  Letters} {\bfseries 19} no.~23, (1967) 1312}.
+
+\bibitem{zamolodchikov1990thermodynamic}
+A.~B. Zamolodchikov, ``Thermodynamic bethe ansatz in relativistic models:
+  Scaling 3-state {P}otts and {L}ee-{Y}ang models,''
+  \href{https://dx.doi.org/https://doi.org/10.1016/0550-3213(90)90333-9}{{\em
+  Nuclear Physics B} {\bfseries 342} no.~3, (1990) 695--720}.
+
+\bibitem{Zamolodchikov:1977nu}
+A.~B. Zamolodchikov and A.~B. Zamolodchikov, ``Relativistic factorized
+  {S}-matrix in two-dimensions having {$\text{O}(N)$} isotopic symmetry,''
+  \href{https://dx.doi.org/10.1016/0550-3213(78)90239-0}{{\em JETP Lett.}
+  {\bfseries 26} (1977) 457}.
+
+\bibitem{Samaj:2013yva}
+L.~Samaj and Z.~Bajnok, \href{https://dx.doi.org/10.1017/CBO9781139343480}{{\em
+  Introduction to the statistical physics of integrable many-body systems}}.
+\newblock Cambridge University Press, Cambridge, 2013.
+
+\bibitem{Evans:1994sv}
+J.~M. Evans and T.~J. Hollowood, ``{The Exact mass gap of the supersymmetric
+  $\mathbb{C}\text{P}^{(n-1)}$ sigma model},''
+  \href{https://dx.doi.org/10.1016/0370-2693(94)01478-U}{{\em Phys. Lett. B}
+  {\bfseries 343} (1995) 198--206},
+  \href{https://arxiv.org/abs/hep-th/9409142}{{\ttfamily
+  arXiv:hep-th/9409142}}.
+
+\bibitem{Evans:1994sy}
+J.~M. Evans and T.~J. Hollowood, ``{The Exact mass gap of the supersymmetric
+  {$\text{O}(N)$} sigma model},''
+  \href{https://dx.doi.org/10.1016/0370-2693(94)01477-T}{{\em Phys. Lett. B}
+  {\bfseries 343} (1995) 189--197},
+  \href{https://arxiv.org/abs/hep-th/9409141}{{\ttfamily
+  arXiv:hep-th/9409141}}.
+
+\bibitem{Volin:2009wr}
+D.~Volin, ``From the mass gap in {$\text{O}(N)$} to the non-{B}orel-summability
+  in {$\text{O}(3)$ and $\text{O}(4)$} sigma-models,''
+  \href{https://dx.doi.org/10.1103/PhysRevD.81.105008}{{\em Phys. Rev. D}
+  {\bfseries 81} (2010) 105008},
+  \href{https://arxiv.org/abs/0904.2744}{{\ttfamily arXiv:0904.2744 [hep-th]}}.
+
+\bibitem{Volin:2010cq}
+D.~Volin, ``{Quantum integrability and functional equations: Applications to
+  the spectral problem of AdS/CFT and two-dimensional sigma models},''
+  \href{https://dx.doi.org/10.1088/1751-8113/44/12/124003}{{\em J. Phys. A}
+  {\bfseries 44} (2011) 124003},
+  \href{https://arxiv.org/abs/1003.4725}{{\ttfamily arXiv:1003.4725 [hep-th]}}.
+
+\bibitem{Marino:2019fuy}
+M.~Marino and T.~Reis, ``{Exact perturbative results for the Lieb-Liniger and
+  Gaudin-Yang models},''
+  \href{https://dx.doi.org/10.1007/s10955-019-02413-1}{{\em Journal of
+  Statistical Physics} (5, 2019) },
+  \href{https://arxiv.org/abs/1905.09575}{{\ttfamily arXiv:1905.09575
+  [math-ph]}}.
+
+\bibitem{Reichert:2020ymc}
+B.~Reichert and Z.~Ristivojevic, ``{Analytical results for the capacitance of a
+  circular plate capacitor},''
+  \href{https://dx.doi.org/10.1103/PhysRevResearch.2.013289}{{\em Phys. Rev.
+  Research.} {\bfseries 2} (2020) 013289},
+  \href{https://arxiv.org/abs/2001.01142}{{\ttfamily arXiv:2001.01142
+  [math-ph]}}.
+
+\bibitem{Marino:2019eym}
+M.~Mari\~no and T.~Reis, ``{Renormalons in integrable field theories},''
+  \href{https://dx.doi.org/10.1007/JHEP04(2020)160}{{\em JHEP} {\bfseries 04}
+  (2020) 160}, \href{https://arxiv.org/abs/1909.12134}{{\ttfamily
+  arXiv:1909.12134 [hep-th]}}.
+
+\bibitem{Dingle1973:asy}
+R.~B. Dingle, {\em Asymptotic expansions: their derivation and interpretation}.
+\newblock Academic Press, 1973.
+
+\bibitem{Ecalle1981:res}
+J.~{\'E}calle, {\em Les fonctions r{\'e}surgentes (en trois parties)}.
+\newblock Universit{\'e} de Paris-Sud, 1981.
+\newblock \href{http://sites.mathdoc.fr/PMO/PDF/E_ECALLE_81_05.pdf}{Vol 1},
+  \href{http://sites.mathdoc.fr/PMO/PDF/E_ECALLE_81_06.pdf}{2},
+  \href{http://sites.mathdoc.fr/PMO/PDF/E_ECALLE_85_05.pdf}{3}.
+
+\bibitem{Marino:2012zq}
+M.~Mari\~no, ``{Lectures on non-perturbative effects in large $N$ gauge
+  theories, matrix models and strings},''
+  \href{https://dx.doi.org/10.1002/prop.201400005}{{\em Fortsch. Phys.}
+  {\bfseries 62} (2014) 455--540},
+  \href{https://arxiv.org/abs/1206.6272}{{\ttfamily arXiv:1206.6272 [hep-th]}}.
+
+\bibitem{Dorigoni:2014hea}
+D.~Dorigoni, ``{An Introduction to Resurgence, Trans-Series and Alien
+  Calculus},'' \href{https://dx.doi.org/10.1016/j.aop.2019.167914}{{\em Annals
+  Phys.} {\bfseries 409} (2019) 167914},
+  \href{https://arxiv.org/abs/1411.3585}{{\ttfamily arXiv:1411.3585 [hep-th]}}.
+
+\bibitem{Dunne:2015eaa}
+G.~V. Dunne and M.~\"Unsal, ``{What is QFT? Resurgent trans-series, Lefschetz
+  thimbles, and new exact saddles},''
+  \href{https://dx.doi.org/10.22323/1.251.0010}{{\em PoS} {\bfseries
+  LATTICE2015} (2016) 010}, \href{https://arxiv.org/abs/1511.05977}{{\ttfamily
+  arXiv:1511.05977 [hep-lat]}}.
+
+\bibitem{Aniceto:2018bis}
+I.~Aniceto, G.~Basar, and R.~Schiappa, ``{A Primer on Resurgent Transseries and
+  Their Asymptotics},''
+  \href{https://dx.doi.org/10.1016/j.physrep.2019.02.003}{{\em Phys. Rept.}
+  {\bfseries 809} (2019) 1--135},
+  \href{https://arxiv.org/abs/1802.10441}{{\ttfamily arXiv:1802.10441
+  [hep-th]}}.
+
+\bibitem{Serone:2024uwz}
+M.~Serone, ``{Lectures on Resurgence in Integrable Field Theories},''
+  \href{https://arxiv.org/abs/2405.02224}{{\ttfamily arXiv:2405.02224
+  [hep-th]}}.
+
+\bibitem{Marino:2019wra}
+M.~Mari\~no and T.~Reis, ``{Resurgence for superconductors},''
+  \href{https://dx.doi.org/10.1088/1742-5468/ab4802}{{\em Journal of
+  Statistical Mechanics: Theory and Experiment} (5, 2019) },
+  \href{https://arxiv.org/abs/1905.09569}{{\ttfamily arXiv:1905.09569
+  [hep-th]}}.
+
+\bibitem{Marino:2020dgc}
+M.~Marino and T.~Reis, ``{Resurgence and renormalons in the one-dimensional
+  Hubbard model},''
+  \href{https://dx.doi.org/10.21468/SciPostPhys.13.5.113}{{\em SciPost Phys.}
+  {\bfseries 13} (2022) 113},
+  \href{https://arxiv.org/abs/2006.05131}{{\ttfamily arXiv:2006.05131
+  [hep-th]}}.
+
+\bibitem{Marino:2020ggm}
+M.~Marino and T.~Reis, ``{Attractive multicomponent Gaudin-Yang model: Three
+  roads to the energy gap},''
+  \href{https://dx.doi.org/10.1103/PhysRevB.106.125142}{{\em Phys. Rev. B}
+  {\bfseries 106} no.~12, (2022) 125142},
+  \href{https://arxiv.org/abs/2010.16174}{{\ttfamily arXiv:2010.16174
+  [hep-th]}}.
+
+\bibitem{PhysRevA.106.062216}
+Z.~Ristivojevic, ``Method of difference-differential equations for some
+  bethe-ansatz-solvable models,''
+  \href{https://dx.doi.org/10.1103/PhysRevA.106.062216}{{\em Phys. Rev. A}
+  {\bfseries 106} (2022) 062216}.
+
+\bibitem{PhysRevLett.130.020401}
+Z.~Ristivojevic, ``Exact results for the moments of the rapidity distribution
+  in galilean-invariant integrable models,''
+  \href{https://dx.doi.org/10.1103/PhysRevLett.130.020401}{{\em Phys. Rev.
+  Lett.} {\bfseries 130} (2023) 020401}.
+
+\bibitem{Abbott:2020mba}
+M.~C. Abbott, Z.~Bajnok, J.~Balog, and A.~Heged\H{u}s, ``{From perturbative to
+  non-perturbative in the O(4) sigma model},''
+  \href{https://dx.doi.org/10.1016/j.physletb.2021.136369}{{\em Phys. Lett. B}
+  {\bfseries 818} (2021) 136369},
+  \href{https://arxiv.org/abs/2011.09897}{{\ttfamily arXiv:2011.09897
+  [hep-th]}}.
+
+\bibitem{Abbott:2020qnl}
+M.~C. Abbott, Z.~Bajnok, J.~Balog, A.~Heged\H{u}s, and S.~Sadeghian,
+  ``{Resurgence in the O(4) sigma model},''
+  \href{https://dx.doi.org/10.1007/JHEP05(2021)253}{{\em JHEP} {\bfseries 05}
+  (2021) 253}, \href{https://arxiv.org/abs/2011.12254}{{\ttfamily
+  arXiv:2011.12254 [hep-th]}}.
+
+\bibitem{Bajnok:2021dri}
+Z.~Bajnok, J.~Balog, and I.~Vona, ``{Analytic resurgence in the O(4) model},''
+  \href{https://dx.doi.org/10.1007/JHEP04(2022)043}{{\em JHEP} {\bfseries 04}
+  (2022) 043}, \href{https://arxiv.org/abs/2111.15390}{{\ttfamily
+  arXiv:2111.15390 [hep-th]}}.
+
+\bibitem{Bajnok:2021zjm}
+Z.~Bajnok, J.~Balog, A.~Hegedus, and I.~Vona, ``{Instanton effects vs
+  resurgence in the O(3) sigma model},''
+  \href{https://dx.doi.org/10.1016/j.physletb.2022.137073}{{\em Phys. Lett. B}
+  {\bfseries 829} (2022) 137073},
+  \href{https://arxiv.org/abs/2112.11741}{{\ttfamily arXiv:2112.11741
+  [hep-th]}}.
+
+\bibitem{Bajnok:2022rtu}
+Z.~Bajnok, J.~Balog, A.~Hegedus, and I.~Vona, ``{Running coupling and
+  non-perturbative corrections for $\text{O}(N)$ free energy and for disk
+  capacitor},'' \href{https://dx.doi.org/10.1007/JHEP09(2022)001}{{\em JHEP}
+  {\bfseries 09} (2022) 001},
+  \href{https://arxiv.org/abs/2204.13365}{{\ttfamily arXiv:2204.13365
+  [hep-th]}}.
+
+\bibitem{Marino:2022ykm}
+M.~Marino, R.~Miravitllas, and T.~Reis, ``{Instantons, renormalons and the
+  theta angle in integrable sigma models},''
+  \href{https://dx.doi.org/10.21468/SciPostPhys.15.5.184}{{\em SciPost Phys.}
+  {\bfseries 15} no.~5, (2023) 184},
+  \href{https://arxiv.org/abs/2205.04495}{{\ttfamily arXiv:2205.04495
+  [hep-th]}}.
+
+\bibitem{Marino:2021dzn}
+M.~Marino, R.~Miravitllas, and T.~Reis, ``{New renormalons from analytic
+  trans-series},'' \href{https://dx.doi.org/10.1007/JHEP08(2022)279}{{\em JHEP}
+  {\bfseries 08} (2022) 279},
+  \href{https://arxiv.org/abs/2111.11951}{{\ttfamily arXiv:2111.11951
+  [hep-th]}}.
+
+\bibitem{Bajnok:2022xgx}
+Z.~Bajnok, J.~Balog, and I.~Vona, ``{The full analytic trans-series in
+  integrable field theories},''
+  \href{https://dx.doi.org/10.1016/j.physletb.2023.138075}{{\em Phys. Lett. B}
+  {\bfseries 844} (2023) 138075},
+  \href{https://arxiv.org/abs/2212.09416}{{\ttfamily arXiv:2212.09416
+  [hep-th]}}.
+
+\bibitem{Marino:2023epd}
+M.~Marino, R.~Miravitllas, and T.~Reis, ``{On the structure of trans-series in
+  quantum field theory},'' \href{https://arxiv.org/abs/2302.08363}{{\ttfamily
+  arXiv:2302.08363 [hep-th]}}.
+
+\bibitem{Reis:2022tni}
+T.~Reis, {\em {On the resurgence of renormalons in integrable theories}}.
+\newblock PhD thesis, U. Geneva (main), 2022.
+\newblock \href{https://arxiv.org/abs/2209.15386}{{\ttfamily arXiv:2209.15386
+  [hep-th]}}.
+
+\bibitem{japaridze1984exact}
+G.~Japaridze, A.~Nersesyan, and P.~Wiegmann, ``Exact results in the
+  two-dimensional {$U(1)$}-symmetric thirring model,''
+  \href{https://dx.doi.org/https://doi.org/10.1016/0550-3213(84)90107-X}{{\em
+  Nuclear Physics B} {\bfseries 230} no.~4, (1984) 511--547}.
+
+\bibitem{wiegmann1985exact}
+P.~Wiegmann, ``Exact solution of the {$\text{O}(3)$} nonlinear
+  $\sigma$-model,''
+  \href{https://dx.doi.org/https://doi.org/10.1016/0370-2693(85)91171-2}{{\em
+  Physics Letters B} {\bfseries 152} no.~3-4, (1985) 209--214}.
+
+\bibitem{Castro-Alvaredo:2016cdj}
+O.~A. Castro-Alvaredo, B.~Doyon, and T.~Yoshimura, ``{Emergent hydrodynamics in
+  integrable quantum systems out of equilibrium},''
+  \href{https://dx.doi.org/10.1103/PhysRevX.6.041065}{{\em Phys. Rev. X}
+  {\bfseries 6} no.~4, (2016) 041065},
+  \href{https://arxiv.org/abs/1605.07331}{{\ttfamily arXiv:1605.07331
+  [cond-mat.stat-mech]}}.
+
+\bibitem{Bajnok:2019mpp}
+Z.~Bajnok and I.~Vona, ``{Exact finite volume expectation values of conserved
+  currents},'' \href{https://dx.doi.org/10.1016/j.physletb.2020.135446}{{\em
+  Phys. Lett. B} {\bfseries 805} (2020) 135446},
+  \href{https://arxiv.org/abs/1911.08525}{{\ttfamily arXiv:1911.08525
+  [hep-th]}}.
+
+\bibitem{Love}
+E.~R. LOVE, ``The electrostatic field of two equal circular co-axial conducting
+  disks,'' \href{https://dx.doi.org/10.1093/qjmam/2.4.428}{{\em The Quarterly
+  Journal of Mechanics and Applied Mathematics} {\bfseries 2} no.~4, (1949)
+  428--451}.
+
+\bibitem{PhysRevD.16.2991}
+E.~Witten, ``Supersymmetric form of the nonlinear $\ensuremath{\sigma}$ model
+  in two dimensions,'' \href{https://dx.doi.org/10.1103/PhysRevD.16.2991}{{\em
+  Phys. Rev. D} {\bfseries 16} (1977) 2991--2994}.
+
+\bibitem{WIEGMANN1984173}
+P.~Wiegmann, ``Exact factorized s-matrix of the chiral field in two
+  dimensions,''
+  \href{https://dx.doi.org/https://doi.org/10.1016/0370-2693(84)91256-5}{{\em
+  Physics Letters B} {\bfseries 142} no.~3, (1984) 173--176}.
+
+\bibitem{BERG1978125}
+B.~Berg, M.~Karowski, P.~Weisz, and V.~Kurak, ``Factorized {$\text{U}(n)$}
+  symmetric {S}-matrices in two dimensions,''
+  \href{https://dx.doi.org/https://doi.org/10.1016/0550-3213(78)90489-3}{{\em
+  Nuclear Physics B} {\bfseries 134} no.~1, (1978) 125--132}.
+
+\bibitem{KURAK1979289}
+V.~Kurak and J.~Swieca, ``Antiparticles as bound states of particles in the
+  factorized {S}-matrix framework,''
+  \href{https://dx.doi.org/https://doi.org/10.1016/0370-2693(79)90758-5}{{\em
+  Physics Letters B} {\bfseries 82} no.~2, (1979) 289--291}.
+
+\bibitem{Bajnok:2024qro}
+Z.~Bajnok, J.~Balog, and I.~Vona, ``{Wiener-Hopf solution of the free energy
+  TBA problem and instanton sectors in the O(3) sigma model},''
+  \href{https://dx.doi.org/10.1007/JHEP11(2024)093}{{\em JHEP} {\bfseries 11}
+  (2024) 093}, \href{https://arxiv.org/abs/2404.07621}{{\ttfamily
+  arXiv:2404.07621 [hep-th]}}.
+
+\bibitem{Marino:2024uco}
+M.~Marino and R.~Miravitllas, ``{Trans-series from condensates},''
+  \href{https://arxiv.org/abs/2402.19356}{{\ttfamily arXiv:2402.19356
+  [hep-th]}}.
+
+\bibitem{Liu:2024omb}
+Y.~Liu, ``{Bjorken and threshold asymptotics of a space-like structure function
+  in the 2D {$\text{U}(N)$} Gross-Neveu model},''
+  \href{https://dx.doi.org/10.1007/JHEP09(2024)093}{{\em JHEP} {\bfseries 09}
+  (2024) 093}, \href{https://arxiv.org/abs/2403.06787}{{\ttfamily
+  arXiv:2403.06787 [hep-th]}}.
+
+\bibitem{Ashwinkumar:2025wad}
+M.~Ashwinkumar, D.~Orlando, S.~Reffert, and G.~Sberveglieri, ``{Asymptotics in
+  the bi-Yang-Baxter Sigma Model},''
+  \href{https://arxiv.org/abs/2501.18458}{{\ttfamily arXiv:2501.18458
+  [hep-th]}}.
+
+\bibitem{Bajnok:2008it}
+Z.~Bajnok, J.~Balog, B.~Basso, G.~Korchemsky, and L.~Palla, ``{Scaling function
+  in AdS/CFT from the O(6) sigma model},''
+  \href{https://dx.doi.org/10.1016/j.nuclphysb.2008.11.023}{{\em Nucl. Phys. B}
+  {\bfseries 811} (2009) 438--462},
+  \href{https://arxiv.org/abs/0809.4952}{{\ttfamily arXiv:0809.4952 [hep-th]}}.
+
+\bibitem{Aniceto:2015rua}
+I.~Aniceto, ``{The Resurgence of the Cusp Anomalous Dimension},''
+  \href{https://dx.doi.org/10.1088/1751-8113/49/6/065403}{{\em J. Phys. A}
+  {\bfseries 49} (2016) 065403},
+  \href{https://arxiv.org/abs/1506.03388}{{\ttfamily arXiv:1506.03388
+  [hep-th]}}.
+
+\bibitem{Dorigoni:2015dha}
+D.~Dorigoni and Y.~Hatsuda, ``{Resurgence of the Cusp Anomalous Dimension},''
+  \href{https://dx.doi.org/10.1007/JHEP09(2015)138}{{\em JHEP} {\bfseries 09}
+  (2015) 138}, \href{https://arxiv.org/abs/1506.03763}{{\ttfamily
+  arXiv:1506.03763 [hep-th]}}.
+
+\bibitem{Bajnok:2024bqr}
+Z.~Bajnok, B.~Boldis, and G.~P. Korchemsky, ``{Exploring superconformal
+  Yang-Mills theories through matrix Bessel kernels},''
+  \href{https://arxiv.org/abs/2412.08732}{{\ttfamily arXiv:2412.08732
+  [hep-th]}}.
+
+\bibitem{Bajnok:2024epf}
+Z.~Bajnok, B.~Boldis, and G.~P. Korchemsky, ``{Tracy-Widom Distribution in
+  Four-Dimensional Supersymmetric Yang-Mills Theories},''
+  \href{https://dx.doi.org/10.1103/PhysRevLett.133.031601}{{\em Phys. Rev.
+  Lett.} {\bfseries 133} no.~3, (2024) 031601},
+  \href{https://arxiv.org/abs/2403.13050}{{\ttfamily arXiv:2403.13050
+  [hep-th]}}.
+
+\bibitem{Bajnok:2024ymr}
+Z.~Bajnok, B.~Boldis, and G.~P. Korchemsky, ``{Solving four-dimensional
+  superconformal Yang-Mills theories with Tracy-Widom distribution},''
+  \href{https://arxiv.org/abs/2409.17227}{{\ttfamily arXiv:2409.17227
+  [hep-th]}}.
+
+\end{thebibliography}\endgroup

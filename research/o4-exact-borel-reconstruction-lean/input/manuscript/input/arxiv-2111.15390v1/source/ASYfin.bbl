@@ -1,0 +1,200 @@
+\providecommand{\href}[2]{#2}\begingroup\raggedright\begin{thebibliography}{10}
+
+\bibitem{Volin:2009wr}
+D.~Volin, {\it {From the mass gap in O(N) to the non-Borel-summability in O(3)
+  and O(4) sigma-models}},  {\em Phys. Rev. D} {\bf 81} (2010) 105008,
+  [\href{http://arxiv.org/abs/0904.2744}{{\tt arXiv:0904.2744}}].
+
+\bibitem{Volin:2010cq}
+D.~Volin, {\em {Quantum integrability and functional equations: Applications to
+  the spectral problem of AdS/CFT and two-dimensional sigma models}}.
+\newblock PhD thesis, 2009.
+\newblock \href{http://arxiv.org/abs/1003.4725}{{\tt arXiv:1003.4725}}.
+
+\bibitem{Zamolodchikov:1977nu}
+A.~B. Zamolodchikov and A.~B. Zamolodchikov, {\it {Relativistic Factorized S
+  Matrix in Two-Dimensions Having O(N) Isotopic Symmetry}},  {\em JETP Lett.}
+  {\bf 26} (1977) 457.
+
+\bibitem{Polyakov:1983tt}
+A.~M. Polyakov and P.~B. Wiegmann, {\it {Theory of Nonabelian Goldstone
+  Bosons}},  {\em Phys. Lett. B} {\bf 131} (1983) 121--126.
+
+\bibitem{Hasenfratz:1990zz}
+P.~Hasenfratz, M.~Maggiore, and F.~Niedermayer, {\it {The Exact mass gap of the
+  O(3) and O(4) nonlinear sigma models in d = 2}},  {\em Phys. Lett. B} {\bf
+  245} (1990) 522--528.
+
+\bibitem{Hasenfratz:1990ab}
+P.~Hasenfratz and F.~Niedermayer, {\it {The Exact mass gap of the O(N) sigma
+  model for arbitrary $N \geq 3$ in d = 2}},  {\em Phys. Lett. B} {\bf 245}
+  (1990) 529--532.
+
+\bibitem{Marino:2019eym}
+M.~Mari\~no and T.~Reis, {\it {Renormalons in integrable field theories}},
+  {\em JHEP} {\bf 04} (2020) 160, [\href{http://arxiv.org/abs/1909.12134}{{\tt
+  arXiv:1909.12134}}].
+
+\bibitem{Abbott:2020mba}
+M.~C. Abbott, Z.~Bajnok, J.~Balog, and A.~Heged{\H u}s, {\it {From perturbative
+  to non-perturbative in the O (4) sigma model}},  {\em Phys. Lett. B} {\bf
+  818} (2021) 136369, [\href{http://arxiv.org/abs/2011.09897}{{\tt
+  arXiv:2011.09897}}].
+
+\bibitem{Abbott:2020qnl}
+M.~C. Abbott, Z.~Bajnok, J.~Balog, A.~Heged{\H u}s, and S.~Sadeghian, {\it
+  {Resurgence in the O(4) sigma model}},  {\em JHEP} {\bf 05} (2021) 253,
+  [\href{http://arxiv.org/abs/2011.12254}{{\tt arXiv:2011.12254}}].
+
+\bibitem{Bauer:2011ws}
+C.~Bauer, G.~S. Bali, and A.~Pineda, {\it {Compelling Evidence of Renormalons
+  in QCD from High Order Perturbative Expansions}},  {\em Phys. Rev. Lett.}
+  {\bf 108} (2012) 242002, [\href{http://arxiv.org/abs/1111.3946}{{\tt
+  arXiv:1111.3946}}].
+
+\bibitem{Marino:2012zq}
+M.~Mari\~no, {\it {Lectures on non-perturbative effects in large $N$ gauge
+  theories, matrix models and strings}},  {\em Fortsch. Phys.} {\bf 62} (2014)
+  455--540, [\href{http://arxiv.org/abs/1206.6272}{{\tt arXiv:1206.6272}}].
+
+\bibitem{Dorigoni:2014hea}
+D.~Dorigoni, {\it {An Introduction to Resurgence, Trans-Series and Alien
+  Calculus}},  {\em Annals Phys.} {\bf 409} (2019) 167914,
+  [\href{http://arxiv.org/abs/1411.3585}{{\tt arXiv:1411.3585}}].
+
+\bibitem{Aniceto:2018bis}
+I.~Aniceto, G.~Basar, and R.~Schiappa, {\it {A Primer on Resurgent Transseries
+  and Their Asymptotics}},  {\em Phys. Rept.} {\bf 809} (2019) 1--135,
+  [\href{http://arxiv.org/abs/1802.10441}{{\tt arXiv:1802.10441}}].
+
+\bibitem{Aniceto:2011nu}
+I.~Aniceto, R.~Schiappa, and M.~Vonk, {\it {The Resurgence of Instantons in
+  String Theory}},  {\em Commun. Num. Theor. Phys.} {\bf 6} (2012) 339--496,
+  [\href{http://arxiv.org/abs/1106.5922}{{\tt arXiv:1106.5922}}].
+
+\bibitem{Aniceto:2014hoa}
+I.~Aniceto, J.~G. Russo, and R.~Schiappa, {\it {Resurgent Analysis of
+  Localizable Observables in Supersymmetric Gauge Theories}},  {\em JHEP} {\bf
+  03} (2015) 172, [\href{http://arxiv.org/abs/1410.5834}{{\tt
+  arXiv:1410.5834}}].
+
+\bibitem{Aniceto:2013fka}
+I.~Aniceto and R.~Schiappa, {\it {Nonperturbative Ambiguities and the Reality
+  of Resurgent Transseries}},  {\em Commun. Math. Phys.} {\bf 335} (2015),
+  no.~1 183--245, [\href{http://arxiv.org/abs/1308.1115}{{\tt
+  arXiv:1308.1115}}].
+
+\bibitem{Aniceto:2015rua}
+I.~Aniceto, {\it {The Resurgence of the Cusp Anomalous Dimension}},  {\em J.
+  Phys. A} {\bf 49} (2016) 065403, [\href{http://arxiv.org/abs/1506.03388}{{\tt
+  arXiv:1506.03388}}].
+
+\bibitem{Arutyunov:2016etw}
+G.~Arutyunov, D.~Dorigoni, and S.~Savin, {\it {Resurgence of the dressing phase
+  for AdS5xS5 }},  {\em JHEP} {\bf 01} (2017) 055,
+  [\href{http://arxiv.org/abs/1608.03797}{{\tt arXiv:1608.03797}}].
+
+\bibitem{Demulder:2016mja}
+S.~Demulder, D.~Dorigoni, and D.~C. Thompson, {\it {Resurgence in
+  $\eta$-deformed Principal Chiral Models}},  {\em JHEP} {\bf 07} (2016) 088,
+  [\href{http://arxiv.org/abs/1604.07851}{{\tt arXiv:1604.07851}}].
+
+\bibitem{Dorigoni:2015dha}
+D.~Dorigoni and Y.~Hatsuda, {\it {Resurgence of the Cusp Anomalous Dimension}},
+   {\em JHEP} {\bf 09} (2015) 138, [\href{http://arxiv.org/abs/1506.03763}{{\tt
+  arXiv:1506.03763}}].
+
+\bibitem{Dorigoni:2017smz}
+D.~Dorigoni and P.~Glass, {\it {The grin of Cheshire cat resurgence from
+  supersymmetric localization}},  {\em SciPost Phys.} {\bf 4} (2018), no.~2
+  012, [\href{http://arxiv.org/abs/1711.04802}{{\tt arXiv:1711.04802}}].
+
+\bibitem{Dunne:2015eaa}
+G.~V. Dunne and M.~\"Unsal, {\it {What is QFT? Resurgent trans-series,
+  Lefschetz thimbles, and new exact saddles}},  {\em PoS} {\bf LATTICE2015}
+  (2016) 010, [\href{http://arxiv.org/abs/1511.05977}{{\tt arXiv:1511.05977}}].
+
+\bibitem{Dunne:2015ywa}
+G.~V. Dunne and M.~Unsal, {\it {Resurgence and Dynamics of O(N) and
+  Grassmannian Sigma Models}},  {\em JHEP} {\bf 09} (2015) 199,
+  [\href{http://arxiv.org/abs/1505.07803}{{\tt arXiv:1505.07803}}].
+
+\bibitem{Dunne:2016nmc}
+G.~V. Dunne and M.~\"Unsal, {\it {New Nonperturbative Methods in Quantum Field
+  Theory: From Large-N Orbifold Equivalence to Bions and Resurgence}},  {\em
+  Ann. Rev. Nucl. Part. Sci.} {\bf 66} (2016) 245--272,
+  [\href{http://arxiv.org/abs/1601.03414}{{\tt arXiv:1601.03414}}].
+
+\bibitem{Fujimori:2018kqp}
+T.~Fujimori, S.~Kamata, T.~Misumi, M.~Nitta, and N.~Sakai, {\it {Bion
+  non-perturbative contributions versus infrared renormalons in two-dimensional
+  $ CP^{N-1}$ models}},  {\em JHEP} {\bf 02} (2019) 190,
+  [\href{http://arxiv.org/abs/1810.03768}{{\tt arXiv:1810.03768}}].
+
+\bibitem{Marino:2021six}
+M.~Marino, R.~Miravitllas, and T.~Reis, {\it {Testing the Bethe ansatz with
+  large N renormalons}},  \href{http://arxiv.org/abs/2102.03078}{{\tt
+  arXiv:2102.03078}}.
+
+\bibitem{DiPietro:2021yxb}
+L.~Di~Pietro, M.~Mari\~no, G.~Sberveglieri, and M.~Serone, {\it {Resurgence and
+  1/N Expansion in Integrable Field Theories}},  {\em JHEP} {\bf 10} (2021)
+  166, [\href{http://arxiv.org/abs/2108.02647}{{\tt arXiv:2108.02647}}].
+
+\bibitem{Marino:2019fuy}
+M.~Marino and T.~Reis, {\it {Exact perturbative results for the Lieb-Liniger
+  and Gaudin-Yang models}},  \href{http://arxiv.org/abs/1905.09575}{{\tt
+  arXiv:1905.09575}}.
+
+\bibitem{Marino:2020ggm}
+M.~Marino and T.~Reis, {\it {Three roads to the energy gap}},
+  \href{http://arxiv.org/abs/2010.16174}{{\tt arXiv:2010.16174}}.
+
+\bibitem{Marino:2020dgc}
+M.~Marino and T.~Reis, {\it {Resurgence and renormalons in the one-dimensional
+  Hubbard model}},  \href{http://arxiv.org/abs/2006.05131}{{\tt
+  arXiv:2006.05131}}.
+
+\bibitem{Serone:2018gjo}
+M.~Serone, G.~Spada, and G.~Villadoro, {\it {$\lambda \phi^4$ Theory I: The
+  Symmetric Phase Beyond NNNNNNNNLO}},  {\em JHEP} {\bf 08} (2018) 148,
+  [\href{http://arxiv.org/abs/1805.05882}{{\tt arXiv:1805.05882}}].
+
+\bibitem{Serone:2019szm}
+M.~Serone, G.~Spada, and G.~Villadoro, {\it {$\lambda \phi_2^4$ theory
+  \textemdash{} Part II. the broken phase beyond NNNN(NNNN)LO}},  {\em JHEP}
+  {\bf 05} (2019) 047, [\href{http://arxiv.org/abs/1901.05023}{{\tt
+  arXiv:1901.05023}}].
+
+\bibitem{Aniceto:2015mto}
+I.~Aniceto and M.~Spali\'nski, {\it {Resurgence in Extended Hydrodynamics}},
+  {\em Phys. Rev. D} {\bf 93} (2016), no.~8 085008,
+  [\href{http://arxiv.org/abs/1511.06358}{{\tt arXiv:1511.06358}}].
+
+\bibitem{Aniceto:2018uik}
+I.~Aniceto, B.~Meiring, J.~Jankowski, and M.~Spali\'nski, {\it {The large
+  proper-time expansion of Yang-Mills plasma as a resurgent transseries}},
+  {\em JHEP} {\bf 02} (2019) 073, [\href{http://arxiv.org/abs/1810.07130}{{\tt
+  arXiv:1810.07130}}].
+
+\bibitem{Bajnok:2008it}
+Z.~Bajnok, J.~Balog, B.~Basso, G.~Korchemsky, and L.~Palla, {\it {Scaling
+  function in AdS/CFT from the O(6) sigma model}},  {\em Nucl. Phys. B} {\bf
+  811} (2009) 438--462, [\href{http://arxiv.org/abs/0809.4952}{{\tt
+  arXiv:0809.4952}}].
+
+\bibitem{Beneke:1998ui}
+M.~Beneke, {\it {Renormalons}},  {\em Phys. Rept.} {\bf 317} (1999) 1--142,
+  [\href{http://arxiv.org/abs/hep-ph/9807443}{{\tt hep-ph/9807443}}].
+
+\bibitem{composit}
+E.~Delabaere and F.~Pham, {\it Resurgent methods in semi-classical
+  asymptotics},  {\em Annales de l'I.H.P. Physique th\'eorique} {\bf 71}
+  (1999), no.~1 1--94.
+
+\bibitem{Marino:2021dzn}
+M.~Marino, R.~Miravitllas, and T.~Reis, {\it {New renormalons from analytic
+  trans-series}},  \href{http://arxiv.org/abs/2111.11951}{{\tt
+  arXiv:2111.11951}}.
+
+\end{thebibliography}\endgroup

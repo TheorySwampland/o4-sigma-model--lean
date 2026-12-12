@@ -1,0 +1,114 @@
+\section{Resurgence}
+\label{appD}
+
+The results (\ref{tilderesp}) show that the first few
+small-index $p_{a,b}$ quantities appear in the expression of the first few
+asymptotic coefficients and this structure strongly suggests a product
+form for the $\Delta_{-1}$ alien derivative.
+
+In this appendix we will use the alternative representation of $\epsilon_p(z)$
+given by (\ref{alter}) and write the Taylor expansion coefficients of its
+Borel transform as
+\begin{equation}
+c^{(\epsilon_p)}_n=(1+q)\frac{E_{n+1}(q)}{\Gamma(n+1)},\qquad\quad n=0,1,\dots  
+\end{equation}
+We will assume that $\vert q\vert<1$.
+Using the ansatz (\ref{ansatz}) we can write down the asymptotic expansion of
+the Borel transform coefficients:
+\begin{equation}
+c^{(\epsilon_p)}_n=(1+q)\frac{(-1)^n}{2\pi}\sum_{k=0}^\infty (-q)^k
+\left\{ b^{(k)}
++\frac{\tilde R^{(k)}_0}{n}+\frac{\tilde R^{(k)}_1}{n(n-1)}
++\frac{2\tilde R^{(k)}_2}{n(n-1)(n-2)}
++\dots\right\}.
+\end{equation}
+Here, again, we extended the upper limit of the summation to infinity. Comparing
+this expansion with the generic forms (\ref{ASYcn}) and (\ref{alien}) we get
+\begin{eqnarray}
+\pi\tilde B_o&=&(1+q)\sum_{k=0}^\infty (-q)^k b^{(k)},\\
+\pi\tilde B_o\tilde q_m&=&(1+q)\sum_{k=0}^\infty (-q)^k \tilde R^{(k)}_m,
+\qquad m=0,1,\dots,
+\end{eqnarray}
+\begin{equation}
+\Delta_{-1}\epsilon_p=i(1+q)\sum_{k=0}^\infty (-q)^k b^{(k)}
++i(1+q)\sum_{m=0}^\infty \frac{m!(-1)^{m+1}}{z^{m+1}}
+\sum_{k=0}^\infty (-q)^k \tilde R^{(k)}_m.
+\label{Deltaepsilonp0}
+\end{equation}
+We can compare this expression to the assumed product form
+\begin{equation}
+\Delta_{-1}\epsilon_p=iX\epsilon_p,  
+\label{Deltaepsilonp}
+\end{equation}
+where
+\begin{equation}
+X=b+\sum_{m=0}^\infty \frac{X_m}{z^{m+1}}.
+\end{equation}
+Before making the comparison it is useful to recast (\ref{Deltaepsilonp}) in
+the form 
+\begin{equation}
+X\epsilon_p=X+(1+q)\sum_{n=0}^\infty\frac{\phi_{n+1}(q)}{z^{n+1}},
+\end{equation}
+where 
+\begin{equation}
+X\sum_{n=0}^\infty \frac{E_{n+1}(q)}{z^{n+1}}
+=\sum_{n=0}^\infty \frac{\phi_{n+1}(q)}{z^{n+1}}.
+\end{equation}
+The comparison of (\ref{Deltaepsilonp0}) with (\ref{Deltaepsilonp}) gives
+\begin{equation}
+\sum_{k=0}^\infty (-q)^k b^{(k)}=\frac{b}{1+q}=b\sum_{k=0}^\infty (-q)^k,  
+\end{equation}
+\begin{equation}
+\sum_{k=0}^\infty (-q)^k \tilde R^{(k)}_m=\frac{(-1)^{m+1}}{m!}\left\{
+\frac{X_m}{1+q}+\phi_{m+1}(q)\right\}.  
+\label{comp2}
+\end{equation}
+The first of these gives
+\begin{equation}
+b^{(k)}=b,\qquad k=0,1,\dots
+\end{equation}
+This is what we obtained already from the consistency of asymptotic expansions.
+Before using the second comparison (\ref{comp2}) it is useful to write out
+$\phi_{m+1}(q)$ explicitly:
+\begin{equation}
+\phi_{m+1}(q)=bE_{m+1}(q)+\sum_{r=0}^{m-1} X_r E_{m-r}(q)=
+b\sum_{k=0}^m p_{m,k}q^k +\sum_{k=0}^{m-1} \sum_{r=0}^{m-1-k} X_r p_{m-r-1,k}q^k.  
+\end{equation}
+We can now read off from (\ref{comp2}) the relations
+(\ref{comp2a})-(\ref{comp2c}).
+The structure (\ref{comp2a}) is precisely the same as we already found.
+Writing out (\ref{comp2b}) and (\ref{comp2c}) explicitly for $m=0,1,2$ we get
+\begin{equation}
+\begin{split}
+\tilde R^{(0)}_0&=\tilde R_0-p_{0,0}b,\\
+\tilde R^{(0)}_1&=\tilde R_1+b p_{1,0}+X_0 p_{0,0}=
+\tilde R_1-p_{0,0}\tilde R_0+p_{1,0}b,\\
+\tilde R^{(1)}_1&=\tilde R_1-p_{1,1}b,\\
+\tilde R^{(0)}_2&=
+\tilde R_2-\frac{1}{2}\left\{b p_{2,0}+X_0 p_{1,0}+X_1 p_{0,0}\right\}\\
+&=\tilde R_2-\frac{1}{2}p_{0,0}\tilde R_1
++\frac{1}{2}p_{1,0}\tilde R_0
+-\frac{1}{2}p_{2,0}b,\\
+\tilde R^{(1)}_2&=
+\tilde R_2+\frac{1}{2}\left\{b p_{2,1}+X_0 p_{1,1}\right\}=
+\tilde R_2-\frac{1}{2}p_{1,1}\tilde R_0+\frac{1}{2}p_{2,1}b,\\
+\tilde R^{(2)}_2&=\tilde R_2-\frac{1}{2}p_{2,2}b.
+\end{split}
+\label{tilderesp2}
+\end{equation}
+Here we used the identifications (\ref{comp2a}). We see that (\ref{tilderesp2})
+exactly reproduces the earlier result (\ref{tilderesp}).
+
+The actual values of the generic coefficients are given by (\ref{irreg}):
+\begin{equation}
+X_m=2W_m,\qquad m=0,1,\dots
+\label{Xm2Wm}  
+\end{equation}
+Thus the coefficient function is
+\begin{equation}
+X=1+\sum_{m=0}^\infty \frac{2W_m}{z^{m+1}}=\epsilon  
+\end{equation}
+and
+\begin{equation}
+\Delta_{-1}\epsilon_p=i\epsilon\epsilon_p.
+\end{equation}

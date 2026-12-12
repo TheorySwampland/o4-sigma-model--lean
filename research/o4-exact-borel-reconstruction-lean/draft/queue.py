@@ -1,0 +1,40 @@
+"""Single-process Lean queue for interactive work on this unit (macOS or Linux)."""
+import fcntl
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+
+unit = Path(__file__).resolve().parents[1]
+cache = unit / 'draft/.cache'
+cache.mkdir(parents=True, exist_ok=True)
+os.chdir(unit / 'output')
+os.environ['LEAN_NUM_THREADS'] = '1'
+with (cache / 'lean.lock').open('a') as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    start = time.monotonic()
+    args = sys.argv[1:]
+    if not args:
+        raise SystemExit('Specify a file path relative to output, or lake build <target>')
+    if args[0] == 'lake':
+        cmd = args
+    else:
+        pathfile = cache / 'lean.path'
+        if not pathfile.exists():
+            pathfile.write_bytes(subprocess.check_output(['lake','env','printenv','LEAN_PATH']))
+        os.environ['LEAN_PATH'] = pathfile.read_text().strip()
+        cmd = ['lean','-j1','-DautoImplicit=false','-DrelaxedAutoImplicit=false']
+        if args[0] == 'emit':
+            args = args[1:]
+            out = Path('.lake/build/lib/lean') / Path(args[0]).with_suffix('.olean')
+            if '..' in out.parts or out.is_absolute():
+                raise ValueError('emit needs a path inside output/')
+            out.parent.mkdir(parents=True, exist_ok=True)
+            cmd.extend(['-o',str(out)])
+        cmd += args
+    code = subprocess.call(cmd)
+    with (cache / 'queue.tsv').open('a') as log:
+        print(time.strftime('%FT%TZ', time.gmtime()), round(time.monotonic()-start,2),
+              code, ' '.join(cmd), sep='\t',file=log)
+    raise SystemExit(code)

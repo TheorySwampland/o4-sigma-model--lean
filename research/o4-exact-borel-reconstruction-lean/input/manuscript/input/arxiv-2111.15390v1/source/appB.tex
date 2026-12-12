@@ -1,0 +1,246 @@
+\section{Analytic proof of the asymptotic expansion (\ref{ansatz0})}
+\label{appB}
+
+\subsection{Some definitions, notations, relations}
+
+The definition of the expansion coefficients of the basic input function
+$g(x)$ is extended to negative indices as
+\begin{equation}
+a_{-n}=0,\qquad\quad n=1,2,\dots
+\label{nega}  
+\end{equation}
+If a function ${\cal F}(M)$ has asymptotic series (ASY) for large $M$, the
+coefficients of the individual terms in this expansion will be denoted by
+${\cal F}^{[r]}$:
+\begin{equation}
+{\cal F}(M)=\sum_{r=0}^\infty\frac{{\cal F}^{[r]}}{M_{[r]}}=
+{\cal F}^{[0]}+\frac{{\cal F}^{[1]}}{M}+\frac{{\cal F}^{[2]}}{M(M-1)}    
++\frac{{\cal F}^{[3]}}{M(M-1)(M-2)}+\dots    
+\end{equation}
+In this appendix $M$ is always assumed to be asymptotically large. For
+simplicity, the $M$ dependence will not always be explicit. For example, we will
+use the notations
+\begin{equation}
+\Omega^{(k)}=\frac{p_{M,M-k}}{\Gamma(M+1)},\qquad\quad k=0,1,\dots  
+\end{equation}
+and
+\begin{equation}
+\bar {\cal R}_j=\frac{{\cal R}^{(M+1)}_{M+1-j}}{\Gamma(M+1)},\qquad\qquad
+\bar {\cal L}_j=\frac{{\cal L}^{(M+1)}_{M+1-j}}{\Gamma(M+1)},\qquad\quad
+j=0,1,\dots
+\end{equation}
+
+This appendix is about the analytic proof of the following two statements.
+
+\underline{Statement 1}
+
+$\Omega^{(j)}$ ($j=0,1,\dots$) has ASY expansion
+\begin{equation}
+\begin{split}  
+\frac{p_{M,M-j}}{\Gamma(M+1)}&=\frac{1}{\pi}\Big\{\beta^{(j)}
++\frac{\alpha^{(j)}_0}{M}+\frac{\alpha^{(j)}_1}{M(M-1)}  
++\frac{\alpha^{(j)}_2}{M(M-1)(M-2)}+\dots\Big\}\\
+&=\frac{1}{\pi}\Big\{\beta^{(j)}+\sum_{m=0}^\infty\frac{\alpha^{(j)}_m}{M_{[m+1]}}
+\Big\}.  
+\end{split}
+\end{equation}
+Here we state the existence of the ASY expansion and define the expansion
+coefficients.
+
+%\vfill\break
+
+\underline{Statement 2}
+
+The expansion coefficients are given with the help of generating functions
+as follows.
+\begin{equation}
+\sum_{j=0}^\infty \beta^{(j)}\,p^{j+1}=u(p),\qquad\qquad
+\sum_{j=0}^\infty \alpha^{(j)}_m\,p^{j+1}=u(p)A_m(p),\qquad\qquad m=0,1,\dots
+\end{equation}
+Here
+\begin{equation}
+u(p)=\frac{p}{p+1}\,\frac{g(-p)}{g(p)}.
+\end{equation}
+
+
+\subsection{$E_{a,N}$ resurgence}
+
+For $N>a$ an alternative representation of $E_{a,N}$ is
+\begin{equation}
+E_{a,N}=(-1)^a\frac{\Gamma(2N-2a+1)\Gamma(2N+2a+1)}{2^{5N}\Gamma(N+1)
+\Gamma(N-a+1)\Gamma(N+a+1)}.  
+\end{equation}
+The following combination has ASY expansion for large $N$, which can be
+calculated using the Stirling series.
+\begin{equation}
+\begin{split}
+\frac{\pi}{\Gamma(N)}&(-1)^a2^NE_{a,N}=\pi
+\frac{\Gamma(2N-2a+1)\Gamma(2N+2a+1)}{2^{4N}\Gamma(N)\Gamma(N+1)
+\Gamma(N-a+1)\Gamma(N+a+1)}\\
+&=1+\sum_{m=1}^\infty\frac{1}{m!}\prod_{\ell=1}^m\frac{a^2-(\ell-1/2)^2}{N-\ell}
+=1+\sum_{m=1}^\infty\frac{(-2)^mE_{a,m}}{(N-1)(\dots)(N-m)}.
+\end{split}    
+\end{equation}
+For later purpose we write the above expansion as
+\begin{equation}
+2^NE_{a,N}=\frac{(-1)^a\Gamma(N)}{\pi}\left\{1+\sum_{m=1}^\infty
+\frac{(-2)^mE_{a,m}}{(N-1)(\dots)(N-m)}\right\},  
+\label{EaN}
+\end{equation}
+which can be interpreted as a kind of \lq\lq resurgence'' of the function
+$E_{a,N}$.
+
+\subsection{Proof of the statements}
+
+We start from (\ref{LReqs}) in the form
+\begin{equation}
+\bar{\cal L}_j=\bar{\cal R}_j,\qquad\qquad j=0,1,\dots  
+\label{LjRj}
+\end{equation}
+The two sides of the equations are
+\begin{equation}
+\bar{\cal R}_j=\sum_{k=0}^j(a_k+a_{k-1})\Omega^{(j-k)}  
+\label{barRj}
+\end{equation}
+and
+\begin{equation}
+\bar{\cal L}_j=\sum_{n=0}^j\frac{X_{M+1-j,n}}{\Gamma(M+1)}\, Y^{(j)}_n.
+\label{barLj}
+\end{equation}
+First we consider the large $M$ asymptotics of the left hand side.
+\begin{equation}
+\begin{split}
+&\frac{X_{M+1-j,n}}{\Gamma(M+1)}=2^{M+1-j}(-2)^n\sum_{p=0}^n(-1)^p\frac{
+E_{p,p+M+1-j}}{\Gamma(M+1)}\,E_{p+1,n-p}\\
+&=(-2)^n\sum_{p=0}^n 2^{-p} E_{p+1,n-p}\frac{1}{\pi}\frac{1}{M_{[j-p]}}\Big\{
+1+\sum_{m=1}^\infty \frac{(-2)^m E_{p,m}}{(p+M-j)(\dots)(p+M-j+1-m)}\Big\}\\
+&=\frac{(-2)^n}{\pi}\sum_{p=0}^n 2^{-p} E_{p+1,n-p}\sum_{m=0}^\infty\frac{(-2)^m
+E_{p,m}}{M_{[j-p+m]}}.  
+\end{split}    
+\end{equation}
+The $r^{{\rm th}}$ component of the ASY expansion is given by the
+$m=r+p-j$ term (which is nonzero if $n\geq p\geq j-r$):  
+\begin{equation}
+\left(\frac{X_{M+1-j,n}}{\Gamma(M+1)}\right)^{[r]}=
+\frac{(-2)^n}{\pi}\sum_{p={\rm Max}(0,j-r)}^n 2^{-p} E_{p+1,n-p}(-2)^{r+p-j}E_{p,r+p-j}.
+\label{Xr}
+\end{equation}
+If $j\geq r$ we can recognize here the triangular matrix (\ref{Mmatrix})
+and its inverse (\ref{Minverse}) and the above can be written as
+\begin{equation}
+\frac{(-1)^{r-j}}{\pi}2^{r-j+n}\sum_{p=j-r}^n{\cal M}^{-1}_{p,n}\,{\cal M}_{j-r,p}.
+\end{equation}
+Since
+\begin{equation}
+{\cal M}^{-1}_{p,n}=0\qquad{\rm if\ }p>n\qquad\qquad{\rm and}\qquad\qquad
+{\cal M}_{j-r,p}=0\qquad{\rm if\ }p<j-r,  
+\end{equation}
+we can extend the summation limits to $\sum_{p=0}^M$ and the summation becomes
+the matrix product of the matrix and its inverse and the result is simply the
+Kronecker delta
+\begin{equation}
+\delta_{n,j-r}.  
+\end{equation}
+Using this in (\ref{barLj}) we get
+\begin{equation}
+\bar{\cal L}_j^{[r]}=\frac{(-1)^{j-r}}{\pi}\, Y^{(j)}_{j-r}.
+\end{equation}
+Explicitly,
+\begin{equation}
+\begin{split}
+\bar{\cal L}_j^{[0]}&=\frac{(-1)^j}{\pi}a_j,\\    
+\bar{\cal L}_j^{[r]}&=\frac{(-1)^{j-r}}{\pi}\sum_{k=0}^{r-1}(a_{j-r+k+1}
++a_{j-r+k})p_{r-1,k},\qquad\quad j\geq r\geq1.    
+\end{split}    
+\end{equation}
+For $j<r$ (\ref{Xr}) gives
+\begin{equation}
+\left(\frac{X_{M+1-j,n}}{\Gamma(M+1)}\right)^{[r]}=
+\frac{(-2)^{n+r-j}}{\pi}
+\sum_{p=0}^n (-1)^p E_{p+1,n-p}E_{p,r+p-j}=\frac{(-1)^{r-j}}{\pi}\,X_{r-j,n}.
+%\label{Xr}
+\end{equation}
+Using this in (\ref{barLj}) we get
+\begin{equation}
+\bar{\cal L}_j^{[r]}=\frac{(-1)^{r-j}}{\pi}\sum_{n=0}^j X_{r-j,n}Y^{(j)}_n
+=\frac{(-1)^{r-j}}{\pi}{\cal L}^{(r)}_{r-j}.
+\end{equation}
+Using (\ref{LReqs}) once more in this case we have
+\begin{equation}
+\begin{split}
+\bar{\cal L}_j^{[r]}&=\frac{(-1)^{j-r}}{\pi}{\cal R}^{(r)}_{r-j}=\frac{(-1)^{j-r}}
+{\pi}\sum_{k=0}^{j}(a_k+a_{k-1})p_{r-1,k+r-j-1}\\
+&=\frac{(-1)^{j-r}}{\pi}\sum_{k=r-j-1}^{r-1}(a_{k+j-r+1}+a_{k+j-r})p_{r-1,k}.
+\end{split}    
+\end{equation}
+Finally, using the convention (\ref{nega}) the summation limits can be extended:
+\begin{equation}
+\bar{\cal L}_j^{[r]}=\frac{(-1)^{j-r}}{\pi}\sum_{k=0}^{r-1}(a_{j-r+k+1}
++a_{j-r+k})p_{r-1,k},   
+\end{equation}
+which is miraculously the same as the formula for $j\geq r$!
+
+To summarize, the final result of the calculation is (for any $j=0,1,\dots$) 
+\begin{equation}
+\begin{split}
+\bar{\cal L}_j^{[0]}&=\frac{(-1)^j}{\pi}a_j,\\    
+\bar{\cal L}_j^{[r]}&=\frac{(-1)^{j-r}}{\pi}\sum_{k=0}^{r-1}(a_{j-r+k+1}
++a_{j-r+k})p_{r-1,k},\qquad\quad r\geq1.    
+\end{split}    
+\end{equation}
+
+This way we have proven by explicit calculation that the LHS of (\ref{LjRj})
+has ASY expansion. But then also the RHS has ASY expansion. In particular
+\begin{equation}
+\Omega^{(0)}=\bar{\cal R}_0=\bar{\cal L}_0  
+\end{equation}
+has ASY expansion, then
+\begin{equation}
+\Omega^{(1)}=-(1+a_1)\Omega^{(0)}+\bar{\cal L}_1  
+\end{equation}
+has ASY expansion, and so on: we can prove recursively that all
+\begin{equation}
+\Omega^{(j)}=-\sum_{k=1}^j(a_k+a_{k-1})\Omega^{(j-k)}+\bar{\cal L}_j  
+\end{equation}
+have ASY expansion. Thus we have proven Statement 1.
+
+The proof of Statement 2 is now easy. We calculate the infinite sums
+\begin{equation}
+\sum_{j=0}^\infty p^j\bar{\cal L}_j^{[0]}=\frac{1}{\pi}\sum_{j=0}^\infty(-p)^ja_j=
+\frac{g(-p)}{\pi}  
+\end{equation}
+and (for $r\geq1$)
+\begin{equation}
+\begin{split}  
+\sum_{j=0}^\infty p^j\bar{\cal L}_j^{[r]}&=\frac{(-1)^r}{\pi}\sum_{j=0}^\infty(-p)^j
+\sum_{k=0}^{r-1}(a_{k+j-r+1}+a_{k+j-r})p_{r-1,k}\\
+&=\frac{(-1)^r}{\pi}\sum_{k=0}^{r-1}p_{r-1,k}\sum_{i=0}^\infty a_i\big[(-p)^{i+r-k-1}
++(-p)^{i+r-k}\big]\\  
+&=\frac{(p-1)g(-p)}{\pi}\sum_{k=0}^{r-1}p_{r-1,k}(-1)^k p^{r-1-k}=
+\frac{g(-p)}{\pi}A_{r-1}(p).  
+\end{split}
+\end{equation}
+
+For the RHS 
+\begin{equation}
+\Omega^{(j)[r]}=\frac{1}{\pi}\alpha^{(j)}_{r-1},  
+\end{equation}
+where we have temporarily introduced the short hand notation
+\begin{equation}
+\alpha^{(j)}_{-1}=\beta^{(j)}.
+\end{equation}
+The infinite summation for the RHS gives
+\begin{equation}
+\sum_{j=0}^\infty p^j\bar{\cal R}_j^{[r]}=\sum_{j=0}^\infty p^j\sum_{k=0}^j
+(a_k+a_{k-1})\frac{1}{\pi}\alpha^{(j-k)}_{r-1}=\frac{1+p}{p}\frac{g(p)}{\pi}
+\sum_{s=0}^\infty p^{s+1}\alpha^{(s)}_{r-1}.
+\end{equation}
+Comparing the infinite sums at the two sides we obtain
+\begin{equation}
+\begin{split}
+\sum_{s=0}^\infty p^{s+1}\beta^{(s)}&=\frac{p}{1+p}\frac{g(-p)}{g(p)}=u(p),\\
+\sum_{s=0}^\infty p^{s+1}\alpha^{(s)}_{r-1}&=\frac{p}{1+p}\frac{g(-p)}{g(p)}
+A_{r-1}(p)=u(p)A_{r-1}(p),\qquad r\geq1.
+\end{split}    
+\end{equation}
+This is Statement 2.

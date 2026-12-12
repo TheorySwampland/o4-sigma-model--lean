@@ -1,0 +1,16 @@
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-26
+scope = ["Main"]
+verdict = "pass"
+note = "Checked the weighted coefficient recursion against BBV (57) and (59), including the O(4) gamma quotient and the unique leading Carleman equation. The ordered compositions supply every signed Stokes factor. The convergent derivative germ fixes the branch on each upper ray, with its complex tangent in the Laplace integral, and the pointwise absolute sum at each positive rapidity is compared to the independently normalized Bethe energy."
+
+[[review]]
+by = "ai"
+reviewer = "gpt-6.2-astra ultra"
+date = 2026-11-26
+scope = ["Main"]
+fingerprint = "144632811f4013be"
+verdict = "pass"
+note = "The explicit types of the finite-interval density and weighted perturbative basis preserve the two independent constructions. The renamed challenge still requires the upper lateral sectors, absolute summability and the same Bethe energy including the separate bulk term."

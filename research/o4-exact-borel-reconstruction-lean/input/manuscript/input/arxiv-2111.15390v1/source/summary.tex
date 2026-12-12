@@ -1,0 +1,357 @@
+\section{Summary}
+
+In this section we summarize the analytic solution of the recursive equations
+and study the resurgence properties of the asymptotic expansions analytically.
+We not only confirm our previous findings but also discover some new
+properties of the asymptotic series.
+
+\subsection{Properties of the $\varepsilon_p(z)$ series}
+
+The second set of Volin's equations, (\ref{rec2}), can be solved for $c_{n,m}$
+in closed form and using this solution in (\ref{rec1})
+we can obtain closed equations for the $p_{a,b}$ type variables. The details of
+the derivation are given in appendix \ref{appA}.
+The simplified equations are of the form
+\begin{equation}
+{\cal L}^{(M)}_r={\cal R}^{(M)}_r,\qquad M=1,2,\dots,\qquad r=1,\dots,M,
+\label{LReqs}
+\end{equation}
+where
+\begin{equation}
+\begin{split}  
+{\cal R}^{(M)}_r&=\sum_{k=0}^{M-r}(a_k+a_{k-1})p_{M-1,k+r-1}\\
+&=a_{M-r}p_{M-1,M-1}+\sum_{k=0}^{M-r-1} a_k[p_{M-1,k+r-1}+p_{M-1,k+r}]  
+\end{split}
+\end{equation}
+and
+\begin{equation}
+{\cal L}^{(M)}_r=\sum_{n=0}^{M-r} X_{r,n} Y^{(M-r)}_n.
+\end{equation}
+Here $X_{r,n}$ are $M$-independent rational coefficients:
+\begin{equation}
+X_{r,n}=2^r(-2)^n\sum_{p=0}^n(-1)^p E_{p,p+r} E_{p+1,n-p}  
+\label{Xrn}
+\end{equation}
+and the symbols $Y^{(M)}_n$ are
+\begin{equation}
+Y^{(M)}_n=
+\sum_{k=1}^{M-n}(a_{n+k}+a_{n+k-1})\,p_{M-n-1,k-1},\quad n=0,\dots,M-1,
+\qquad Y^{(M)}_M=a_M.  
+\end{equation}
+The equations (\ref{LReqs}) can be solved recursively in $M$. 
+
+In appendix \ref{appB}, using this simplified form of Volin's equations
+we prove the existence of the asymptotic (ASY) expansions
+\begin{equation}
+\frac{p_{N,N-j}}{\Gamma(N+1)}=\frac{1}{\pi}\left\{
+\beta^{(j)}+\frac{\alpha^{(j)}_0}{N}+\frac{\alpha^{(j)}_1}{N(N-1)}  
++\frac{\alpha^{(j)}_2}{N(N-1)(N-2)}+\dots\right\}\qquad j=0,1,\dots  
+\label{ansatz0}
+\end{equation}
+Here the coefficients are given by generating functions:
+\begin{equation}
+\sum_{j=0}^\infty \beta^{(j)} p^{j+1} =u(p)  
+\qquad\qquad \sum_{j=0}^\infty \alpha^{(j)}_m p^{j+1} =u(p)A_m(p) \ \ \
+m=0,1,\dots  
+\end{equation} 
+where
+\begin{equation}
+u(p)=\frac{p}{1+p}\,\frac{g(-p)}{g(p)}
+\qquad\qquad A_m(p)=(p-1)\sum_{k=0}^m p_{m,k}(-1)^k p^{m-k}    
+\end{equation}
+
+These results can be used to study the $\epsilon_p(z)$ asymptotic series and
+related alien derivatives\footnote{The definitions related to alien derivatives
+are summarized in appendix \ref{appF}.}.  
+
+First we note that
+\begin{equation}
+u(x)=\frac{x}{(1-x)2^{2x}}\,\frac{\Gamma(1+x)}
+{\Gamma(1-x)}\,\frac{\Gamma^2(1-x/2)}{\Gamma^2(1+x/2)}    
+\label{uxdef}
+\end{equation}
+and using the representation of the Gamma function given by (\ref{repGamma})
+we see that we have $\pi$-independence for the leading terms $\beta^{(j)}$
+and also for $\alpha^{(j)}_m$ (at least for the first few $m$ values, for which
+the $\pi$-indepence of $p_{m,k}$ is known by explicit construction).
+We also note that $u(x)$ can alternatively be written as
+\begin{equation}
+u(x)=\frac{x}{2^{2x}}\,\frac{\Gamma(1+x)}
+{\Gamma(2-x)}\,\frac{\Gamma^2(1-x/2)}{\Gamma^2(1+x/2)},    
+\end{equation}
+hence for $\vert x\vert<2$ the only singular point of $u(x)$ is $x=-1$:
+\begin{equation}
+(x\approx -1):\quad u(x)\approx -\frac{1}{2}\frac{1}{1+x}=-\frac{1}{2}
+\sum_{j=0}^\infty(-x)^j.  
+\end{equation}
+Therefore for large $j$
+\begin{equation}
+\beta^{(j)}\approx \frac{1}{2}(-1)^j
+\qquad\qquad \alpha^{(j)}_m\approx \frac{1}{2}A_m(-1)(-1)^j
+\qquad\qquad A_m(-1)=2(-1)^{m+1} W_m.
+\label{largej}
+\end{equation}
+
+The central object of study is
+\begin{equation}
+\epsilon_p(z)=1+\frac{p+1}{p}\sum_{m=0}^\infty\frac{H_{m+1}(p)}{(pz)^{m+1}}.  
+\end{equation}
+For $-p$ we have
+\begin{equation}
+\epsilon_{-p}(z)=1+\sum_{m=0}^\infty\frac{A_m(p)}{(pz)^{m+1}}.  
+\end{equation}
+We can write alternatively
+\begin{equation}
+\epsilon_p(z)=1+\frac{p+1}{p}\sum_{m=0}^\infty\frac{\Gamma(m+1)
+c^{(\epsilon_p)}_m}{z^{m+1}\,p^{m+1}},\qquad\quad
+c^{(\epsilon_p)}_m=\frac{H_{m+1}(p)}{\Gamma(m+1)}.
+\end{equation}
+These expansion coefficients define the Borel space function
+\begin{equation}
+B(x)=\sum_{m=0}^\infty c^{(\epsilon_p)}_m x^m\,.  
+\end{equation}
+The Borel transform of $\epsilon_p$ is given by
+\begin{equation}
+\hat\epsilon_p(t)=\frac{p+1}{p^2}B\left(\frac{t}{p}\right).  
+\end{equation}
+
+Now it is easy to establish the ASY
+expansion of the Borel transform coefficients
+(${\rm for}\ \vert p\vert <1$).
+\begin{equation}
+\begin{split}
+c^{(\epsilon_p)}_M=\frac{H_{M+1}(p)}{\Gamma(M+1)}&=
+\sum_{j=0}^M \frac{p_{M,M-j}}{\Gamma(M+1)}\,p^{j+1}\approx
+\sum_{j=0}^\infty \frac{p^{j+1}}{\pi}\Big\{\beta^{(j)}+\sum_{m=0}^\infty
+\frac{\alpha^{(j)}_m}{M_{[m+1]}}\Big\}\\
+&=\frac{u(p)}{\pi}\Big\{1+\sum_{m=0}^\infty \frac{A_m(p)}{M_{[m+1]}}\Big\}.
+\end{split}
+\end{equation}
+We have extended the upper limit of the summation from $M$ to $\infty$. This
+is possible since the error we make by this extension is exponentially small
+for $\vert p\vert<1$. 
+Above we used the notation
+\begin{equation}
+M_{[r]}=M(M-1)(\dots)(M-r+1),\qquad\qquad M_{[1]}=M,\qquad M_{[0]}=1.  
+\end{equation}
+
+From here we can read off the singular part of the Borel space function $B(x)$:
+\begin{equation}
+B^{{\rm sing}}(x)=\frac{u(p)}{\pi}\left\{\frac{1}{1-x}-\ln(1-x)\sum_{m=0}^\infty
+A_m(p)\frac{(x-1)^m}{m!}\right\}.
+\end{equation}
+The singular part of $\hat\epsilon_p(t)$ is
+\begin{equation}
+\hat\epsilon_p^{{\rm sing}}(t)=\frac{p+1}{p}
+\frac{u(p)}{\pi}\left\{\frac{1}{p-t}-\ln(p-t)\sum_{m=0}^\infty
+\frac{A_m(p)}{p^{m+1}}\frac{(t-p)^m}{m!}\right\}.
+\end{equation}
+Expressed in terms of alien derivatives we have
+\begin{equation}
+(\Delta_p\epsilon_p)(z)=-2i\frac{p+1}{p}u(p)\left\{
+1+\sum_{m=0}^\infty \frac{A_m(p)}{(pz)^{m+1}}\right\}=-2i\frac{p+1}{p}u(p)
+\epsilon_{-p}(z).  
+\end{equation}
+We can make it look simpler by introducing the rescaled
+function\footnote{Note that $W_p= e^{(p+1)B}/(4\pi\sqrt{p}) \tilde{\epsilon_p}$.
+See (\ref{Wpdef}).}  
+\begin{equation}
+\tilde\epsilon_p(z)=g(p)\epsilon_p(z).  
+\end{equation}
+In terms of the rescaled functions the alien derivative is simply
+\begin{equation}
+\Delta_p\tilde\epsilon_p=-2i\tilde\epsilon_{-p}.  
+\end{equation}
+
+We also note that since
+\begin{equation}
+\epsilon_{-1}(z)\equiv1,\qquad\qquad u(1)=1  
+\end{equation}
+in the $p\to1$ limit we have
+\begin{equation}
+\Delta_1\epsilon=-4i,  
+\end{equation}
+which is what we found earlier
+numerically in \cite{Abbott:2020mba,Abbott:2020qnl}.
+It means that the only singularity
+of $\hat\epsilon(t)$ around $t=1$ is a simple pole with residue $-2/\pi$.
+
+
+\subsection{\lq\lq Derivation'' of the naive ansatz}
+
+Using (\ref{largej}) we see that the asymptotics if $j$ is also large
+simplifies to
+\begin{equation}
+\frac{p_{N,N-j}}{\Gamma(N+1)}=\frac{(-1)^j}{2\pi}\left\{
+1+\frac{A_0(-1)}{N}+\frac{A_1(-1)}{N(N-1)}  
++\frac{A_2(-1)}{N(N-1)(N-2)}+\dots\right\}  
+\label{truej}
+\end{equation}
+The precise meaning of the above formula is that first we consider the large $N$
+asymptotics of $p_{N,N-j}$ for fixed $j$ and next we let the fixed $j$ to be
+large. If both $N$ and $j$ are very large but finite, the requirement is that
+\begin{equation}
+N\gg j\gg 1.
+\label{requ}  
+\end{equation}
+
+We will now make the following bold assumption: (\ref{truej}) still holds if we
+take $j=N-k$ with fixed $k$.  $N$ and $j$ are both large in this case but
+the above requirement is not satisfied. Making this (illegal) substitution
+we obtain
+\begin{equation}
+\frac{p_{N,k}}{\Gamma(N+1)}=\frac{(-1)^N}{2\pi}(-1)^k\left\{
+1+\frac{\tilde R_0}{N}+\frac{\tilde R_1}{N(N-1)}  
++\frac{2\tilde R_2}{N(N-1)(N-2)}+\dots\right\}\qquad k=0,1,\dots  
+\label{bold}
+\end{equation}
+with
+\begin{equation}
+\tilde R_m=\frac{2}{m!}(-1)^{m+1} W_m
+\label{rela}
+\end{equation}
+
+We tried to check numerically if our bold assumption is correct. We started
+from a somewhat more general ansatz:
+\begin{equation}
+\frac{p_{N,k}}{\Gamma(N+1)}=\frac{(-1)^N}{2\pi}(-1)^k\left\{
+b^{(k)}+\frac{\tilde R^{(k)}_0}{N}+\frac{\tilde R^{(k)}_1}{N(N-1)}  
++\frac{2\tilde R^{(k)}_2}{N(N-1)(N-2)}+\dots\right\}\qquad k=0,1,\dots  
+\label{ansatz}
+\end{equation}
+and found the first few coefficients numerically:
+\begin{equation}
+\begin{split}
+b^{(k)}&=1\qquad k=0,1,\dots\\
+\tilde R^{(0)}_0&=-\frac{3}{4}\qquad \tilde R^{(k)}_0=\tilde R_0=
+-\frac{1}{2}=-2W_0 \qquad k=1,2,\dots\\
+\tilde R^{(0)}_1&=\frac{49}{32}-\frac{3a}{2}\qquad \tilde R^{(1)}_1=\frac{27}{32}
+-a\qquad \tilde R^{(k)}_1=\tilde R_1=\frac{9}{8}-a=2W_1 \qquad k=2,3,\dots\\
+\tilde R^{(0)}_2&=-\frac{585}{256}+\frac{49a}{16}-\frac{3a^2}{2}\qquad
+\tilde R^{(1)}_2=-\frac{45}{32}+\frac{27a}{16}-a^2\qquad
+\tilde R^{(2)}_2=-\frac{531}{256}+\frac{9a}{4}-a^2\\
+\tilde R^{(k)}_2&=\tilde R_2
+=-\frac{57}{32}+\frac{9a}{4}-a^2=-W_2 \qquad k=3,4,\dots
+\end{split}    
+\end{equation}
+We see that the leading term is correctly given by our bold assumption.
+(\ref{bold}) is not completely correct but we found the following
+interesting structure. There are irregular and regular coefficients:
+\begin{equation}
+{\rm irregular:}\quad \tilde R^{(k)}_m\quad k=0,\dots,m 
+\qquad\qquad {\rm regular:}\quad \tilde R^{(k)}_m=\tilde R_m
+=\frac{2}{m!}(-1)^{m+1} W_m\quad k\geq m+1. 
+\label{irreg}
+\end{equation}
+We see that with the exception of a few irregular coefficients the generic
+coefficients are correctly given by (\ref{bold}).
+
+\subsection{The correct ansatz} 
+
+Motivated by the naive \lq\lq derivation'' and based on our numerical studies
+we now start from the ansatz (\ref{ansatz}). Unlike the case for our earlier
+ansatz (\ref{ansatz0}) we cannot analytically prove the existence of the
+asymptotic expansion (\ref{ansatz}). However, taking this form 
+(with undetermined expansion coefficients $b^{(k)}$, $\tilde R^{(k)}$) for
+granted, we can analytically prove the special structure we found numerically.
+
+The starting point is (\ref{LReqs}) and using (\ref{ansatz}) and
+comparing the asymptotic expansions of the two sides of the equations first
+of all we can establish the generic structure
+\begin{equation}
+\left.\begin{split}
+b^{(k)}&=b\\
+\tilde R^{(k)}_m&=\tilde R_m\qquad k\geq m+1
+\end{split}\right\}
+{\rm \ \ with\ some\ generic\ } b,\tilde R_m.
+\label{genericstr}
+\end{equation}
+Moreover, all irregular $\tilde R^{(k)}_m$ coefficients ($k=0,\dots,m$) can be
+expressed linearly in terms of the generic parameters $b$, $\tilde R_m$.
+In particular, up to NNNLO we find the result
+\begin{equation}
+\begin{split}
+\tilde R^{(0)}_0&=\tilde R_0-p_{0,0}b,\\
+\tilde R^{(0)}_1&=\tilde R_1-p_{0,0}\tilde R_0
++p_{1,0}b,\\
+\tilde R^{(1)}_1&=\tilde R_1-p_{1,1}b,\\
+\tilde R^{(0)}_2&=\tilde R_2-\frac{1}{2}p_{0,0}\tilde R_1
++\frac{1}{2}p_{1,0}\tilde R_0
+-\frac{1}{2}p_{2,0}b,\\
+\tilde R^{(1)}_2&=\tilde R_2-\frac{1}{2}p_{1,1}\tilde R_0+\frac{1}{2}p_{2,1}b,\\
+\tilde R^{(2)}_2&=\tilde R_2-\frac{1}{2}p_{2,2}b.
+\end{split}
+\label{tilderesp}
+\end{equation}
+The proof of the generic structure (\ref{genericstr}) and the
+technical details of the calculation leading to (\ref{tilderesp}) can be found
+in appendix \ref{appC}.
+
+The above findings suggest a product form of $\Delta_{-1}\epsilon_p$:
+\begin{equation}
+\Delta_{-1}\epsilon_p=iX\epsilon_p\qquad\qquad
+X=b+\sum_{m=0}^\infty\frac{X_m}{z^{m+1}}.
+\label{pr}
+\end{equation}
+The consequences of this relation are discussed in appendix \ref{appD}.
+Writing out (\ref{pr}) explicitly we obtain
+\begin{eqnarray}
+\tilde R^{(k)}_m&=&\tilde R_m=\frac{(-1)^{m+1}}{m!} X_m,\quad k\geq m+1,
+\label{comp2a}\\  
+\tilde R^{(m)}_m&=&\tilde R_m-\frac{p_{m,m}}{m!} b,\label{comp2b}\\  
+\tilde R^{(k)}_m&=&\tilde R_m+\frac{(-1)^{m+k+1}}{m!}\left\{
+b p_{m,k}+\sum_{r=0}^{m-1-k} X_r p_{m-r-1,k}\right\},
+\quad k\leq m-1.\label{comp2c}  
+\end{eqnarray}
+This gives the same structure as above and up to NNNLO explicitly reproduces
+(\ref{tilderesp}) taking into account the identification (\ref{comp2a}).
+The \lq\lq naive'' identification (\ref{rela}) gives $b=1$ and
+$X_m=2W_m$, i.e. $X=\epsilon$. Finally we get
+\begin{equation}
+\Delta_{-1}\epsilon_p=i\epsilon\epsilon_p.  
+\end{equation}
+This is the generalization of the relation
+\begin{equation}
+\Delta_{-1}\epsilon=i\epsilon^2  
+\end{equation}
+found numerically in \cite{Abbott:2020mba,Abbott:2020qnl}.
+
+\subsection{Asymptotic expansion of $\rho$}
+
+From the inversion formula we obtain the coefficients of the Borel transform
+of $\rho$:
+\begin{equation}
+c^{(\rho)}_N=\sum_{n=0}^{N+1}\omega_n \frac{Y^{(N+1)}_n}{\Gamma(N+1)},\qquad\qquad
+\omega_n=(-2)^n E_{1,n}.  
+\end{equation}
+For the asymptotic expansion of $c^{(\rho)}_N$ up to NNNLO we need the
+asymptotics of
+\begin{equation*}
+\frac{Y^{(N+1)}_n}{\Gamma(N+1)}\qquad\qquad {\rm for}\qquad\qquad n=0,1,2,3.
+\end{equation*}
+To calculate the above expansions the parameters
+\begin{equation*}
+b^{(k)},\ \tilde R^{(k)}_m\qquad m=0,1,2\qquad\qquad k=0,1,2,3  
+\end{equation*}
+are needed. We already expressed all these in terms of the generic coefficients.
+The alien derivative of $\rho$ to this order is calculated in
+appendix \ref{appE}. The result is
+\begin{equation}
+\Delta_{-1}\rho=i\left\{b+\frac{X_0+\tilde u_1 b}{z}  
++\frac{X_1+\tilde u_1 X_0+\tilde u_2 b}{z^2}  
++\frac{X_2+\tilde u_1 X_1+\tilde u_2 X_0+\tilde u_3 b}{z^3}+\dots\right\}.
+\label{alienrho}
+\end{equation}
+Here we use the variables
+\begin{equation}
+\tilde u_M=2^M c_{0,M},
+\end{equation}
+which appear in the $\rho$ asymptotic series:
+\begin{equation}
+\rho=1+\sum_{M=1}^\infty \frac{c_{0,M}}{B^M}=\sum_{M=0}^\infty
+\frac{\tilde u_M}{z^M}.
+\end{equation}
+The meaning of (\ref{alienrho}) is that (to this order)
+\begin{equation}
+\Delta_{-1}\rho=iX\rho=i\epsilon\rho.
+\end{equation}

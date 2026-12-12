@@ -1,0 +1,204 @@
+
+\subsection{TBA calculation of the ground-state energy density}
+
+The central object of study in this paper is the ground-state energy in a magnetic field $h$
+\cite{Polyakov:1983tt,Hasenfratz:1990zz,Hasenfratz:1990ab}, when
+the Hamiltonian is modified as $H(h) = H(0)-hQ_{12}$, where $H(0)$ is the original sigma model
+Hamiltonian and $Q_{12}$ is the conserved charge associated to the (internal) rotation symmetry
+in the $12$ plane. Particles with largest $Q_{12}$ charge condense into the vacuum if $h$ is larger
+than $m$, the mass of the particles. Due to the integrability of the model this condensate can
+be described by the Thermodynamic Bethe Ansatz (TBA) equation \cite{Polyakov:1983tt,Hasenfratz:1990zz,Hasenfratz:1990ab}
+\begin{equation}
+\chi(\theta)-\int_{-B}^{B}\frac{d\theta'}{2\pi}K(\theta-\theta')\chi(\theta')=\cosh\theta\label{TBA}
+\end{equation}
+where the kernel is determined by the scattering matrix $S(\theta)$ for the condensed particles:
+\begin{equation}
+2\pi K(\theta)=-2\pi i\partial_{\theta}\log S(\theta)=\sum_{k=\{\frac{1}{2},\Delta\}}\{\Psi(k+\frac{1}{2}-\frac{i\theta}{2\pi})
+-\Psi(k+\frac{i\theta}{2\pi})\}+ {\rm cc}.
+\end{equation}
+Here $\Delta=\frac{1}{N-2}$ and $\Psi$ is the digamma function: $\Psi(\theta)=\partial_{\theta}\log\Gamma(\theta$).
+The particle density $mU$ and the energy density $m^2W$ are obtained simply from 
+\begin{equation}
+U=\int_{-B}^{B}\frac{d\theta}{2\pi}\chi(\theta)\quad;\qquad W=\int_{-B}^{B}\frac{d\theta}{2\pi}\cosh\theta\,\chi(\theta).\label{rhoeps}
+\end{equation}
+These equations depend on $B$, which can be related to the magnetic field $h$.
+Large magnetic fields correspond to large densities and large $B$, and in the following we will study
+the $1/B$ expansion of the solution and the densities.
+
+\subsection{Perturbative expansion of the TBA equation, Volin's method \cite{Volin:2009wr,Volin:2010cq}}
+
+The calculations can be simplified by introducing the resolvent
+\begin{equation}
+R(\theta)=\int_{-B}^{B}d\theta'\,\frac{\chi(\theta')}{\theta-\theta'}
+\end{equation}
+and its Laplace transform 
+\begin{equation}
+\hat{R}(s)=\int_{-i\infty+0}^{i\infty+0}\frac{dz}{2\pi i}e^{sz}R(B+z/2).
+\end{equation}
+The latter is related to the Fourier transform of $\chi(\theta)$: 
+\begin{equation}
+\hat{R}(s)=2e^{-2sB}\tilde{\chi}(2is)\quad;\qquad\tilde{\chi}(\omega)=\int_{-B}^{B}e^{-i\omega\theta}\chi(\theta)d\theta.\label{16star}
+\end{equation}
+Then, using the $\chi(\theta)=\chi(-\theta)$ symmetry 
+\begin{equation}
+W=\int_{-B}^{B}\cosh\theta\chi(\theta)\frac{d\theta}{2\pi}=\int_{-B}^{B}e^{\theta}\chi(\theta)\frac{d\theta}{2\pi}
+=\frac{1}{2\pi}\tilde{\chi}(i)=\frac{e^{B}}{4\pi}\hat{R}(1/2).
+\end{equation}
+
+
+
+Although it is possible to proceed for generic O$(N)$ models, in the following we restrict
+our attention to the O$(4)$ model where $\Delta=1/2$ since formulas
+are much simpler there.
+
+Volin made the following two seminal observations. First, both $R(\theta)$ and $\hat R(s)$ can be
+expanded for large $B$ and the form of the two asymptotic expansions are determined by the
+TBA equation and the analytic properties of its solution. In rapidity space
+\begin{equation}
+R(\theta)=2\tilde{A}\sqrt{B}\sum_{n,m=0}^{\infty}\frac{c_{n,m}}{B^{m-n}(\theta^{2}-B^{2})^{n+1/2}},
+\end{equation}
+where the $c_{n,m}$ coefficients are numerical constants, but the
+overall constant $\tilde{A}$ may depend on $B$. The density is obtained
+from the residue of the resolvent at infinity 
+\begin{equation}
+U=\tilde{A}\frac{\sqrt{B}}{\pi}\sum_{m=0}^{\infty}c_{0,m}B^{-m}.
+\end{equation}
+For the Laplace transform study of its analytic properties leads to the following ansatz
+\begin{equation}
+\hat{R}(s)=\frac{A}{\sqrt{s}}\frac{\Gamma(1+s)}{\Gamma(\frac{1}{2}+s)}\left(\frac{1}{s+\frac{1}{2}}+\frac{1}{Bs}\sum_{n,m=0}^{\infty}\frac{Q_{n,m}}{B^{n+m}s^{n}}\right)\quad;\qquad A=\frac{e^{B}\sqrt{\pi}}{2\sqrt{2}}
+\end{equation}
+with constant coefficients $Q_{n,m}$.
+
+The second seminal observation was that by re-expanding $R(\theta)$ and performing the
+Laplace transform, the result can be compared to $\hat R(s)$. This gives $\tilde A = A$, and by matching
+the two parametrizations, all the unknown numerical coefficients $Q_{n,m}$ and $c_{n,m}$ can be
+determined completely algebraically in a recursive manner. This method was used by Volin
+to calculate the perturbative coefficients for generic O$(N)$ models. The calculations in the
+particular case of the O$(4)$ model take a simpler form.
+
+
+\subsection{O$(4)$ Volin equations}
+
+To describe the algebraic recursion equations for the O$(4)$ model we have to introduce a few
+definitions.
+
+The input parameters of the recursion are the coefficients $a_n$ of the expansion
+\begin{equation}
+\sum_{n=0}^\infty a_n x^n=g(x)=\frac{{\rm e}^{ax}}{1+x}\,\frac{\Gamma^2(1+x/2)}
+{\Gamma(1+x)},\qquad a=\ln2,\qquad a_{-1}=0,  
+\label{gx}
+\end{equation}
+and the rational constants
+\begin{equation}
+E_{n,k}=(-1)^k\frac{1}{2^k k!} \prod_{\ell=1}^k\left[n^2-\left(\frac{2\ell-1}{2}
+\right)^2\right], \qquad E_{n,0}=1.
+\end{equation}
+Using the Gamma function representation
+\begin{equation}
+\Gamma(1+z)=\exp\left\{-\gamma z+\sum_{k=2}^\infty\frac{\zeta_k}{k}(-z)^k\right\}
+\label{repGamma}
+\end{equation}
+we can re-express the basic input function (\ref{gx}) in terms of Dirichlet's
+eta coefficients defined by
+\begin{equation}
+\eta_k=\sum_{n=1}^\infty (-1)^{n-1}\frac{1}{n^k}.
+\end{equation}
+They are simply related to the zeta coefficients by
+\begin{equation}
+\eta_k=(1-2^{1-k})\zeta_k,\quad k\geq2,\qquad\quad \eta_1=\ln2.
+\label{etak}
+\end{equation}
+Also using the expansion
+\begin{equation}
+\ln (1+x)=\sum_{k=1}^\infty (-1)^{k-1} \frac{x^k}{k}  
+\end{equation}
+$g(x)$ can be recast in the form
+\begin{equation}
+\sum_{n=0}^\infty a_n x^n=g(x)=\exp\left\{\sum_{k=1}^\infty \frac{(-1)^{k-1}}{k}
+(\eta_k-1) x^k\right\}.
+\end{equation}
+For later convenience we introduce the new two-index variable $p_{n,m}$ by
+\begin{equation}
+Q_{k,m}=\frac{p_{m+k,k}}{2^{m+2k+1}}.
+\end{equation}
+We now (recursively in $m$) find the unknowns $c_{n,m}$ ($m=0,1,\dots$,
+$n=0,1,\dots$) and $p_{a,b}$ ($a=0,1,\dots$, $b=0,1,\dots,a$), starting from
+\begin{equation}
+c_{n,0}=a_n.  
+\end{equation}
+After having completed the recursion up to step $m-1$, we first have to solve
+the set of equations $r=1,\dots,m$
+\begin{equation}
+\sum_{k=r}^m E_{k-r,k}\,c_{k-r,m-k}=\frac{1}{2^m}\sum_{k=r}^m (a_{k-r}+a_{k-r-1})
+p_{m-1,k-1}  
+\label{rec1}
+\end{equation}
+for $p_{m-1,k-1}$, $k=1,\dots,m$ and then use this solution to express
+\begin{equation}
+c_{n,m}=-\sum_{k=1}^m E_{n+k,k}\,c_{n+k,m-k}+\frac{1}{2^m}\sum_{k=1}^m
+(a_{n+k}+a_{n+k-1})p_{m-1,k-1}  
+\label{rec2}  
+\end{equation}
+$n=0,1,\dots$
+To calculate the energy density $W(B)$ and the particle density $U(B)$ we only
+need $c_{0,m}$ and 
+\begin{equation}
+W_n=\sum_{k=0}^n p_{n,k}.  
+\end{equation}
+Explicitly,
+\begin{equation}
+W(B)=\frac{1}{2\pi}\int_{-B}^B{\rm d}\theta\, \chi(\theta)\cosh\theta=
+\frac{{\rm e}^{2B}}{16}\epsilon(B),  
+\qquad \epsilon(B)=1+2\sum_{n=1}^\infty\frac{W_{n-1}}{(2B)^n},
+\end{equation}
+\begin{equation}
+U(B)=\frac{1}{2\pi}\int_{-B}^B{\rm d}\theta\, \chi(\theta)=
+{\rm e}^B\,\sqrt{\frac{B}{8\pi}}\rho(B),  
+\qquad \rho(B)=1+\sum_{n=1}^\infty\frac{c_{0,n}}{B^n}.
+\end{equation}
+Later we will study the expansion of the generalized charges
+\begin{equation}
+\begin{split}
+W_p&(B)=\frac{1}{2\pi}\int_{-B}^B{\rm d}\theta\, \chi(\theta)\cosh p\theta=
+\frac{{\rm e}^{pB}}{4\pi}\hat R(p/2)\\
+&=\frac{{\rm e}^{(p+1)B}}{4\pi\sqrt{p}}\,2^p\,\frac{\Gamma^2(1+p/2)}
+{\Gamma(2+p)}\,\epsilon_p,  
+\end{split}
+\label{Wpdef}
+\end{equation}
+where
+\begin{equation}
+\epsilon_p(z)=1+\frac{p+1}{p}\sum_{n=1}^\infty \frac{H_n(p)}{(pz)^n},
+\qquad\quad z=2B,
+\end{equation}
+and
+\begin{equation}
+H_n(p)=\sum_{k=1}^n p_{n-1,n-k}\,p^k.
+\end{equation}
+For the original energy density
+\begin{equation}
+W(B)=W_1(B),\qquad\quad \epsilon(B)=\epsilon_1(B), \qquad\quad H_n(1)=W_{n-1}.  
+\end{equation}
+An alternative form of $\epsilon_p(z)$, in terms of the variable $q=1/p$, is
+\begin{equation}
+\epsilon_p(z)=1+(1+q)\sum_{n=1}^\infty \frac{E_n(q)}{z^n},\qquad\quad
+E_n(q)=\sum_{k=0}^{n-1} p_{n-1,k} q^k.  
+\label{alter}
+\end{equation}
+
+The input parameters $a_n$ are polynomial expressions (with rational
+coefficients) in $\zeta_2$, $\zeta_3,\dots$ and $a=\ln2$ of degree $n$
+($a=\ln2$ counts as degree 1). Previously we observed that $W_n$ and
+$c_{0,m}$ do not depend on the even zeta functions $\zeta_2$, $\zeta_4,\dots$
+Since they are proportional to powers of $\pi$, we call this property
+$\pi$-independence. We now observed that not only the sum $W_n$ but all
+$p_{a,b}$ coefficients individually are $\pi$-independent. However, the even
+zeta functions do not completely disappear: the variables $c_{n,m}$, $n\geq1$
+do depend on them.
+
+In \cite{Abbott:2020mba,Abbott:2020qnl} we studied the solution of the recursive equations (\ref{rec1}) and (\ref{rec2})
+with high precision numerics, up to $2000^{\rm th}$ order, studied the resurgence properties of the
+asymptotic expansions, and compared the Borel resummation of the asymptotic series for
+both $U(B)$ and $W(B)$ to the results obtained from the numerical solution of the original
+TBA equation. In this paper we reproduce many of those previous results analytically. We
+hope that our methods may be used later in related similar models too.

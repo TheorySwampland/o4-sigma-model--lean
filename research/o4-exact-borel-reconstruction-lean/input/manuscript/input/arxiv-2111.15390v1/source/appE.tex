@@ -1,0 +1,129 @@
+\section{Asymptotic expansion of $\rho$}
+\label{appE}
+
+The asymptotic expansion (\ref{ASYYMn}) can also be used to obtain the
+asymptotic series for $\rho$.
+Using the inversion formula
+\begin{equation}
+w_{0,M}=\sum_{n=0}^M(-1)^n E_{1,n} 2^{n-M} Y^{(M)}_n  
+\end{equation}
+we have
+\begin{equation}
+\tilde u_M=2^Mc_{0,M}=2^M w_{0,M}=\sum_{n=0}^M \omega_n Y^{(M)}_n,\qquad
+\omega_n=(-2)^n E_{1,n}.  
+\end{equation}
+Here are the first few $\omega_n$ coefficients:
+\begin{equation}
+\omega_0=1,\qquad \omega_1=\frac{3}{4},\qquad \omega_2=-\frac{15}{32},\qquad  
+\omega_3=\frac{105}{128}
+\end{equation}
+and the first few $\tilde u_n$ values:
+\begin{equation}
+\tilde u_0=1,\qquad \tilde u_1=a-\frac{3}{4},\qquad
+\tilde u_2=-\frac{15}{32}+\frac{3a}{4}-\frac{a^2}{2},  
+\end{equation}
+\begin{equation}
+\tilde u_3=-\frac{105}{128}+\frac{45a}{32}-\frac{9a^2}{8}+\frac{a^3}{2}
++\frac{3}{8}\zeta_3.  
+\end{equation}
+We also recall the first few input parameters:
+\begin{equation}
+a_0=1,\qquad a_1=a-1,\qquad a_2=1-a+\frac{a^2}{2}-\frac{1}{4}\zeta_2,  
+\end{equation}
+\begin{equation}
+a_3=a-1-\frac{a^2}{2}+\frac{a^3}{6}+\frac{1-a}{4}\zeta_2+\frac{1}{4}\zeta_3.
+\end{equation}
+
+The Taylor coefficients of the Borel transform of $\rho$ are
+\begin{equation}
+c^{(\rho)}_{M-1}=\frac{\tilde u_M}{\Gamma(M)}=\sum_{n=0}^M\omega_n
+\frac{Y^{(M)}_n}{\Gamma(M)}.  
+\end{equation}
+
+To a given order of the asymptotic expansion (here we again work up to NNNLO)
+only a finite number of terms contribute to (\ref{ASYYMn}):
+\begin{equation}
+\begin{split}
+\frac{Y^{(M)}_n}{\Gamma(M)}&=\frac{(-1)^{M-n}}{2\pi(M-1)(\dots)(M-n)}\Big\{
+-a_n\Big[b+\frac{R^{(0)}_0}{M-n}\\
+&+\frac{R^{(0)}_1}{(M-n)(M-n-1)}
++\frac{2R^{(0)}_2}{(M-n)(M-n-1)(M-n-2)}\Big]\\  
+&-a_{n+1}\Big[\frac{R^{(0)}_0-R_0}{M-n}
++\frac{R^{(0)}_1-R^{(1)}_1}{(M-n)(M-n-1)}\\
+&+\frac{2[R^{(0)}_2-R^{(1)}_2]}{(M-n)(M-n-1)(M-n-2)}\Big]\\
+&+a_{n+2}\Big[\frac{R^{(1)}_1-R_1}{(M-n)(M-n-1)}
++\frac{2[R^{(1)}_2-R^{(2)}_2]}{(M-n)(M-n-1)(M-n-2)}\Big]\\
+&-a_{n+3}\Big[\frac{2[R^{(2)}_2-R_2]}{(M-n)(M-n-1)(M-n-2)}\Big]
++\dots\Big\}.  
+\label{ASYYMn2}
+\end{split}    
+\end{equation}
+To NNNLO we will need the $n=0,1,2,3$ cases and taking into account the shift
+of the index $M$ by 1 unit we have
+\begin{equation}
+\begin{split}  
+\frac{Y^{(M+1)}_0}{\Gamma(M+1)}&=\frac{(-1)^M}{2\pi}\Big\{b+
+\frac{(1+a_1)R^{(0)}_0-a_1R_0}{M}\\
+&+\frac{1}{M(M-1)}\big[(1+a_1)(R^{(0)}_1-R^{(0)}_0)-(a_1+a_2)R^{(1)}_1+a_1R_0+
+a_2 R_1\big]\\
+&+\frac{2}{M(M-1)(M-2)}
+\big[(1+a_1)(R^{(0)}_2-R^{(0)}_1+R^{(0)}_0)-(a_1+a_2)(R^{(1)}_2-R^{(1)}_1)\\
+&+(a_2+a_3)R^{(2)}_2-a_1R_0-a_2R_1-a_3R_2\big]+\dots\Big\},
+\end{split}
+\end{equation}
+\begin{equation}
+\begin{split}  
+\frac{Y^{(M+1)}_1}{\Gamma(M+1)}&=\frac{(-1)^M}{2\pi}\Big\{
+-\frac{ba_1}{M}+\frac{a_2 R_0-(a_1+a_2)R^{(0)}_0}{M(M-1)}\\
+&+\frac{(a_1+a_2)(R^{(0)}_0-R^{(0)}_1)+(a_2+a_3)R^{(1)}_1-a_2R_0-a_3R_1}
+{M(M-1)(M-2)}+\dots\Big\},
+\end{split}
+\end{equation}
+\begin{equation}
+%\begin{split}  
+\frac{Y^{(M+1)}_2}{\Gamma(M+1)}=\frac{(-1)^M}{2\pi}\Big\{
+\frac{ba_2}{M(M-1)}+\frac{(a_2+a_3)R^{(0)}_0-a_3R_0}{M(M-1)(M-2)}
++\dots\Big\},
+%\end{split}
+\end{equation}
+\begin{equation}
+%\begin{split}  
+\frac{Y^{(M+1)}_3}{\Gamma(M+1)}=\frac{(-1)^M}{2\pi}\Big\{
+-\frac{ba_3}{M(M-1)(M-2)}+\dots\Big\}.
+%\end{split}
+\end{equation}
+
+Comparing the expansion of $c^{(\rho)}_n$ to the generic case (\ref{ASYcn})
+we find for the constants determining the alien derivative of $\rho$:
+\begin{equation}
+\begin{split}
+\pi\tilde B_o&=b,\\
+\pi\tilde B_o\tilde q_0&=(1+a_1)R^{(0)}_0-a_1R_0-ba_1\omega_1,\\
+\pi\tilde B_o\tilde q_1&=(1+a_1)(R^{(0)}_1-R^{(0)}_0)-(a_1+a_2)R^{(1)}_1
++a_1R_0+a_2R_1\\
+&+\omega_1[a_2R_0-(a_1+a_2)R^{(0)}_0]+ba_2\omega_2,\\
+2\pi\tilde B_o\tilde q_2&=2[(1+a_1)(R^{(0)}_2-R^{(0)}_1+R^{(0)}_0)
+-(a_1+a_2)(R^{(1)}_2-R^{(1)}_1)\\
+&+(a_2+a_3)R^{(2)}_2-a_1R_0-a_2R_1-a_3R_2]\\
+&+\omega_1[(a_1+a_2)(R^{(0)}_0-R^{(0)}_1)+(a_2+a_3)R^{(1)}_1-a_2R_0-a_3R_1]\\
+&+\omega_2[(a_2+a_3)R^{(0)}_0-a_3R_0]-ba_3\omega_3.
+\end{split}    
+\end{equation}
+Using the solution (\ref{untilderes}) this simplifies to\footnote{Note that
+$\tilde R_0=R_0$, $\tilde R_1=R_1-R_0$, $\tilde R_2=R_2-R_1+R_0$.}  
+\begin{equation}
+\begin{split}
+&\pi\tilde B_o\tilde q_0=\tilde R_0+\left(\frac{3}{4}-a\right)b
+=-X_0-\tilde u_1 b,\\
+&\pi\tilde B_o\tilde q_1=\tilde R_1+\left(\frac{3}{4}-a\right)\tilde R_0+
+\left(-\frac{15}{32}+\frac{3a}{4}-\frac{a^2}{2}\right)b
+=X_1+\tilde u_1 X_0+\tilde u_2 b,\\
+2&\pi\tilde B_o\tilde q_2=2\tilde R_2+\left(\frac{3}{4}-a\right)\tilde R_1+
+\left(-\frac{15}{32}+\frac{3a}{4}-\frac{a^2}{2}\right)\tilde R_0\\
+&+\left(\frac{105}{128}-\frac{45a}{32}+\frac{9a^2}{8}-\frac{a^3}{2}
+-\frac{3}{8}\zeta_3\right)b
+=-X_2-\tilde u_1 X_1-\tilde u_2 X_0-\tilde u_3 b.
+\end{split}    
+\end{equation}
+From here we can read off the alien derivative of $\rho$, given by
+(\ref{alienrho}).

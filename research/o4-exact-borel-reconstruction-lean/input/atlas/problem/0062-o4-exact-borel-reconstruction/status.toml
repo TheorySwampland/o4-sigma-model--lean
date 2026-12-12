@@ -1,0 +1,7 @@
+formalization = { value = "Drafted" }
+
+[[statement]]
+name = "Main"
+declaration = "exact_borel_reconstruction"
+literature = { value = "Proposed proof", note = "The October Atlas snapshot records the all-B conjecture as open. A subsequent research manuscript claims the full equality and pointwise absolute convergence and describes its proof as awaiting independent review.", ref = ["https://github.com/yuriever/theoretical-physics-research-atlas/blob/c239c9dc470205da00724fa3d3b5600855714993/research/problems/62-o4-exact-borel-reconstruction.md", "https://github.com/ACACIA0047/o4-sigma-model/blob/36972121b95caf69be0a5feaf1433a4e03422618/research/o4-exact-borel-reconstruction/output/result.md"], date = 2026-11-26 }
+lean_proof = { value = "None", note = "The reconstruction manuscript gives an analytic argument in prose. No corresponding public Lean proof was identified.", date = 2026-11-26 }
