@@ -204,3 +204,11 @@
 | 05:23:10 | 两份导出送默认 Comparator | 100.69 | 92.087 |
 
 四项均在指定的 ising.lock、nice 12、LEAN_NUM_THREADS=1 下单独执行。报告中解析依赖、构建和导出为 `skipped`，因为输入就是已分别生成的两份原始导出。声明、公理和默认内核三项均实际执行。按固定版仓内 macOS 流程使用 `--inadvisably-no-sandbox`，报告为 `sandboxed: false`。使用共享缓存。按 Owner 降优先安排及协调端指示，没有全量重建、整套重放或 `--paranoid` 外部检查器结果。没有据共享账号额度计算本端消耗。
+
+## 05:30 UTC
+
+完整证明及验收实录固定在 `fad92343aa6ffa4cd594018678f6dc617a95de1a`。归档、依赖许可和离线检查补充固定在 `9d9912d455ac3e41e9c95fd58bda5be760cb68e1`，两者之间全部正式 Lean 源码、类型记录和 Comparator 判定均未变化。
+
+从第二个提交仅导出本单元 252 个文件到独立目录。确认该目录没有 `output/.lake` 和 `draft/.cache`。执行 `uv run --offline --no-project draft/verify.py`、`uv run --offline --no-project draft/tree.py`、`shasum -a 256 -c work/check/Source.sha256`。核对结果为 220 个交付散列全部吻合，25 个上游选用文件中 3 个经过改写，主定理依赖图中 107 个文件全部位于正式项目。题面和原定义再次与 `72201c4` 的 Git blob 逐字节比较相同。检查本地说明中的相对文件链接未发现断链。
+
+这是独立的材料完整性核对，没有重建或再次执行 Lean。交付散列清单自身 SHA-256 为 `3a26a787eda49581dbf7d7315bca3ee36dfd21e127fa2b3dea8f4ceac04000f2`。原始导出留在本机忽略的 `draft/.cache/compare/`，未将约 640 MiB 的可再生文件加入 Git。共享 codex1 周额度 05:29 UTC 读数 63%，不作本任务使用量。
