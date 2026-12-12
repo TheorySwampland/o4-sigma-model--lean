@@ -41,7 +41,7 @@ Here $X(\omega)=Q(-i\omega)$ and $U(s)=1/(1-s)-Q(s)$ away from $s=1$. The value 
 | [Transform](Source/Physical.lean) | `tail_decay`, `interiorMoment_decay`, `exteriorMoment_decay`, `exteriorMoment_holder` | One integration by parts and every fractional moment of order $0\le p<1$ / 分部积分与分数阶矩 |
 | [Physical](Source/Physical.lean) | `normalizedDensity_one`, `normalizedDensity_split`, `regularQ_boundary` | The real-axis equation and the energy normalization / 实轴分解与能量归一化 |
 | [Boundary](Source/Boundary.lean) | `physical_boundary_data`, `physical_cauchy`, `physical_equation`, `physical_observable` | Both Hardy inputs, [BBV Eq. intX](../../input/manuscript/input/arxiv-2501.16435v2/source/paper_compact_plain2.tex#L632), and the opposite projection / 两个 Hardy 边值、物理积分方程与反向投影 |
-| [Endpoint estimate](Source/Boundary.lean) | `physicalQ_near`, `physicalQ_far` | Uniform closed-half-plane versions of the [manuscript bounds](../../input/manuscript/work/exact-reconstruction.md#L119) / 手稿中原点与无穷远估计的闭半平面版本 |
+| [Endpoint estimate](Source/Endpoint.lean) | `physicalQ_near`, `physicalQ_far` | Uniform closed-half-plane versions of the [manuscript bounds](../../input/manuscript/work/exact-reconstruction.md#L119) / 手稿中原点与无穷远估计的闭半平面版本 |
 | [Sample](Source/Sample.lean) | `weightedSample_mem`, `weightedSample_eq_vector` | The weighted even-node vector and its conditional adjoint representation / 偶数节点的加权向量，及假定已有半直线表示时的伴随公式 |
 
 With $V(\omega)=e^{2iB\omega}G_-(\omega)X(\omega)/G_+(\omega)$, the equation is $Y(-i\omega)=X(-\omega)+V(\omega)$. For $\Re\kappa>0$ and $\kappa\ne1$ the two projections read
@@ -82,7 +82,7 @@ On 2026-12-12 at 03:50:43 UTC the last Bethe job, an initial test of `Exterior.l
 
 1. [Exterior.lean](Source/Exterior.lean) 依赖已经通过的 Bethe 模块和 [PaperLib HalfPlane](../../output/PaperLib/Analysis/Complex/HardySpace/HalfPlane.lean)。先核对下表所列修改，再核验 `integral_exterior`、`angular_equation`、`regularPart_decay` 及两项投影。
 2. [Physical.lean](Source/Physical.lean) 还依赖 [TauCeti LaplaceTransform](../../output/TauCeti/Analysis/Complex/LaplaceTransform.lean) 和 [Gamma Factor](../../output/O4/Gamma/Factor.lean)。核验 `normalizedDensity_split`、`normalizedDensity_one` 与 `physical_bracket_near`。此步无需等待 Gamma 的半平面估计。
-3. [Boundary.lean](Source/Boundary.lean) 需先恢复 [TauCeti SectorBounds](../Gamma/Library/SectorBounds.lean)、[Gamma Sector](../Gamma/Source/Sector.lean) 和 [Gamma HalfPlane](../Gamma/Source/HalfPlane.lean)。已按草稿核对 `whReciprocal_diffContOnCl`、`continuousAt_whReciprocal`、`analyticAt_whGPlus_I_mul`、`whGPlus_I_mul_inv_norm_le` 和 `whGPlus_I_mul_norm_bound`。主端接口是 [physical_boundary_data](Source/Boundary.lean#L80)，其中 $U=-\mathrm{regularQ}$，$Y=\mathrm{normalizedDensity}$。
+3. [Boundary.lean](Source/Boundary.lean) 需先恢复 [TauCeti SectorBounds](../../output/TauCeti/Analysis/Complex/SectorBounds.lean)、[Gamma Sector](../../output/O4/Gamma/Sector.lean) 和 [Gamma HalfPlane](../Gamma/Source/HalfPlane.lean)。已按草稿核对 `whReciprocal_diffContOnCl`、`continuousAt_whReciprocal`、`analyticAt_whGPlus_I_mul`、`whGPlus_I_mul_inv_norm_le` 和 `whGPlus_I_mul_norm_bound`。主端接口是 [physical_boundary_data](Source/Boundary.lean#L80)，其中 $U=-\mathrm{regularQ}$，$Y=\mathrm{normalizedDensity}$。
 4. [Sample.lean](Source/Sample.lean) 是独立的采样补充，依赖 [Sector Mode](../Sector/Source/Mode.lean) 和 [PaperLib PaleyWiener](../../output/PaperLib/Analysis/Complex/HardySpace/PaleyWiener.lean)。已核对 `rate`、`synthesis_adjoint`、`residueWeight_summable`、`poleVector_apply` 以及 `halfPlaneLaplace_def`。该文件不在实轴边值方程的依赖链中。
 
 ### Last diagnostic / 上次实测错误
@@ -98,3 +98,7 @@ The line numbers refer to the 775-line version tested before the priority change
 | 717 | Unexpected `(`, expected `]`, in the multiline `linarith` call. | Name the real-power bound first and then use `linarith`. |
 
 The same test reported remaining goals in `cauchy` and `regularPart_decay` following those errors. Several redundant tactic sequences were removed. The new proofs and linter status are pending. The completed density theorem and the kernel estimates do not depend on these drafts.
+
+## Scope of the main route
+
+The sharper logarithmic estimate and its two endpoint consequences are preserved in [Endpoint](Source/Endpoint.lean). They are a separate, unverified refinement of the fractional estimate needed by [Boundary](Source/Boundary.lean). [Sample](Source/Sample.lean) uses Endpoint. The projection proof uses Boundary directly and does not require either optional module.

@@ -1,6 +1,6 @@
 module
 
-public import O4.Bethe.Boundary
+public import O4.Bethe.Endpoint
 public import O4.Sector.Mode
 public import PaperLib.Analysis.Complex.HardySpace.PaleyWiener
 

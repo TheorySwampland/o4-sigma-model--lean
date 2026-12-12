@@ -39,7 +39,9 @@ out = out.replace('private lemma fourier_exp_neg_Ioi', 'theorem fourier_exp_neg_
 out = out.replace('private lemma memLp_exp_neg_Ioi', 'theorem memLp_exp_neg_Ioi')
 out = out.replace('Real.exp_nat_mul','Real.exp_natCast_mul')
 out = out.replace(' 2 := by\n\n    exact Bethe.integral_norm_sq_fourier',' 2 := by\n    exact Bethe.integral_norm_sq_fourier')
-p=root/'draft/Hardy/Trace.lean'
+p=root/'output/O4/Hardy/Trace.lean'
+if not p.exists():
+    p=root/'draft/Hardy/Trace.lean'
 p.parent.mkdir(parents=True,exist_ok=True)
 if p.exists() and p.read_text()!=out:
     print("Leaving later edits untouched")
