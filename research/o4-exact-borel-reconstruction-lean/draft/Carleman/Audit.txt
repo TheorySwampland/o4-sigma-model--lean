@@ -1,0 +1,48 @@
+existsUnique_perturbativeBasis : ∃! p, IsPerturbativeBasis p
+Carleman.operator_apply : ∀ (f : ↥Carleman.H),
+  ∀ᵐ (z : ℝ) ∂Carleman.μ, ↑↑(Carleman.operator f) z = ∫ (x : ℝ), ↑↑f x / (Real.pi * (z + x)) ∂Carleman.μ
+Carleman.norm_operator : ‖Carleman.operator‖ ≤ 1
+Carleman.operator_positive : Carleman.operator.IsPositive
+Carleman.inverse_bound : ∀ (f : ↥Carleman.H), ‖Carleman.leading.symm f‖ ≤ ‖f‖
+Carleman.basis_recurrence : ∀ (a m : ℕ),
+  Carleman.leading (Carleman.basis a m) =
+    Carleman.source a m - ∑ j ∈ Finset.range m, (Carleman.coefficient (j + 1)) (Carleman.basis a (m - (j + 1)))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.existsUnique_perturbativeBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsPerturbativeBasis.unique' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.basis_equation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.integrable_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.norm_coefficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.operator_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.operator_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.norm_operator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.source_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.inverse_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.solve_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.norm_laplace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.laplace_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

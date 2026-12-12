@@ -1,0 +1,163 @@
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.existsUnique_perturbativeBasis : ∃! p,
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsPerturbativeBasis p
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.existsUnique_perturbativeBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.isBasis : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsPerturbativeBasis
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.basis
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.isBasis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.operator_positive : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.operator.IsPositive
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.operator_positive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.norm_operator : ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.operator‖ ≤
+  1
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman.norm_operator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.fourier_symbol : ∀ (x : ℝ),
+  FourierTransform.fourier ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.symbol x =
+    ↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.betheKernel x)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.fourier_symbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.kernelMap_norm_lt_one : ∀ {B : ℝ} (hB : 0 < B),
+  ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.kernelMap hB‖ < 1
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.kernelMap_norm_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.existsUnique_source : ∀ {B : ℝ},
+  0 < B →
+    ∀ (g : ℝ → ℝ),
+      MeasureTheory.MemLp g 2 (MeasureTheory.MeasureSpace.volume.restrict (Set.Icc (-B) B)) →
+        ∃! χ,
+          ∀ᵐ (x : ℝ) ∂MeasureTheory.MeasureSpace.volume.restrict (Set.Icc (-B) B),
+            ↑↑χ x - ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.convolution χ x = g x
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Bethe.existsUnique_source' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.existsUnique_rapidityDensity : ∀ {B : ℝ},
+  0 < B → ∃! χ, ResearchAtlas.Atlas0062O4ExactBorelReconstruction.IsRapidityDensity B χ
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.existsUnique_rapidityDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.whGPlus_I_sq : ResearchAtlas.Atlas0062O4ExactBorelReconstruction.whGPlus
+      Complex.I ^
+    2 =
+  ↑Real.pi / 2
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.whGPlus_I_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.whGPlus_mul_whGMinus_inv : ∀ (t : ℝ),
+  (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.whGPlus ↑t *
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.whGMinus ↑t)⁻¹ =
+    ↑(1 - 2 / (1 + Real.exp (Real.pi * |t|)))
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.whGPlus_mul_whGMinus_inv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.whGPlus_div_whGMinus_pos : ∀ {t : ℝ},
+  0 < t →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.whGPlus ↑t /
+        ResearchAtlas.Atlas0062O4ExactBorelReconstruction.whGMinus ↑t =
+      Complex.I * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.gammaRatio (↑t * Complex.I)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.whGPlus_div_whGMinus_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.norm_residue_le_one : ∀ (l : ℕ),
+  ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residue l‖ ≤ 1
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.norm_residue_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight_sq : ∀ (B : ℝ) (j : ℕ),
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight B j ^ 2 =
+    (↑(ResearchAtlas.Atlas0062O4ExactBorelReconstruction.nu B) ^ 2) ^ (j + 1) *
+      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residue (j + 1)
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.residueWeight_sq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.sum_of_transfer : ∀ {A : ℕ → ℕ → ℂ} {z : ℂ} {r : ℕ → ℂ}
+  {R P Q q U : ℝ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Split z r →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.TransferBound
+        (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.interaction A r) 1 q →
+      q < 1 →
+        1 < R →
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.TransferBound
+              (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.interaction A r) R Q →
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.EndpointBound
+                (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.outgoing A r) R P →
+              (∀ (j : ℕ), ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.incoming A r j‖ ≤ U) →
+                (Summable fun n => ‖z ^ n * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector A n‖) ∧
+                  ∃ y,
+                    (Summable fun j => ‖y j‖) ∧
+                      ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.IsSolution
+                          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.interaction A r)
+                          (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.outgoing A r) y ∧
+                        (Summable fun j =>
+                            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.incoming A r j * y j) ∧
+                          ∑' (n : ℕ), z ^ n * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector A n =
+                            2 * A 0 0 +
+                              2 * Complex.I *
+                                ∑' (j : ℕ),
+                                  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.incoming A r j * y j
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.sum_of_transfer' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.sum_of_solution : ∀ {A : ℕ → ℕ → ℂ} {z : ℂ} {r y : ℕ → ℂ}
+  {R P Q q U : ℝ},
+  ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.Split z r →
+    ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.TransferBound
+        (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.interaction A r) 1 q →
+      q < 1 →
+        1 < R →
+          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.TransferBound
+              (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.interaction A r) R Q →
+            ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.EndpointBound
+                (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.outgoing A r) R P →
+              (∀ (j : ℕ), ‖ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.incoming A r j‖ ≤ U) →
+                ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.IsSolution
+                    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.interaction A r)
+                    (ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.outgoing A r) y →
+                  (Summable fun j => ‖y j‖ ^ 2) →
+                    (Summable fun n => ‖z ^ n * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector A n‖) ∧
+                      (Summable fun j =>
+                          ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.incoming A r j * y j) ∧
+                        ∑' (n : ℕ), z ^ n * ResearchAtlas.Atlas0062O4ExactBorelReconstruction.evalSector A n =
+                          2 * A 0 0 +
+                            2 * Complex.I *
+                              ∑' (j : ℕ), ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.incoming A r j * y j
+'ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector.sum_of_solution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@O4.Gevrey.Solves.coeff_bound : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E]
+  [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {a : ℕ → E →L[ℂ] F} {b : ℕ → F} {c : ℕ → E},
+  O4.Gevrey.Solves a b c →
+    ∀ {A B K M : ℝ},
+      0 ≤ A →
+        0 ≤ B →
+          0 ≤ K →
+            0 ≤ M →
+              (∀ (x : E), ‖x‖ ≤ K * ‖(a 0) x‖) →
+                (∀ (n : ℕ), ‖a n‖ ≤ A * M ^ n * ↑n.factorial) →
+                  (∀ (n : ℕ), ‖b n‖ ≤ B * M ^ n * ↑n.factorial) →
+                    ∀ (n : ℕ), ‖c n‖ ≤ K * B * (K * A * M + M) ^ n * ↑n.factorial
+'O4.Gevrey.Solves.coeff_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+@O4.Gevrey.Solves.remainder_bound : ∀ {E : Type u_1} {F : Type u_2} [inst : NormedAddCommGroup E]
+  [inst_1 : NormedSpace ℂ E] [inst_2 : NormedAddCommGroup F] [inst_3 : NormedSpace ℂ F] {a : ℕ → E →L[ℂ] F} {b : ℕ → F}
+  {c : ℕ → E},
+  O4.Gevrey.Solves a b c →
+    ∀ {A B D K M : ℝ},
+      0 ≤ A →
+        0 ≤ B →
+          0 ≤ D →
+            0 ≤ K →
+              0 ≤ M →
+                ∀ {T : E →L[ℂ] F} {x : E} {z : ℂ},
+                  (∀ (y : E), ‖y‖ ≤ K * ‖T y‖) →
+                    (∀ (n : ℕ), ‖T - O4.Gevrey.trunc a n z‖ ≤ O4.Gevrey.scale A M n z) →
+                      (∀ (n : ℕ), ‖T x - O4.Gevrey.trunc b n z‖ ≤ O4.Gevrey.scale B M n z) →
+                        (∀ (n : ℕ), ‖c n‖ ≤ D * M ^ n * ↑n.factorial) →
+                          ∀ (n : ℕ), ‖x - O4.Gevrey.trunc c n z‖ ≤ O4.Gevrey.scale (K * (B + D * A)) (2 * M) n z
+'O4.Gevrey.Solves.remainder_bound' depends on axioms: [propext, Classical.choice, Quot.sound]

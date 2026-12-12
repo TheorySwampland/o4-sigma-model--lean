@@ -27,3 +27,31 @@ The local development machine has the same Mathlib checkout and its dependencies
 | [Gevrey.Bound](O4/Gevrey/Bound.lean) | 有界双线性运算的定量 Gevrey-1 余项 | Factorial control is preserved by bilinear pairing |
 
 The statements in [audit/Initial.lean](audit/Initial.lean) expose the precise hypotheses. A real-valued sum or the residue computation alone cannot identify the independent energy.
+
+## Independent object
+
+Build the following modules for the exact density, all formal coefficients and the discrete convergence criterion.
+
+```sh
+export LEAN_NUM_THREADS=1
+lake build O4.Bethe.Symmetry O4.Carleman.Basis O4.Gamma.Factor O4.Gamma.Weight O4.Sector.Decay O4.Gevrey.Equation
+lake env lean audit/Object.lean
+```
+
+In the namespace `ResearchAtlas.Atlas0062O4ExactBorelReconstruction` the following two statements are unconditional.
+
+```lean
+theorem existsUnique_perturbativeBasis :
+    ∃! p : WeightedBasis, IsPerturbativeBasis p
+
+theorem existsUnique_rapidityDensity {B : ℝ} (hB : 0 < B) :
+    ∃! χ : RapiditySpace B, IsRapidityDensity B χ
+```
+
+* [Carleman.Basis](O4/Carleman/Basis.lean) constructs one real sequence for all labels and degrees. A weighted Schur bound controls the Laplace operator. Its square divided by π gives the positive Carleman operator. Exponential multipliers allow the same leading inverse at every degree.
+* [Bethe.Density](O4/Bethe/Density.lean) constructs the density for any real square-integrable source, then specializes to `cosh`. With ordinary Fourier frequency ξ, at most half the squared norm can be concentrated in the window `|ξ| ≤ 1/(8B)`. On its complement the multiplier is strictly bounded below one. This gives a quantitative gap for each B without dividing by the symbol at frequency zero.
+* [Gamma.Factor](O4/Gamma/Factor.lean) checks the exact boundary factorization and normalization, including the vanishing reciprocal at zero. [Gamma.Weight](O4/Gamma/Weight.lean) bounds all residue magnitudes.
+* [Sector.Series](O4/Sector/Series.lean) takes an arbitrary edge array. The finite-section estimates in [Sector.Bound](O4/Sector/Bound.lean) and the weight splitting in [Sector.Recurrence](O4/Sector/Recurrence.lean) are hypotheses. The proof bounds accumulated squared norms with one delay for every node index. This yields absolute convergence **in total sector order** and a bilinear formula valid for any square-summable solution of the discrete equation.
+* [Gevrey.Equation](O4/Gevrey/Equation.lean) propagates factorial estimates through a bounded operator equation with separate lower bounds for its leading coefficient and its exact value.
+
+The Lean sources depend on [Mathlib](https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8), selected files from [TauCeti](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0) and [PaperLib](https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819). Their Apache-2.0 licenses are in [license/](license/). Files taken from the latter two projects are included locally. [Plancherel.lean](O4/Bethe/Plancherel.lean) credits the selected portions of their Fourier theory. None of the large upstream Lake packages needs a second build tree.

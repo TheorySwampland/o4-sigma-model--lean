@@ -9,3 +9,15 @@
 | [Borel identification，Gevrey estimate](../input/manuscript/work/borel-structure.md#gevrey-estimate) | `O4.Gevrey.remainder_conv`, `O4.Gevrey.bound_conv` | 复 Banach 空间双线性配对，按三角截断逐项控制，系数界与两因子余项界为前提 |
 
 [首批完整类型与公理](check/Initial.txt)由[独立检查文件](../output/audit/Initial.lean)生成。带参数的中间命题以文件中的 Lean 类型为准。
+
+## Independent object
+
+| 原稿位置 | 实现与核验 | 适用范围 |
+| --- | --- | --- |
+| [Weighted equation 与 Leading inverse](../input/manuscript/work/borel-structure.md#weighted-equation) | [Carleman 模块表](../draft/Carleman/README.md)，`existsUnique_perturbativeBasis` | 原始实值方程全部 a、m。以实 Laplace 算子平方表示 Carleman，零阶加权逆的范数至多 1 |
+| [题面的 Independent exact object](../input/atlas/problem/0062-o4-exact-borel-reconstruction/source/entry.md#well-posedness-and-open-status-check) | [Bethe 来源与证明](../draft/Bethe/Source.md)，`existsUnique_rapidityDensity` | 全 B>0。Plancherel 与低频窗给定量收缩，不调用零频非零假设 |
+| [O(4) kernel](../input/manuscript/work/analytic-bridge.md#o4-kernel) | `whGPlus_I_sq`, `whGPlus_mul_whGMinus_inv`, `residueWeight_sq` | 实轴因子、归一化及留数权重。边值恒等式不自动推出半平面支撑 |
+| [Conditional analytic sector regrouping](../input/manuscript/work/sector-convergence.md#conditional-analytic-sector-regrouping) | `Sector.sum_of_transfer`, `Sector.sum_of_solution` | 条件引理。以按节点标签延时的平方和估计替代辅助变量的 Cauchy 估计，保留总阶分组、双线性收尾及完整权重 |
+| [Gevrey estimate](../input/manuscript/work/borel-structure.md#gevrey-estimate) | `O4.Gevrey.Solves.coeff_bound`, `O4.Gevrey.Solves.remainder_bound` | 在已给形式递推、首项逆、实际逆与输入界下控制各阶。适用于不同的源、靶空间 |
+
+[合并核验](check/Object.txt)给出 17 条声明的精确类型和传递公理，另有[加权半轴证明核验](../draft/Carleman/Audit.txt)。

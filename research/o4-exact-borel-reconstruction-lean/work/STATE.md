@@ -13,3 +13,9 @@
 [映射](MAP.md)所列 6 个自写文件共 702 行，逐文件经 Lean 4.37.0-rc1 单线程生成 olean。再次导入后，[11 条类型与公理](check/Initial.txt)均仅使用 `propext`、`Classical.choice`、`Quot.sound`。本批重心是移位系数、全阶核芽、全部留数、体项、唯一性与双线性估计。未提交整题供 Comparator 验收。该时点与开工相距约 19 分钟，包含查重与排队，未按共享账号余量推算成本。
 
 协调端在 03:09 UTC 指定共享 `analysis.lock`。本端 `draft/queue.py` 在单元内先串行化，再用协调端的 `lockf -k` 前缀运行一项实际命令，避免重复获取同一锁。仅供本机开发使用，独立恢复见[项目说明](../output/README.md)。
+
+## 03:21 UTC
+
+第二批新增 2,710 行项目 Lean，其中 95 行是 Fourier 与 Plancherel 的移植适配文件。另含 535 行未改动的直接上游模块。已分别生成 Carleman、Bethe、Gamma、Sector 和 Gevrey 相关模块并做 [17 条合并声明检查](check/Object.txt)。两边的实值见证均在原谓词下无条件存在唯一，检查均限标准三公理。另查[半轴部分 13 条](../draft/Carleman/Audit.txt)，有重叠。Plancherel 的一处 section 变量警告已在源文件调整，后续项目级重建覆盖该调整。时间均为本端经过的墙钟时间，含共享队列等待。
+
+`Sector.sum_of_transfer` 仍以边阵界和收缩为前提，`Solves.remainder_bound` 以实际算子及系数估计为前提。主要缺口是物理参数的有界逆及边值、各角 Gevrey 与原系数的识别、实频到复轮廓的移位与能量配对。尚无完整 Comparator 解答。
