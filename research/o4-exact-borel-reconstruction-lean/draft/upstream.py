@@ -60,7 +60,10 @@ end Asymptotics
     done[module] = (hashlib.sha256(data).hexdigest(), path)
     print(module, len(source.splitlines()), flush=True)
     if not group.startswith('candidate'):
-        place(root / 'output' / path,source.encode())
+        if module == 'TauCeti.Analysis.Complex.SectorBounds':
+            place(root / 'draft/Gamma/Library/SectorBounds.lean',source.encode())
+        else:
+            place(root / 'output' / path,source.encode())
 
 for pkg in pins:
     for key in ['LICENSE','lean-toolchain','lake-manifest.json','lakefile.toml']:

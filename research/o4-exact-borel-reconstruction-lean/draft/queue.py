@@ -33,11 +33,11 @@ with (cache / 'lean.lock').open('a') as lock:
             out.parent.mkdir(parents=True, exist_ok=True)
             cmd.extend(['-o',str(out)])
         cmd += args
-    # The shared M2 has a single analysis queue across several research units.
+    # The shared M2 has a single low-priority queue. Use only for necessary short checks.
     # Only the holder of the local lock may wait for that shared queue.
     prefix = ['/usr/bin/lockf', '-k',
-              '/Users/Reiko/Project/Research/research-discussion/zoo/resource/analysis.lock',
-              '/usr/bin/env','LEAN_NUM_THREADS=1']
+              '/Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock',
+              '/usr/bin/nice','-n','12','/usr/bin/env','LEAN_NUM_THREADS=1']
     code = subprocess.call(prefix + cmd)
     with (cache / 'queue.tsv').open('a') as log:
         print(time.strftime('%FT%TZ', time.gmtime()), round(time.monotonic()-start,2),

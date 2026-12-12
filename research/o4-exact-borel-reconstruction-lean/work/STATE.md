@@ -27,3 +27,11 @@
 新增 357 行本地证明，分别为 `O4.Hankel.Compression`、`O4.Sector.Dissipative`、`O4.Sector.Gap`。三项均独立核验通过。紧扰动与解析延长是条件，真实 X 的这些性质尚未由轮廓给出。下一次合并核验同时检查上游主定理和这里的传递公理。
 
 距上一批 24 分钟，含等待。03:27 至 03:38 UTC，单条命令含等待约 711 秒，期间未中断别端。共享周额度在 03:42 UTC 约 56%，仅作停机阈值参考。
+
+## 04:00 UTC
+
+第四批经 Lean 核验新增 533 行，含 `O4.Carleman.Entry` 的原题逐阶读出、`O4.Gamma.Remainder` 的几何界、`O4.Bethe.Decay` 的正性与总质量、`O4.Borel.Germ` 的移位导数 Borel 芽。完整逐项公理待本轮合并检查。读出和核系数界无额外假设。一般幂级数的芽收敛仍以阶乘界为前提。
+
+自 03:50 UTC 起按 Owner 降优先指令，四个子端停止发起编译。核对单元锁、子进程和共享锁持有者后，仅撤回本端未启动的旧请求。03:51:34 的退出码 −15 对应等待旧锁的包装进程，AnalyticLp 没有启动 Lean。未打断运行中的核验。现在仅由主端提交确需短验收的单个命令，前缀见 [queue.py](../draft/queue.py) 中的 `ising.lock` 与 `nice -n 12`。全编与整套重放暂缓。旧时段累计经过时间含锁等待，11:55 UTC+8 的共享周额度 46%，仅用于停机条件。
+
+[Bethe 后续](../draft/Bethe/Physical.md)与[Gamma 后续](../draft/Gamma/STATUS.md)单独列出已验证和待验证范围。后续所需的 [SectorBounds](../draft/Gamma/Library/SectorBounds.lean) 保留在草稿区。上游半平面逆定理的[移植](../draft/Hardy/Trace.lean)也在草稿区。使用指数衰减的垂直切片与 Fourier 唯一性代替矩的确定性证明，目前未验收。
