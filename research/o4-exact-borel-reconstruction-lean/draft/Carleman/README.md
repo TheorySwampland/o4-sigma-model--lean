@@ -58,7 +58,7 @@ theorem existsUnique_perturbativeBasis : ∃! p : WeightedBasis, IsPerturbativeB
 | 4 | [ComplexLaplace](ComplexLaplace.lean) | 2、[PaleyWiener](../../output/PaperLib/Analysis/Complex/HardySpace/PaleyWiener.lean) | `complexLaplace_symmetric`、`complexOperator_apply`、`leading_complex_bound` |
 | 5 | [Rotation](Rotation.lean) | 3、4、[Basis](../../output/O4/Carleman/Basis.lean)、[Gevrey.Equation](../../output/O4/Gevrey/Equation.lean)、[Gamma.Germ](../../output/O4/Gamma/Germ.lean) | `rotatedBasis_solves`、`analyticAt_rotatedReadout` |
 | 6 | [Identification](Identification.lean) | 4、5 | `dilation_operator`、`pairing_dilation`、`rotatedReadout_eq_coeff` |
-| 7 | [Profile](Profile.lean) | Entry、[Gamma.Sector 草稿](../Gamma/Source/Sector.lean)及其 [TauCeti 前置](../Gamma/Library/SectorBounds.lean) | `kernel_profile`、`source_profile`、`output_profile` |
+| 7 | [Profile](Profile.lean) | Entry、[Gamma.Sector](../../output/O4/Gamma/Sector.lean)及其 [TauCeti 前置](../../output/TauCeti/Analysis/Complex/SectorBounds.lean) | `kernel_profile`、`source_profile`、`output_profile` |
 | 8 | [ProfileLp](ProfileLp.lean) | 3、7 | `Admissible`、`HasProfile.analyticAt_lp` |
 | 9 | [Actual](Actual.lean) | 6、8 | `actualWeight_apply`、`analyticAt_actualEntry`、`actualEntry_eqOn` |
 | 10 | [Remainder](Remainder.lean) | 8、[Gevrey.Bound](../../output/O4/Gevrey/Bound.lean) | `upperCone_window`、`HasProfile.expansion_bounds` |
@@ -66,7 +66,7 @@ theorem existsUnique_perturbativeBasis : ∃! p : WeightedBasis, IsPerturbativeB
 | 12 | [Gevrey](Gevrey.lean) | 11 | `actualEntry_on_cone_regular`、`actualEntry_on_cone` |
 | 13 | [Cone](Cone.lean) | 12、[Borel.Angle](../../output/O4/Borel/Angle.lean) | `entry_hasConeExpansion` |
 
-外部接口仍有待验收依赖。第 7 步引用的 `O4.Gamma.Sector` 仍在草稿区。第 11、13 步使用的 `O4.Borel.Upper` 与 `O4.Borel.Angle` 已分别通过单模块验收。第 1 步也用于 [Sector.Physical](../Sector/Source/Physical.lean) 的复参数 $L^\infty$ 权重。第 4、9 步分别供 [Sector.Scale](../Sector/Source/Scale.lean) 与 [Sector.Matching](../Sector/Source/Matching.lean) 使用。此顺序不要求 Carleman 先导入任何 Sector 的实际射线方程。
+外部接口仍有待验收依赖。第 7 步引用的 `O4.Gamma.Sector` 已通过单模块验收。第 11、13 步使用的 `O4.Borel.Upper` 与 `O4.Borel.Angle` 已分别通过单模块验收。第 1 步也用于 [Sector.Physical](../Sector/Source/Physical.lean) 的复参数 $L^\infty$ 权重。第 4、9 步分别供 [Sector.Scale](../Sector/Source/Scale.lean) 与 [Sector.Matching](../Sector/Source/Matching.lean) 使用。此顺序不要求 Carleman 先导入任何 Sector 的实际射线方程。
 
 ## 数学接口和原稿映射
 

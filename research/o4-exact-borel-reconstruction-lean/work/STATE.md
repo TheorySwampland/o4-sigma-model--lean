@@ -43,7 +43,7 @@
 
 自 03:50 UTC 起按 Owner 降优先指令，四个子端停止发起编译。核对单元锁、子进程和共享锁持有者后，仅撤回本端未启动的旧请求。03:51:34 的退出码 −15 对应等待旧锁的包装进程，AnalyticLp 没有启动 Lean。未打断运行中的核验。现在仅由主端提交确需短验收的单个命令，前缀见 [queue.py](../draft/queue.py) 中的 `ising.lock` 与 `nice -n 12`。全编与整套重放暂缓。旧时段累计经过时间含锁等待，11:55 UTC+8 的共享周额度 46%，仅用于停机条件。
 
-[Bethe 后续](../draft/Bethe/Physical.md)与[Gamma 后续](../draft/Gamma/STATUS.md)单独列出已验证和待验证范围。后续所需的 [SectorBounds](../draft/Gamma/Library/SectorBounds.lean) 保留在草稿区。上游半平面逆定理的[移植](../draft/Hardy/Trace.lean)也在草稿区。使用指数衰减的垂直切片与 Fourier 唯一性代替矩的确定性证明，目前未验收。
+[Bethe 后续](../draft/Bethe/Physical.md)与[Gamma 后续](../draft/Gamma/STATUS.md)单独列出已验证和待验证范围。后续所需的 [SectorBounds](../output/TauCeti/Analysis/Complex/SectorBounds.lean) 保留在草稿区。上游半平面逆定理的[移植](../draft/Hardy/Trace.lean)也在草稿区。使用指数衰减的垂直切片与 Fourier 唯一性代替矩的确定性证明，目前未验收。
 
 ## 04:14 UTC
 
@@ -76,3 +76,13 @@
 ## 04:33 UTC
 
 原 Plancherel 签名单项复核通过，保留预期的 section 参数提示。合并[归约核验](check/Reduction.txt)覆盖两尺度拼合、条件重构、投影、模型定义及 Fourier 兼容性。17 条传递公理均为标准三项。四份实录共 70 个不同的声明，程序重新解析了声明名与公理表。此时[编译表](check/Build.tsv)中的 66 个正式项目模块均有成功记录，源码和当前 olean 的生成先后一致。这里记录的是逐项增量，未执行整库重放。
+
+## 04:38 UTC
+
+`O4.Gamma.Phase` 160 行与 `O4.Gamma.Sector` 391 行已经分别核验通过。前者仅有一个 tactic 写法提示，后者第一次出现一个缩进错误和一个对 `Real.log` 过度化简的问题，改后复检未报错。另有原样复用的 TauCeti 平移估计 71 行，校验值与缩减清单一致。三项成功验收的含等待时长约 103、56、42 秒。
+
+虚轴相位圆盘和闭上角扇区上的 Gamma 商一致界均为无条件结果。原题核的全阶余项界由原点 Taylor 级数与全扇区指数界推出，常数随角域变化。实际压缩正界和乘子方程的 Gevrey 估计仍在独立核验。
+
+## 04:39 UTC
+
+[Gamma.HalfPlane](../output/O4/Gamma/HalfPlane.lean) 177 行已验收，修正两处实数不等式消去后复编，含等待约 43 秒。上下两因子各自在相应闭半平面的倒数范数至多 1。论证单独处理零频，再用 Phragmén–Lindelöf 原理，不把原点处的奇异因子当成可逆元。O4 目录 6,383 行，另计原样上游。

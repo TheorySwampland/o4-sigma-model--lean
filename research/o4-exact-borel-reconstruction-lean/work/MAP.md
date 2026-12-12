@@ -65,3 +65,11 @@
 `reconstruction_of_model` 的结论与原题逐字相同，**定理本身带前提**。在固定 H、K 和数据函数 D、边函数 F 后，需要证明每条边的 `HasUpperGevrey`、每个 B 的 `Valid`、独立密度给出的 `Matches` 及逐条边公式。完整目标草稿[Solution](../draft/Solution.lean)按这些接口组织。假设清单见[项目说明](../output/README.md#conditional-reduction-of-the-full-statement)。
 
 [归约的完整核查](check/Reduction.txt)含 `#print Hankel.Model.Valid`、`#print Hankel.Model.Matches`、`#print Hankel.Model.edge`，以及 17 个带隐式参数的精确类型和 `#print axioms`。其中 `Bethe.lp_norm_sq_eq_integral` 保留最初进行投影时的 `CompleteSpace` 实例。
+
+## Gamma ratio
+
+[原稿中的 Gamma 商](../input/manuscript/work/borel-structure.md#source-and-convention) 在 [Gamma.Sector](../output/O4/Gamma/Sector.lean) 中通过 Euler 有限积的上下界处理。 `gammaRatio_bound_upper` 给任何固定的闭上角扇区一致界，`complexKernelGerm_remainder_upper` 给每一条截断阶数的误差界 $C2^n|z|^n\exp(2\log(2)|z|)$，同时保留原系数。这里 $C$ 可以依赖角度余量。
+
+[Gamma.Phase](../output/O4/Gamma/Phase.lean) 的 `gammaRatio_quadrant` 与 `norm_gammaRatio_sub_center_le` 证明[直接正界补证](BRIDGE.md#不依赖-b-的正下界)所需的虚轴象限与圆盘结论。它们只给乘子几何性质，仍须把参考乘子的压缩识别为正算子。
+
+[Gamma.HalfPlane](../output/O4/Gamma/HalfPlane.lean) 对应 [Operator argument 的因子分解](../input/manuscript/work/analytic-bridge.md#o4-kernel)。 `whGPlus_I_mul_norm_bound` 给出正向因子的平方根奇性阶，`whReciprocal_diffContOnCl` 证明倒数的半平面解析与闭包连续，`whGPlus_inv_norm_le_upper` 和 `whGMinus_inv_norm_le_lower` 给出界 1。零频的消去还要从独立 Bethe 外源证明。

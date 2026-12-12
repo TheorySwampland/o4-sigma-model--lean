@@ -85,7 +85,7 @@ theorem whGPlus_I_mul_norm_bound :
       ‖whGPlus (I * s)‖ ≤ C * (1 + ‖s‖ ^ (-(1 : ℝ) / 2)) := by
   obtain ⟨M, hM, h⟩ := balance_right
   refine ⟨Real.sqrt M, by positivity, fun s hs => ?_⟩
-  have hz : s ≠ -1 := by intro he; simp [he] at hs
+  have hz : s ≠ -1 := by intro he; norm_num [he] at hs
   have hpow : (‖s‖ ^ (-(1 : ℝ) / 2)) ^ 2 = ‖s‖⁻¹ := by
     rw [← Real.rpow_mul_natCast (norm_nonneg s),
       show -(1 : ℝ) / 2 * ((2 : ℕ) : ℝ) = -1 by norm_num, Real.rpow_neg_one]
@@ -101,7 +101,7 @@ theorem whReciprocal_bounded :
     ∃ C > (0 : ℝ), ∀ s : ℂ, 0 ≤ s.re → ‖whReciprocal s‖ ≤ C := by
   obtain ⟨M, hM, h⟩ := balance_right
   refine ⟨Real.sqrt M, by positivity, fun s hs => ?_⟩
-  have hz : s ≠ -1 := by intro he; simp [he] at hs
+  have hz : s ≠ -1 := by intro he; norm_num [he] at hs
   have ht : ‖s‖ ≤ ‖1 + s‖ := by
     rw [← sq_le_sq₀ (norm_nonneg _) (norm_nonneg _), Complex.sq_norm, Complex.sq_norm,
         normSq_apply, normSq_apply, add_re, add_im, one_re, one_im]

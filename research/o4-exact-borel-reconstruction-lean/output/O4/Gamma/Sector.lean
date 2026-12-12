@@ -52,8 +52,8 @@ lemma shift_lower {δ : ℝ} (hδ : 0 < δ) (hπ : δ < Real.pi) {z : ℂ}
   refine le_trans ?_ h
   rw [show sectorMargin δ / 2 * ((n : ℝ) + 1) =
       sectorMargin δ * (((n : ℝ) + 1) / 2) by ring]
-  exact mul_le_mul_of_nonneg_left (by linarith [norm_nonneg (z / 2),
-    Nat.cast_nonneg (α := ℝ) n]) (sectorMargin_pos hδ hπ).le
+  have hn := Nat.cast_nonneg (α := ℝ) n
+  exact mul_le_mul_of_nonneg_left (by linarith [norm_nonneg (z / 2)]) (sectorMargin_pos hδ hπ).le
 
 lemma gamma_shift_ne_zero {δ : ℝ} (hδ : 0 < δ) (hπ : δ < Real.pi) {z : ℂ}
     (hz : |z.arg| ≤ Real.pi - δ) {a : ℝ} (ha : 0 ≤ a) :
@@ -186,7 +186,6 @@ theorem whH_sq_eq_balance {z : ℂ} (hz : z ≠ -1) :
   rw [hden, div_eq_mul_inv (2 * _), div_eq_mul_inv (_ ^ 2) (_ * _), mul_inv]
   have hn : 1 + z ≠ 0 := fun h => hs (by rw [h, zero_div])
   field_simp [hn]
-  <;> ring
 
 theorem norm_whH_sq_balance {z : ℂ} (hz : z ≠ -1) :
     ‖whH z‖ ^ 2 = ‖1 + z‖ * ‖(halfGammaBalance ((1 + z) / 2))⁻¹‖ := by
@@ -373,7 +372,7 @@ theorem complexKernelGerm_bound_upper {δ : ℝ} (hδ : 0 < δ) (hπ : δ < Real
   obtain ⟨M, hM, h⟩ := gammaRatio_bound_upper hδ hπ
   refine ⟨M, hM, fun z hz => ?_⟩
   have harg : (2 * (Real.log 2 : ℂ) * z).re = 2 * Real.log 2 * z.re := by
-    simp [mul_re, mul_im]
+    simpa only [ofReal_mul, ofReal_ofNat] using re_ofReal_mul (2 * Real.log 2) z
   rw [complexKernelGerm, norm_mul, Complex.norm_exp, harg, mul_comm]
   exact mul_le_mul (h z hz) (Real.exp_le_exp.mpr (mul_le_mul_of_nonneg_left
     (re_le_norm z) (by positivity))) (Real.exp_pos _).le hM.le

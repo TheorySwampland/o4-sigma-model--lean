@@ -106,3 +106,7 @@ export LEAN_NUM_THREADS=1
 lake build O4.Borel.Angle O4.Hankel.Projection
 lake env lean audit/Reduction.lean
 ```
+
+## Growth and factorization
+
+[Gamma.Phase](O4/Gamma/Phase.lean) controls the phase without selecting a logarithm of the Euler product. [Gamma.Sector](O4/Gamma/Sector.lean) uses [TauCeti's translation inequality](TauCeti/Analysis/Complex/SectorBounds.lean) and bounds both a balanced Gamma ratio and its inverse. This gives the original kernel's Taylor remainder at every order on fixed closed upper subsectors. [Gamma.HalfPlane](O4/Gamma/HalfPlane.lean) proves the sharp unit bound for the reciprocal factors in their respective half-planes. Zero frequency is treated separately.

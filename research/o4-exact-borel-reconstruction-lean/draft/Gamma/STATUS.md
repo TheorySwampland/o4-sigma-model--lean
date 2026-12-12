@@ -11,7 +11,7 @@
 | [Pole](../../output/O4/Gamma/Pole.lean) | 03:06:58 | 正偶极点解析分子与穿孔极限均给原题的 `residue` | [Initial](../../work/check/Initial.txt#L62) |
 | [Weight](../../output/O4/Gamma/Weight.lean) | 03:10:15 | 正偶留数模长不超过 1，离散单边权平方为对应留数乘指数因子 | [Object](../../work/check/Object.txt#L68) |
 | [Factor](../../output/O4/Gamma/Factor.lean) | 03:11:20 | G₊(i)²=π/2，非零实频的配对与相位，逆乘积在零频确切为零 | [Object](../../work/check/Object.txt#L46) |
-| [Remainder](../../output/O4/Gamma/Remainder.lean) | 03:46:34 | `kernelCoeff_geometric` 给出全部阶的同一几何界 | 尚需逐项检查 |
+| [Remainder](../../output/O4/Gamma/Remainder.lean) | 03:46:34 | `kernelCoeff_geometric` 给出全部阶的同一几何界 | 见 [Lateral](../../work/check/Lateral.txt) |
 
 表中已记录的代表性声明只列出 `propext`、`Classical.choice` 和 `Quot.sound`。这些检查不涵盖下列草稿。[Audit.lean](Audit.lean) 是计划用的类型和传递公理核查文件，尚未运行。
 
@@ -21,17 +21,17 @@
 
 | 顺序 | 模块 | 先决模块 | 内容及验收点 |
 | --- | --- | --- | --- |
-| 独立 | [O4.Gamma.Phase](Source/Phase.lean) | Factor | `whH_sq_quadrant`、`gammaRatio_quadrant`、`norm_gammaRatio_sub_center_le`。最初请求在等待时撤回，无 Lean 检查结果。已保留为草稿，供主端另行验收 |
-| 1 | TauCeti.Analysis.Complex.SectorBounds | Mathlib.Analysis.SpecialFunctions.Complex.Arg | [原始 SHA-256 第 19 行](long/source.sha256#L19)，由主端恢复，采用原始平移估计 |
-| 2 | [O4.Gamma.Sector](Source/Sector.lean) | SectorBounds、Factor、Remainder | Euler 乘积比，闭角扇区界，任意阶的全扇区 Taylor 余项 |
-| 3 | [O4.Gamma.HalfPlane](Source/HalfPlane.lean) | Sector | 右半平面除零点的解析与非零性，零点附近的平方根阶，以及闭半平面倒数模长不超过 1 |
+| 独立 | [O4.Gamma.Phase](../../output/O4/Gamma/Phase.lean) | Factor | `whH_sq_quadrant`、`gammaRatio_quadrant`、`norm_gammaRatio_sub_center_le`。首项请求在旧队列撤回。04:34:55 UTC 主端单模块复核通过，保留第 60 行的 tactic 风格提示 |
+| 1 | TauCeti.Analysis.Complex.SectorBounds | Mathlib.Analysis.SpecialFunctions.Complex.Arg | [原始 SHA-256 第 19 行](long/source.sha256#L19)，04:35:48 UTC 已原样通过，SHA-256 与原始文件相同 |
+| 2 | [O4.Gamma.Sector](../../output/O4/Gamma/Sector.lean) | SectorBounds、Factor、Remainder | Euler 乘积比，闭角扇区界，任意阶的全扇区 Taylor 余项。04:37:56 UTC 通过 |
+| 3 | [O4.Gamma.HalfPlane](../../output/O4/Gamma/HalfPlane.lean) | Sector | 右半平面除零点的解析与非零性，零点附近的平方根阶，以及闭半平面倒数模长不超过 1 |
 | 4 | [O4.Gamma.Wedge](Source/Wedge.lean) | Diagonal、Pole | 解析分子、有限主部消去、梯形边界的对数分支与方向。此支可在第 1 步前独立开始 |
 | 5 | [O4.Gamma.Jump](Source/Jump.lean) | Wedge、Factor | 两条分离射线的无穷跃变，近端与远端封口的充分条件，以及奇数竖线估计 |
 | 6 | [O4.Gamma.Hankel](Source/Hankel.lean) | Jump、Sector、Weight | 验证 A>0、0≤k≤2 的全部射线积分和留数级数条件，给出归一化后的三种共轭差 |
 | 7 | [O4.Gamma.Correction](Source/Correction.lean) | Hankel、[O4.Sector.Mode](../Sector/Source/Mode.lean) | 对接 `dampingKernel`、`sourceCorrection`、`scalarCorrection`。Mode 还需要 Reconstruction 与 Carleman.Schur |
 | 8 | [Audit.lean](Audit.lean) | Phase、HalfPlane、Correction | 查类型和公理，保留真实输出。如果部分模块仍未验收，可以先检查相应已过的子集 |
 
-七份 `Source/` 草稿共 1,970 行，含独立的 Phase 草稿 160 行。各文件的 `public import` 保留原模块布局，尚未完成 Lean 类型检查。不要将这些行数计入已通过的源码。
+Phase 160 行、Sector 391 行、HalfPlane 177 行由主端实编后移入正式项目，最后一项于 04:39:34 UTC 通过。各文件的 `public import` 保留原模块布局，后续转移以 [STATE](../../work/STATE.md) 和 [实际核验表](../../work/check/Build.tsv) 为准。仍在草稿区的源码不计入已通过行数。
 
 ## 证明与原稿的对应
 

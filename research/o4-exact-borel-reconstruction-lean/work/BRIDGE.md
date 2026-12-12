@@ -42,7 +42,7 @@ $$
 
 ## 不依赖 B 的正下界
 
-[Gamma.Phase](../draft/Gamma/Source/Phase.lean) 给出一个代数途径。取 $s=it/2$，$t\ge0$，记
+[Gamma.Phase](../output/O4/Gamma/Phase.lean) 给出一个代数途径。取 $s=it/2$，$t\ge0$，记
 $$
 P_n=\prod_{k=0}^{n-1}\left(\frac{s+k+1/2}{s+k+1}\right)^2,\qquad w=s+n.
 $$
