@@ -17,15 +17,15 @@ Use the pinned toolchain and the original module names. The [ray audit](../../..
 | 7 | [Matching](../../../output/O4/Sector/Matching.lean) | `O4.Sector.Physical`, `O4.Sector.Scale`, `O4.Carleman.Actual` | `actualOperator_unit_of_represents`, `fixedEntry_eq_actual_initial` |
 | Optional | [Compact](Compact.lean) | `O4.Sector.Mode`, `O4.Bethe.Plancherel` | `compact_of_kernel` gives a sufficient condition for a Hilbert–Schmidt estimate |
 
-After stage 1 the [Gamma correction draft](../../../output/O4/Gamma/Correction.lean) can use the concrete modes. After stage 7 [Audit](../Audit.lean) lists the proposed type and axiom checks. First verify the dependencies in the [Carleman draft](../../Carleman/) against their actual names. The scale argument uses `Carleman.Admissible` and the `actualSource_apply`, `actualOutput_apply`, `actualWeight_apply` declarations in [Actual](../../../output/O4/Carleman/Actual.lean).
+[Gamma.Correction](../../../output/O4/Gamma/Correction.lean) uses the concrete modes. The scale argument uses `Carleman.Admissible`, `actualSource_apply`, `actualOutput_apply` and `actualWeight_apply` from [Actual](../../../output/O4/Carleman/Actual.lean). [Ray](../../../work/check/Ray.txt) and [Final](../../../work/check/Final.txt) record the executed checks. The separate [Audit](../Audit.lean) preserves the original plan.
 
 ## Physical interface
 
-以下名称位于 `ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector`。所有等式均指草稿中的预期声明，尚待 Lean 验收。
+以下名称位于 `ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Sector`。以下主路径声明均已由 Lean 核验。
 
 * `Continuum` 为正半轴 Lebesgue 测度上的复二次可积空间，`Channel` 为复平方可和序列。坐标 j 对应题面标签 j+1。射线参数 ρ 满足实部、虚部均为正，长度无归一化要求。
 * `HasHankelKernel X k` 表示对每个输入 x，几乎处处有 \((Xx)(t)=\int_0^\infty k(t+s)x(s)\,ds\)。`physicalWeight ρ B s` 是 \((ρ/π)e^{-2Bρs}R(ρs)\)。`realMoment ρ B k t` 是 \(\operatorname{Re}\,\mathrm{gammaMomentIntegral}(2B+t,k,ρ)\) 嵌入复数。
-* `Represents ρ B X W J` 的字段分别是 `kernel : HasHankelKernel X (realMoment ρ B 0)`、`forcing : ⇑W =ᵐ[Carleman.μ] realMoment ρ B 1` 及 `direct : J = realMoment ρ B 2 0`。需要由相同的实频压缩对象 X、W、J 对每条上侧内射线分别证明。
+* `Represents ρ B X W J` 的字段分别是 `kernel : HasHankelKernel X (realMoment ρ B 0)`、`forcing : ⇑W =ᵐ[Carleman.μ] realMoment ρ B 1` 及 `direct : J = realMoment ρ B 2 0`。[Hankel.represents](../../../output/O4/Hankel/Representation.lean#L105) 对每条上侧内射线使用相同的实频压缩对象 X、W、J。
 * 在 `0 < B`、`HasGap (1+X) δ` 和这些表示式下，`Represents.entry` 证明 `physicalEntry hr hi B = commonEntry B X W J`。该等式先于扇区求和，覆盖任意标签对。公共项使用 \(D=1+X-iVV^*\)、\(g=W-iVd\)、\(f(x)=\langle W,x\rangle-i\langle d,V^*x\rangle\)、\(C=J-i\langle d,d\rangle+iν\)。`fixedEntry B` 使用 ρ=1+i。
 * 给定 `IsSelfAdjoint X`，`fixed_reconstruction` 在每个 B>0 给出题面次序的绝对收敛与 \(1+2J-2\langle W,(1+X)^{-1}W\rangle=-2iν+\sum_nν^{2n}\,\mathrm{evalSector}(\mathrm{fixedEntry}\ B,n)\)。该标量与独立 Bethe 解的关系见 [Hankel.Energy](../../../output/O4/Hankel/Energy.lean)。
 * `analyticAt_fixedEntry` 对物理 v 开区间使用 \(B=v^{-1}/2-\log 2\)。`fixedEntry_eq_actual_initial` 对每个第一象限 z 选择一个初段，在整个初段逐项给出 \(\mathrm{fixedEntry}\ B=\mathrm{Carleman.actualEntry}\ z\ (vz)\)。若已有 Gevrey 侧的短区间等式，取两个初段长度的最小值即能接上 `HasUpperGevrey` 的末项。全阶余项见 [Carleman.Gevrey](../../../output/O4/Carleman/Gevrey.lean)，上侧和的条件归约见 [Borel.Upper](../../../output/O4/Borel/Upper.lean)。

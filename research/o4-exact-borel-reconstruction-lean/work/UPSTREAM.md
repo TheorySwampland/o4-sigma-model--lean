@@ -36,3 +36,7 @@
 直接移植了垂直线的 $L^2$ 恒等式、虚轴 Fourier 迹、逆变换在负半轴几乎处处为零的论证和 `paleyWiener_converse`。该定理要求 `IsInHalfPlaneHardy`，结论同时给出同一代表的内点值、范数、边界几乎处处等式和唯一性。原文对正实 Laplace 值的唯一性论证换成[本地证明](../draft/Hardy/Uniqueness.lean)。先用解析唯一性把正实零值推广到整右半平面，取实部为 1 的截面，由 [Bethe.Plancherel](../output/O4/Bethe/Plancherel.lean) 和 Fourier 等距同构得到零延拓后乘 $e^{-t}$ 的函数为零，再去掉正权。这样可直接复用已编译的 Fourier 桥，无须额外的矩问题库。
 
 05:15 UTC 再次核对本机 Comparator 最新提交 `7ef5dba19eafb45ca622c236980032d7e76ab6a7`。#62 的题目目录、Lean 声明目录、工具链与依赖锁相对 `72201c4` 均无变化。Challenge Git blob 为 `90e7410ea1f7e270d48cdaa3b45ebd745bfe20f9`，Definition 为 `176ff571513a2f1662bc79244f0937285e0d57b1`。验证仍针对指定提交。
+
+## 交付核对
+
+分别核对归档题面依赖锁、交付项目依赖锁和 9 个实际共享缓存的 Git HEAD，结果一致。[固定版本与许可表](check/Dependency.tsv)另记 Lean、PaperLib 和 TauCeti 版本。两份真实导出的头信息一致，见[工具链记录](check/Toolchain.json)。[原件索引](../input/upstream/README.md)可复核所有改写或裁取片段。核对 25 项原始 SHA-256 后，交付版有 22 份逐字节一致，另外三份为上述 BorelDisc、DirectionalBorel 和 PaleyWiener。

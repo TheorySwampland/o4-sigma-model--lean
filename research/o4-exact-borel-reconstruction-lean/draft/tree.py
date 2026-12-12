@@ -51,7 +51,7 @@ def source(module):
 def imports(module):
     text = source(module).read_text()
     modules = import_line.findall(text)
-    if any(m.endswith('.Challenge') for m in modules):
+    if any('Challenge' in m.split('.') for m in modules):
         raise ValueError(f'Challenge in {module}')
     return [m for m in modules if m.split('.')[0] in local]
 

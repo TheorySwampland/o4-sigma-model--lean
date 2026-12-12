@@ -1,8 +1,8 @@
 # Frequency comparison
 
-These files describe the remaining physical comparison. Consult the [verification log](../../work/STATE.md) before using a declaration. The argument and conventions are summarized in [the mathematical supplement](../../work/BRIDGE.md).
+The physical comparison has been checked. The [verification log](../../work/STATE.md) and [final audit](../../work/check/Final.txt) give the individual and combined results. The argument and conventions are summarized in [the mathematical supplement](../../work/BRIDGE.md).
 
-| Module | Intended result |
+| Module | Result |
 | --- | --- |
 | [Projection](../../output/O4/Hankel/Projection.lean) | Project an equation of the form Y = (p − Nx) + J(p − Nx), first against the embedded half-line and then against the source. |
 | [Fourier](../../output/O4/Hankel/Fourier.lean) | Use Mathlib's ordinary frequency, prove orthogonality of the reflected half-line, construct Hardy traces, and prove that positive exponential probes separate vectors. |

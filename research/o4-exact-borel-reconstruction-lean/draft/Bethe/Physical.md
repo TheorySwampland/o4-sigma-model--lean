@@ -8,7 +8,7 @@ The ten modules through [Exterior](../../output/O4/Bethe/Exterior.lean), [Physic
 
 The density is the independently constructed solution of the Atlas equation, at a fixed real $B>0$. The source label is fixed at $\alpha=1$. The changes of coordinates below are identities for this solution. Existence of a Borel sum and equality between a Borel sum and the energy play no role in the boundary argument.
 
-这里固定实数 $B>0$ 和物理源标号 $\alpha=1$，从 [Atlas 原始定义](../../output/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Definition.lean) 的独立密度出发。密度存在唯一性见 [Source](Source.md)。边值方程的推导不使用 Borel 可和性或重建等式。将该方程与逐扇区的 Borel 和联系起来仍须单独证明。
+这里固定实数 $B>0$ 和物理源标号 $\alpha=1$，从 [Atlas 原始定义](../../output/ResearchAtlas/Atlas0062O4ExactBorelReconstruction/Definition.lean) 的独立密度出发。密度存在唯一性见 [Source](Source.md)。边值方程的推导不使用 Borel 可和性或重建等式。将该方程与逐扇区的 Borel 和联系起来的证明见 [Solution](../../output/Solution.lean)。
 
 ## Convention / 约定
 

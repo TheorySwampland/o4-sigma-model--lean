@@ -28,4 +28,8 @@ uv run --no-project draft/queue.py stage O4.Carleman.AnalyticLp
 uv run --no-project draft/tree.py promote O4.Carleman.AnalyticLp
 ```
 
-独立环境按 [output 的恢复说明](../output/README.md)准备锁定工具链和依赖。将待编译模块按模块名对应的路径放进项目即可。例如 `O4.Borel.Angle` 位于 `output/O4/Borel/Angle.lean`。不需要原有共享路径或移植选取脚本。完整证明具备后还须处理顶层 Solution 的 Lake 目标、[最终核验文件](Final.lean)及锁定版 Comparator 验收。输入和当前已通过的分项均应保留。
+独立环境按 [output 的恢复说明](../output/README.md)准备锁定工具链和依赖。上面的命令记录历史增量验收方法，已移入正式项目的文件无需重做移动。单元内已保留顶层 Solution 目标、[最终核验文件](../output/audit/Final.lean) 和锁定版 [Comparator 结果](../work/check/Comparator.json)。本机分离导出的方法见 [compare.py](compare.py)，源文件独立于本机缓存与外部仓库的路径。
+
+## 离线核对
+
+在单元目录执行 `uv run --no-project draft/verify.py` 可核对交付散列、直接与传递源码、原始题面和验收报告。脚本不运行编译器或 Comparator。它只检查本次保存的材料。实际重建使用正式项目说明中的 Lake 命令。

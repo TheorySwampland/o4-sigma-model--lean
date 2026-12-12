@@ -64,3 +64,7 @@ To use a single result run `lake build` with the indicated module. To run a type
 ## Source and license
 
 The proof reuses [Mathlib](https://github.com/leanprover-community/mathlib4/tree/31ce06eaadf4a200c0e1407c5f10953cf606b8f8), selected files from [Google DeepMind PaperLib](https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819) and [TauCeti](https://github.com/TauCetiProject/TauCeti/tree/d91980bdc255e6e50506be147ad9bcb88eb9fcc0). The selected upstream Lean files are included. See [the license directory](license/), [the upstream selection and changes](../work/UPSTREAM.md), [the original dependency pins](../input/upstream/) and the source notices in [Plancherel](O4/Bethe/Plancherel.lean) and [Trace](O4/Hardy/Trace.lean). The Atlas inputs and research manuscript remain private materials. No redistribution license is asserted for them.
+
+## Offline inspection
+
+From the root of the research unit, `uv run --no-project draft/verify.py` verifies the [saved checksums](../work/check/Source.sha256), source inventory, original statement, package revisions, licenses, recorded axiom lists and the default Comparator report. The script can run without Lean or a local build cache. A fresh kernel check still uses Lean and the comparison procedure above.
