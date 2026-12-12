@@ -86,3 +86,15 @@
 ## 04:39 UTC
 
 [Gamma.HalfPlane](../output/O4/Gamma/HalfPlane.lean) 177 行已验收，修正两处实数不等式消去后复编，含等待约 43 秒。上下两因子各自在相应闭半平面的倒数范数至多 1。论证单独处理零频，再用 Phragmén–Lindelöf 原理，不把原点处的奇异因子当成可逆元。O4 目录 6,383 行，另计原样上游。
+
+## 04:43 UTC
+
+新增 [AnalyticLp](../output/O4/Carleman/AnalyticLp.lean) 133 行与 [Damping](../output/O4/Carleman/Damping.lean) 215 行。前者给出包括 $p=\infty$ 的复参数全纯性，后者给出旋转首项逆界。直接复用 `Sector.HasGap` 的可逆性和范数估计。两项成功检查分别用约 60、46 秒，含共享等待。AnalyticLp 的一个私有辅助引理有未用 section 实例提示。
+
+从此批的 Damping 复检起，[编译表](check/Build.tsv)另记 `resource.getrusage(RUSAGE_CHILDREN)` 的用户和系统 CPU 秒数，此项为 2.551 秒。更早的空缺用短横线标记，不据共享账号曲线补算。
+
+## 04:45 UTC
+
+[Bethe.Exterior](../output/O4/Bethe/Exterior.lean) 修订后 782 行单项通过，无诊断，含等待约 38 秒，CPU 4.322 秒。全区间上从独立密度方程得到物理外源总积分 $-e^B/2$，证明 `zero_frequency` 与 `bracket_zero`。未假设零频符号可逆。
+
+[增长及边界核验实录](check/Growth.txt)合并检查 Gamma 象限、平移、扇区全阶余项、两个半平面因子、$L^p$ 解析性、耗散逆、外源与投影的 26 条声明，未发现标准三公理以外的依赖。核验 CPU 约 2.39 秒，含队列约 30 秒。O4 目录累计 7,513 行。

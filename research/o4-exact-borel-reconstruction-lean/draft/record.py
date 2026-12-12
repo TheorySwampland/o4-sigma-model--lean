@@ -27,7 +27,11 @@ def results():
 
 def inventory():
     data = results()
-    lines = ['module\tutc\tseconds_including_shared_wait\tlines\tcurrent_source_sha256\tstatus']
+    usage = draft/'.cache/cpu.tsv'
+    cpu = {} if not usage.is_file() else dict(
+        line.split('\t')[:2] for line in usage.read_text().splitlines()
+    )
+    lines = ['module\tutc\tseconds_including_shared_wait\tchild_cpu_seconds\tlines\tcurrent_source_sha256\tstatus']
     for file in sorted(project.glob('*/**/*.lean')):
         relative = file.relative_to(project)
         if relative.parts[0] not in local:
@@ -40,7 +44,7 @@ def inventory():
             status = 'no successful local record'
         elif file.stat().st_mtime > obj.stat().st_mtime:
             status = 'source newer than checked olean'
-        lines.append('\t'.join([module,when,seconds,str(len(file.read_bytes().splitlines())),
+        lines.append('\t'.join([module,when,seconds,cpu.get(when,"-"),str(len(file.read_bytes().splitlines())),
                                 sha256(file.read_bytes()).hexdigest(),status]))
     return lines
 

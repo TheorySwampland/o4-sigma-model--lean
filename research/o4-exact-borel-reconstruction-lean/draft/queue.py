@@ -2,6 +2,7 @@
 import fcntl
 import os
 from pathlib import Path
+import resource
 import subprocess
 import sys
 import time
@@ -46,10 +47,16 @@ with (cache / 'lean.lock').open('a') as lock:
     prefix = ['/usr/bin/lockf', '-k',
               '/Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock',
               '/usr/bin/nice','-n','12','/usr/bin/env','LEAN_NUM_THREADS=1']
+    prior = resource.getrusage(resource.RUSAGE_CHILDREN)
     code = subprocess.call(prefix + cmd)
+    after = resource.getrusage(resource.RUSAGE_CHILDREN)
+    cpu = (after.ru_utime - prior.ru_utime) + (after.ru_stime - prior.ru_stime)
+    when = time.strftime('%FT%TZ', time.gmtime())
+    with (cache / 'cpu.tsv').open('a') as usage:
+        print(when, round(cpu,3), code, ' '.join(cmd), sep='\t', file=usage)
     if code == 0 and staged is not None:
         tree.record(staged)
     with (cache / 'queue.tsv').open('a') as log:
-        print(time.strftime('%FT%TZ', time.gmtime()), round(time.monotonic()-start,2),
+        print(when, round(time.monotonic()-start,2),
               code, ' '.join(cmd), sep='\t',file=log)
     raise SystemExit(code)

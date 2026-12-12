@@ -2,6 +2,7 @@ module
 
 public import Mathlib.Analysis.InnerProductSpace.Positive
 public import O4.Carleman.Entry
+public import O4.Sector.Dissipative
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -19,7 +20,7 @@ The product switch also applies to the manuscript's continuum factorization.
 -/
 
 @[expose] public section
-open scoped ComplexInnerProductSpace NNReal Ring
+open scoped ComplexInnerProductSpace Ring
 
 noncomputable section
 namespace ResearchAtlas.Atlas0062O4ExactBorelReconstruction.Carleman
@@ -47,18 +48,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 theorem inverse_of_inner_bound [CompleteSpace E] {A : E →L[ℂ] E} {c : ℝ} (hc : 0 < c)
     (hA : ∀ f : E, ‖f‖ ^ 2 * c ≤ (⟪A f, f⟫).re) :
     IsUnit A ∧ ‖A⁻¹ʳ‖ ≤ c⁻¹ := by
-  let b : ℝ≥0 := ⟨c, hc.le⟩
-  have hb : 0 < b := hc
-  have h (f : E) : ‖f‖ ^ 2 * b ≤ ‖⟪A f, f⟫‖ :=
-    (hA f).trans (Complex.re_le_norm _)
-  have hu := A.isUnit_of_forall_le_norm_inner_map hb h
-  refine ⟨hu, (A⁻¹ʳ).opNorm_le_bound (by positivity) fun x => ?_⟩
-  have h₁ := (A.antilipschitz_of_forall_le_inner_map hb h).le_mul_norm
-    (map_zero A) (A⁻¹ʳ x)
-  have hx : A (A⁻¹ʳ x) = x :=
-    congrArg (fun T : E →L[ℂ] E => T x) (Ring.mul_inverse_cancel A hu)
-  rw [hx, NNReal.coe_inv] at h₁
-  exact h₁
+  have hgap : Sector.HasGap A c := ⟨hc, fun f ↦ (mul_comm c _).trans_le (hA f)⟩
+  exact ⟨hgap.isUnit, hgap.inverse_norm⟩
 
 theorem swap_inverse_bound {X Y : E →L[ℂ] E} (hX : ‖X‖ ≤ 1) (hY : ‖Y‖ ≤ 1)
     (h : IsUnit (1 + Y * X)) :
@@ -193,10 +184,10 @@ theorem complexDamp_sq_lower {ε K : ℝ} {z : ℂ}
     (hε : 0 < ε) (hz : ε ≤ z.re) (hi : |z.im| ≤ K) (f : HC) :
     -loss ε K * ‖f‖ ^ 2 ≤ (⟪complexDamp z (complexDamp z f), f⟫).re := by
   let g := complexDamp z (complexDamp z f)
-  have hint : Integrable (fun x => (⟪g x, f x⟫).re) μ := (L2.integrable_inner g f).re
+  have hint : Integrable (fun x => (⟪g x, f x⟫).re) μ := (L2.integrable_inner (𝕜 := ℂ) g f).re
   have hre : (⟪g, f⟫).re = ∫ x, (⟪g x, f x⟫).re ∂μ := by
     rw [L2.inner_def]
-    exact (integral_re (L2.integrable_inner g f)).symm
+    exact (integral_re (L2.integrable_inner (𝕜 := ℂ) g f)).symm
   change -loss ε K * ‖f‖ ^ 2 ≤ (⟪g, f⟫).re
   rw [hre, complex_norm_sq, ← integral_const_mul]
   apply integral_mono_ae (((Lp.memLp f).norm.integrable_sq).const_mul _) hint

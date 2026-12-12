@@ -46,14 +46,14 @@ theorem existsUnique_perturbativeBasis : ∃! p : WeightedBasis, IsPerturbativeB
 
 ## 复权证明稿的范围
 
-截至 2026-12-12 UTC 04:08，本目录新增 13 个 Lean 证明稿，共 2,487 行，不计先前的 21 行 [Audit](Audit.lean)。这些文件未通过 Lean 验收，当前只能阅读证明方案和拟用接口。已进行文件路径、符号名、成对括号和相邻模块接口的静态核对。后续仍需检查类型推断、各步重写、模组公开导入与最终传递公理。这里没有对整题运行 Comparator 的结果。
+截至 2026-12-12 UTC 04:08，本目录新增 13 个 Lean 证明稿，共 2,487 行，不计先前的 21 行 [Audit](Audit.lean)。这是当时尚未验收的清单。当前通过的文件链接指向 output，最新范围见[核验表](../../work/check/Build.tsv)。已进行文件路径、符号名、成对括号和相邻模块接口的静态核对。后续仍需检查类型推断、各步重写、模组公开导入与最终传递公理。这里没有对整题运行 Comparator 的结果。
 
 所有新文件保留计划模块名 `O4.Carleman.*`。下表按恢复顺序列出，可在主端协调恢复编译后逐个放入 [输出源码目录](../../output/O4/Carleman/)。表中的定理名表示拟核查的声明。
 
 | 顺序 | 文件 | 前置模块或接口 | 关键声明 |
 | --- | --- | --- | --- |
-| 1 | [AnalyticLp](AnalyticLp.lean) | Mathlib 的 Schwarz 引理、可去奇点与 $L^p$ | `schwarz_remainder`、`analyticAt_lp_of_bound` |
-| 2 | [Damping](Damping.lean) | [Entry](../../output/O4/Carleman/Entry.lean) | `swap_inverse`、`damped_inverse_bound`、`rotated_inverse_bound` |
+| 1 | [AnalyticLp](../../output/O4/Carleman/AnalyticLp.lean) | Mathlib 的 Schwarz 引理、可去奇点与 $L^p$ | `schwarz_remainder`、`analyticAt_lp_of_bound` |
+| 2 | [Damping](../../output/O4/Carleman/Damping.lean) | [Entry](../../output/O4/Carleman/Entry.lean) 与 [Dissipative](../../output/O4/Sector/Dissipative.lean) | `swap_inverse`、`damped_inverse_bound`、`rotated_inverse_bound` |
 | 3 | [Weight](Weight.lean) | 1、2 | `norm_rotatedDamp`、`norm_rotatedVector`、`analyticAt_complexDamp` |
 | 4 | [ComplexLaplace](ComplexLaplace.lean) | 2、[PaleyWiener](../../output/PaperLib/Analysis/Complex/HardySpace/PaleyWiener.lean) | `complexLaplace_symmetric`、`complexOperator_apply`、`leading_complex_bound` |
 | 5 | [Rotation](Rotation.lean) | 3、4、[Basis](../../output/O4/Carleman/Basis.lean)、[Gevrey.Equation](../../output/O4/Gevrey/Equation.lean)、[Gamma.Germ](../../output/O4/Gamma/Germ.lean) | `rotatedBasis_solves`、`analyticAt_rotatedReadout` |

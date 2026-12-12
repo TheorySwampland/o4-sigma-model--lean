@@ -110,3 +110,11 @@ lake env lean audit/Reduction.lean
 ## Growth and factorization
 
 [Gamma.Phase](O4/Gamma/Phase.lean) controls the phase without selecting a logarithm of the Euler product. [Gamma.Sector](O4/Gamma/Sector.lean) uses [TauCeti's translation inequality](TauCeti/Analysis/Complex/SectorBounds.lean) and bounds both a balanced Gamma ratio and its inverse. This gives the original kernel's Taylor remainder at every order on fixed closed upper subsectors. [Gamma.HalfPlane](O4/Gamma/HalfPlane.lean) proves the sharp unit bound for the reciprocal factors in their respective half-planes. Zero frequency is treated separately.
+
+[Carleman.AnalyticLp](O4/Carleman/AnalyticLp.lean) gives a holomorphy criterion under a local majorant for every $1\le p\le\infty$. [Carleman.Damping](O4/Carleman/Damping.lean) gives a uniform leading inverse estimate for exponentially damped symmetric contractions. [Bethe.Exterior](O4/Bethe/Exterior.lean) proves exact cancellation at zero frequency from the full-line equation. The seven base Bethe modules and this exterior calculation have no dependence on a proposed Borel sum.
+
+```sh
+export LEAN_NUM_THREADS=1
+lake build O4.Carleman.AnalyticLp O4.Carleman.Damping O4.Gamma.Phase O4.Gamma.HalfPlane O4.Bethe.Exterior
+lake env lean audit/Growth.lean
+```

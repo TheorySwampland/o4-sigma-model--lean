@@ -73,3 +73,13 @@
 [Gamma.Phase](../output/O4/Gamma/Phase.lean) 的 `gammaRatio_quadrant` 与 `norm_gammaRatio_sub_center_le` 证明[直接正界补证](BRIDGE.md#不依赖-b-的正下界)所需的虚轴象限与圆盘结论。它们只给乘子几何性质，仍须把参考乘子的压缩识别为正算子。
 
 [Gamma.HalfPlane](../output/O4/Gamma/HalfPlane.lean) 对应 [Operator argument 的因子分解](../input/manuscript/work/analytic-bridge.md#o4-kernel)。 `whGPlus_I_mul_norm_bound` 给出正向因子的平方根奇性阶，`whReciprocal_diffContOnCl` 证明倒数的半平面解析与闭包连续，`whGPlus_inv_norm_le_upper` 和 `whGMinus_inv_norm_le_lower` 给出界 1。零频的消去还要从独立 Bethe 外源证明。
+
+## Rotated equation
+
+[AnalyticLp](../output/O4/Carleman/AnalyticLp.lean) 用两次 Schwarz 引理控制一阶导数和二阶余项。 `analyticAt_lp_of_bound` 只要求每个参数值的代表元等式、几乎处处的标量全纯性和局部共同 $L^p$ 控制。它也适用于 $p=\infty$ 的乘子范数。
+
+[Damping](../output/O4/Carleman/Damping.lean) 处理 [Leading inverse](../input/manuscript/work/borel-structure.md#leading-inverse)。把 $I+ML^2M$ 换序成 $I+LM^2L$，对 $M_z^2=e^{-zx}$ 的实部给出定量下界，取得 `rotated_inverse_bound`。该引理的 L 仍须满足对称性与收缩性，供实际 Laplace 算子实例化。
+
+## Exterior
+
+[Bethe.Exterior](../output/O4/Bethe/Exterior.lean) 处理[原稿外源零频](../input/manuscript/work/exact-reconstruction.md)及[独立 Bethe 量的边界约定](../draft/Bethe/Physical.md)。 `full_equation` 先把独立密度零延拓到全实轴。 `integral_exterior`、`zero_frequency` 和 `bracket_zero` 得到零频精确抵消。 `angular_equation` 保留角频率的 $2\pi$ 换元。 `regularPart_decay` 与 `projector_observable` 为给定衰减和解析前提的投影引理。相关完整类型和公理见 [Growth](check/Growth.txt)。
