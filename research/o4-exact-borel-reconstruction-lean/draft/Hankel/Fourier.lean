@@ -70,8 +70,10 @@ theorem reflect_ae (f : Frequency) : ∀ᵐ ξ : ℝ, reflect f ξ = f (-ξ) :=
   Lp.coeFn_compMeasurePreserving f (Measure.measurePreserving_neg volume)
 
 theorem reflect_ae_of_eq {f : Frequency} {g : ℝ → ℂ} (h : ⇑f =ᵐ[volume] g) :
-    ∀ᵐ ξ : ℝ, reflect f ξ = g (-ξ) :=
-  (reflect_ae f).trans ((Measure.measurePreserving_neg volume).quasiMeasurePreserving.ae_eq_comp h)
+    ∀ᵐ ξ : ℝ, reflect f ξ = g (-ξ) := by
+  have hn := (Measure.measurePreserving_neg (volume : Measure ℝ)).quasiMeasurePreserving
+  filter_upwards [reflect_ae f, hn.ae h] with ξ hr he
+  exact hr.trans he
 
 theorem reflect_reflect (f : Frequency) : reflect (reflect f) = f := by
   apply Lp.ext
@@ -140,7 +142,7 @@ theorem N_of_hardy {F : ℂ → ℂ} (hF : IsInHalfPlaneHardy F) :
       Measure.map_addHaar_smul volume Real.two_pi_pos.ne']
     exact Measure.AbsolutelyContinuous.rfl.smul_left _
   rw [N_apply, extend_toLp]
-  filter_upwards [hq.ae_eq_comp hbdry] with ξ h
+  filter_upwards [hq.ae hbdry] with ξ h
   change F (I * (angular ξ : ℂ)) = halfPlaneLaplaceExt σ (I * (angular ξ : ℂ)) at h
   rw [h, halfPlaneLaplaceExt_imagAxisParam, halfPlaneLaplaceBoundary, dif_pos hσ,
     angular, mul_div_cancel_left₀ _ Real.two_pi_pos.ne']

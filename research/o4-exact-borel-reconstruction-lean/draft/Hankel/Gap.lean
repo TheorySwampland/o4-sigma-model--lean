@@ -146,14 +146,14 @@ theorem X₀_eq (hB : 0 < B) :
     X₀ B = (((2 * Real.pi)⁻¹ : ℝ) : ℂ) • ((D hB).adjoint ∘L D hB) := by
   apply test_operator_ext
   intro a b
-  rw [center_pairing hB, center_directed, ContinuousLinearMap.smul_apply, inner_smul_right,
+  rw [center_pairing hB, center_directed, _root_.smul_apply, inner_smul_right,
     ContinuousLinearMap.comp_apply, (D hB).adjoint_inner_right, D_inner]
   rw [div_ofReal_re, re_mul_ofReal, center, div_ofNat_re, sub_re, one_re, I_re]
   push_cast
   ring
 
 theorem X₀_positive (hB : 0 < B) (x : HalfLine) : 0 ≤ (⟪X₀ B x,x⟫_ℂ).re := by
-  rw [X₀_eq hB, ContinuousLinearMap.smul_apply, inner_smul_left, conj_ofReal,
+  rw [X₀_eq hB, _root_.smul_apply, inner_smul_left, conj_ofReal,
     ContinuousLinearMap.comp_apply, (D hB).adjoint_inner_left, re_ofReal_mul]
   exact mul_nonneg (by positivity) (inner_self_nonneg (𝕜 := ℂ))
 
@@ -170,8 +170,8 @@ theorem X_distance (B : ℝ) (x : HalfLine) :
 /-- Uniform in the physical rapidity, with no claim at the endpoint B=0. -/
 theorem X_gap (hB : 0 < B) : Sector.HasGap (1 + X B) (1 - 1 / Real.sqrt 2) := by
   have hq : 1 / Real.sqrt 2 < 1 := by
-    rw [div_lt_iff₀ (by positivity), one_mul, Real.one_lt_sqrt]
-    norm_num
+    rw [div_lt_iff₀ (by positivity), one_mul]
+    exact Real.one_lt_sqrt_two
   refine ⟨sub_pos.mpr hq, fun x ↦ ?_⟩
   have hu : (⟪X₀ B x - X B x,x⟫_ℂ).re ≤ 1 / Real.sqrt 2 * ‖x‖ ^ 2 := by
     refine (Complex.re_le_norm _).trans ((norm_inner_le_norm _ _).trans ?_)

@@ -1,7 +1,7 @@
 module
 
 public import O4.Hankel.Boundary
-public import O4.Contour.Decay
+public import O4.Contour.Rotate
 import Mathlib.MeasureTheory.Measure.Lebesgue.Integral
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 import Mathlib.Tactic.FieldSimp
@@ -81,7 +81,7 @@ theorem real_of_reflection {g : ℝ → ℂ} (hi : Integrable g)
     simpa only [integral_comp_neg_Ioi, neg_zero] using h₁
   rw [← integral_add_compl measurableSet_Ioi hi, compl_Ioi, h₂, h₃,
     show directed f I / (2 * (Real.pi : ℂ)) = (directed f I / (Real.pi : ℂ)) / 2 by ring,
-    map_div₀, map_ofNat, ← add_div, add_comm, Complex.add_conj]
+    map_div₀, map_ofNat, ← add_div, add_comm, Complex.add_conj, ofReal_mul, ofReal_ofNat]
   ring
 
 theorem pairing_of_symbol {m : ℝ → ℂ} (hm : MemLp m ∞ volume)
@@ -105,9 +105,12 @@ theorem pairing_of_symbol {m : ℝ → ℂ} (hm : MemLp m ∞ volume)
   · intro ξ
     simp [g, hs, angular_neg, rational_star]
   · intro ξ hξ
-    simp only [g, hp ξ hξ, shift, form, angular_neg, ofReal_neg, mul_neg, neg_neg]
-    rw [show 2 * I * -(angular ξ : ℂ) * B = -(2 * (B : ℂ)) * (I * (angular ξ : ℂ)) by ring,
-      mul_comm (angular ξ : ℂ) I]
+    have ht : shift B (-angular ξ) = exp (-(2 * (B : ℂ)) * (I * (angular ξ : ℂ))) := by
+      rw [shift, ofReal_neg]
+      congr 1
+      ring
+    simp only [g, hp ξ hξ, ht, form, angular_neg, ofReal_neg, mul_neg, neg_neg]
+    rw [mul_comm (angular ξ : ℂ) I]
     ring
 
 theorem pairing_at_axis (B : ℝ) (a b : Probe) :

@@ -88,7 +88,7 @@ theorem physicalEntry_eq_actual (hB : 0 < B) (ha : Admissible z ρ)
   rw [physicalEntry_eq hr ha.hi hB,
     (scaled_physical hB ha hρ).entry hr ha.hi ha.hz (physical_mem hr ha.hi hB) hu,
     actualEntry, actualOperator, scaled_source ha, scaled_output ha,
-    map_smul, ContinuousLinearMap.smul_apply, smul_eq_mul]
+    map_smul, _root_.smul_apply, smul_eq_mul]
   rw [constantEdge, div_eq_mul_inv, mul_assoc]
 
 theorem fixedEntry_eq_actual (hB : 0 < B) (ha : Admissible z ρ)

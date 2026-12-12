@@ -61,8 +61,7 @@ def shift (B t : ℝ) : ℂ := exp (2 * I * (t : ℂ) * B)
 
 theorem shift_neg (B t : ℝ) : shift B (-t) = conj (shift B t) := by
   rw [shift, shift, ← exp_conj]
-  simp
-  <;> ring_nf
+  simp <;> ring_nf
 
 theorem shift_norm (B t : ℝ) : ‖shift B t‖ = 1 := by simp [shift, Complex.norm_exp]
 

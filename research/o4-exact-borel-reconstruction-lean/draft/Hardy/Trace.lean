@@ -409,7 +409,7 @@ theorem ae_eq_zero_Ioi_of_forall_halfPlaneLaplace_eq_zero {σ : ℝ → ℂ}
     · intro heq
       have h : x = 1 := by exact_mod_cast (show (x : ℂ) = 1 from heq)
       exact hx.ne' h
-    · rw [← ofReal_one, dist_comm, Complex.dist_ofReal, Real.dist_eq, abs_of_pos (sub_pos.mpr hx)]
+    · rw [← ofReal_one, dist_comm, dist_eq_norm_sub, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (sub_pos.mpr hx)]
       unfold x
       linarith
   have hint := integrable_dampedSlice hσ one_pos

@@ -49,14 +49,14 @@ def realVector (x : HalfLine) : HalfLine := (2 : ℂ)⁻¹ • (x + mirror x)
 theorem realVector_ae (x : HalfLine) : ∀ᵐ t ∂μ, realVector x t = ((x t).re : ℂ) := by
   filter_upwards [Lp.coeFn_smul ((2 : ℂ)⁻¹) (x + mirror x), Lp.coeFn_add x (mirror x),
     mirror_ae x] with t hs ha hm
-  rw [realVector, hs, Pi.smul_apply, smul_eq_mul, ha, Pi.add_apply, hm, Complex.add_conj]
+  rw [realVector, hs, Pi.smul_apply, smul_eq_mul, ha, Pi.add_apply, hm, Complex.add_conj, ofReal_mul, ofReal_ofNat]
   ring
 
 theorem test_realVector {a : ℝ} (ha : 0 < a) (x : HalfLine) :
     ⟪test ha, realVector x⟫_ℂ = ((⟪test ha, x⟫_ℂ).re : ℂ) := by
   have h := inner_mirror (test ha) x
   rw [mirror_test] at h
-  rw [realVector, inner_smul_right, inner_add_right, h, Complex.add_conj]
+  rw [realVector, inner_smul_right, inner_add_right, h, Complex.add_conj, ofReal_mul, ofReal_ofNat]
   ring
 
 def realOperator (T : HalfLine →L[ℂ] HalfLine) : HalfLine →L[ℂ] HalfLine :=
@@ -87,7 +87,7 @@ theorem realOperator_kernel {T : HalfLine →L[ℂ] HalfLine} {k : ℝ → ℂ}
     ← integral_add h₁ h₂.conj, ← integral_const_mul]
   refine integral_congr_ae ?_
   filter_upwards [mirror_ae x] with s he
-  rw [he, map_mul, conj_conj, ← add_mul, Complex.add_conj]
+  rw [he, map_mul, conj_conj, ← add_mul, Complex.add_conj, ofReal_mul, ofReal_ofNat]
   ring
 
 end
