@@ -24,8 +24,8 @@ uv run --no-project draft/tree.py
 本机单个待核验模块可由 `queue.py stage` 处理。脚本把当次源文件放在忽略的临时源码树，保持逻辑模块名，复用现有依赖。每次至多运行一项 Lean 命令，并经协调端指定的共享低优先队列。成功后可用 `tree.py promote` 将该文件移动到正式项目，程序先核对上次通过的字节哈希和直接依赖的位置。每次移动后同步更新文字说明、源文件链接和核验记录。未获准恢复批量编译前不遍历执行整图。
 
 ```sh
-uv run --no-project draft/queue.py stage O4.Sector.Reconstruction
-uv run --no-project draft/tree.py promote O4.Sector.Reconstruction
+uv run --no-project draft/queue.py stage O4.Gamma.Phase
+uv run --no-project draft/tree.py promote O4.Gamma.Phase
 ```
 
 独立环境按 [output 的恢复说明](../output/README.md)准备锁定工具链和依赖。将待编译模块按模块名对应的路径放进项目即可。例如 `O4.Borel.Angle` 位于 `output/O4/Borel/Angle.lean`。不需要原有共享路径或移植选取脚本。完整证明具备后还须处理顶层 Solution 的 Lake 目标、[最终核验文件](Final.lean)及锁定版 Comparator 验收。输入和当前已通过的分项均应保留。

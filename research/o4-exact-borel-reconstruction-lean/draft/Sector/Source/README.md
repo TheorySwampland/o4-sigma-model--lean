@@ -1,10 +1,10 @@
 # Sector draft interface
 
-**The eight continuation modules and the revised Reconstruction file here await verification.** They retain their intended `O4.Sector.*` import names. The [sector record](../STATUS.md) distinguishes them from the ten modules that have passed single-file checks.
+**The eight continuation modules here await verification.** They retain their intended `O4.Sector.*` import names. The [sector record](../STATUS.md) distinguishes them from the eleven modules that have passed single-file checks.
 
 ## Restoration
 
-Use the pinned unit's existing build directory and single queue when incremental verification resumes. Preserve the original `O4/Sector/` module paths. Restore the drafts only after their prerequisites are ready. Check the edited [Reconstruction](Reconstruction.lean) first.
+Use the pinned unit's existing build directory and single queue when incremental verification resumes. Preserve the original `O4/Sector/` module paths. Restore the drafts only after their prerequisites are ready. The revised [Reconstruction](../../../output/O4/Sector/Reconstruction.lean) has passed.
 
 | Order | Draft | Additional dependency | Result to check |
 | --- | --- | --- | --- |

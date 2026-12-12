@@ -49,3 +49,7 @@
 | [Operator argument](../input/manuscript/work/analytic-bridge.md) | [O4.Gevrey.Solves.uniform_disc](../output/O4/Borel/Upper.lean) | 条件。在切圆上给定两重逆下界、真实方程及算子和源的 Gevrey 界时，保留形式递推的所有阶 |
 
 [合并核验实录](check/Lateral.txt)列出 25 条声明的精确 Lean 类型和传递公理。局部半径、射线管延拓和物理区间等式是不同结论。
+
+## Reconstruction
+
+[Sector.Reconstruction](../output/O4/Sector/Reconstruction.lean) 把原稿 [Sector convergence](../input/manuscript/work/sector-convergence.md) 与 [Exact reconstruction](../input/manuscript/work/exact-reconstruction.md) 的离散消去接起来。`evalSector_flip` 通过反转全部有序分拆保留总阶。`physical_sum_of_solution` 在每个 B>0 使用题定的权，先证绝对收敛，后识别离散方程解。`reconstruction` 将三项轮廓修正与耗散求逆转成严格的压缩能量等式，仍须证明真实谱与端点前提。
