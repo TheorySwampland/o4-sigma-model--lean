@@ -7,7 +7,7 @@
 原稿 [Angular gluing and summability](../input/manuscript/work/borel-structure.md#angular-gluing-and-summability) 的换射线论证可作两种处理。
 
 * 直接换射线时，在正实部的两条固定射线 $\rho,\sigma$ 之间有 $|\rho x+\sigma y|\ge c(x+y)$，其中 $c=\min(\operatorname{Re}\rho,\operatorname{Re}\sigma)>0$。乘子有界，取绝对值后用半轴正 Carleman 算子即得跨射线的 $L^2$ 界。仅有 $O(x^{-1/2})$ 的点态控制足以消去小弧，但它的平方在原点不可积。
-* [Angle](../draft/Borel/Angle.lean) 采用固定射线和解析唯一性。取 $0<d<\pi/2$，令 $c=\cos d$、$t=\sin d$、$a=\min(c,t)/2$、$\eta=a/2$，再取 $z_\pm=e^{-id}(\pm a+i)$。则 $\operatorname{Re}z_\pm=t\pm ac>0$，$\operatorname{Im}z_\pm=c\mp at>\eta$。写 $e^{-id}u=x+iy$。相切圆盘 $\operatorname{Re}(e^{id}/u)>1/R$ 上有 $x>0$ 且 $|u|<R$，所以
+* [Angle](../output/O4/Borel/Angle.lean) 采用固定射线和解析唯一性。取 $0<d<\pi/2$，令 $c=\cos d$、$t=\sin d$、$a=\min(c,t)/2$、$\eta=a/2$，再取 $z_\pm=e^{-id}(\pm a+i)$。则 $\operatorname{Re}z_\pm=t\pm ac>0$，$\operatorname{Im}z_\pm=c\mp at>\eta$。写 $e^{-id}u=x+iy$。相切圆盘 $\operatorname{Re}(e^{id}/u)>1/R$ 上有 $x>0$ 且 $|u|<R$，所以
     $$
     \max_\pm \operatorname{Im}(uz_\pm)=x+a|y|\ge a|u|>\eta|u|.
     $$

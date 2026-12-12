@@ -53,3 +53,7 @@
 ## Reconstruction
 
 [Sector.Reconstruction](../output/O4/Sector/Reconstruction.lean) 把原稿 [Sector convergence](../input/manuscript/work/sector-convergence.md) 与 [Exact reconstruction](../input/manuscript/work/exact-reconstruction.md) 的离散消去接起来。`evalSector_flip` 通过反转全部有序分拆保留总阶。`physical_sum_of_solution` 在每个 B>0 使用题定的权，先证绝对收敛，后识别离散方程解。`reconstruction` 将三项轮廓修正与耗散求逆转成严格的压缩能量等式，仍须证明真实谱与端点前提。
+
+## Angle
+
+[Angle.two_scales](../output/O4/Borel/Angle.lean) 按 [两尺度补证](BRIDGE.md#两个尺度覆盖相切圆盘) 选择角度相关的两个第一象限复数，用两个开凸锥的并覆盖相切圆盘。 `Angle.match_on_overlap` 只需同一短正实段上的匹配。 `HasConeExpansion.upper` 的输入仍要求固定尺度上的全纯 Gevrey 估计和独立的物理区间实解析性，结论可直接接 `HasUpperGevrey.isUpperSum`。

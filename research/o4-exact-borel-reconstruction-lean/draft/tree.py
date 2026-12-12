@@ -5,6 +5,7 @@ This is an inventory tool. It never calls Lean, Lake, or the network.
 from functools import cache
 from hashlib import sha256
 from pathlib import Path
+import os
 import re
 import sys
 
@@ -92,6 +93,20 @@ def record(module):
     path.with_suffix('.checked').write_text(sha256(path.read_bytes()).hexdigest())
 
 
+def update_links(old, dest):
+    """Keep relative links to a moved source in the unit's working notes."""
+    for base in (draft,unit/'work',project):
+        for doc in base.rglob('*.md'):
+            if any(k in doc.parts for k in ('.lake','.cache')):
+                continue
+            before = doc.read_text()
+            prior = os.path.relpath(old,doc.parent)
+            after = before.replace(']('+prior+')',']('+os.path.relpath(dest,doc.parent)+')')
+            after = after.replace(']('+prior+'#',']('+os.path.relpath(dest,doc.parent)+'#')
+            if before != after:
+                doc.write_text(after)
+
+
 def promote(module):
     file = pending_files()[module]
     dest = project/rel(module)
@@ -103,6 +118,7 @@ def promote(module):
             raise ValueError(f'Move {imp} first')
     dest.parent.mkdir(parents=True, exist_ok=True)
     file.rename(dest)
+    update_links(file,dest)
     print(file.relative_to(unit),'->',dest.relative_to(unit))
 
 

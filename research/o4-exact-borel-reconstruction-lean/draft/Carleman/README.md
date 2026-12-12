@@ -64,9 +64,9 @@ theorem existsUnique_perturbativeBasis : ∃! p : WeightedBasis, IsPerturbativeB
 | 10 | [Remainder](Remainder.lean) | 8、[Gevrey.Bound](../../output/O4/Gevrey/Bound.lean) | `upperCone_window`、`HasProfile.expansion_bounds` |
 | 11 | [Equation](Equation.lean) | 9、10、[Borel.Upper](../../output/O4/Borel/Upper.lean) 的 `O4.Gevrey.Estimate` 和 `Solves.uniform` | `actualOperator_estimate`、`stable_inverse`、`actualOperator_small` |
 | 12 | [Gevrey](Gevrey.lean) | 11 | `actualEntry_on_cone_regular`、`actualEntry_on_cone` |
-| 13 | [Cone](Cone.lean) | 12、[Borel.Angle 草稿](../Borel/Angle.lean) | `entry_hasConeExpansion` |
+| 13 | [Cone](Cone.lean) | 12、[Borel.Angle](../../output/O4/Borel/Angle.lean) | `entry_hasConeExpansion` |
 
-外部接口仍有待验收依赖。第 7 步引用的 `O4.Gamma.Sector`、第 13 步引用的 `O4.Borel.Angle` 都在草稿区。第 11 步引用的 `O4.Borel.Upper` 需先由该模块的维护端确认。第 1 步也用于 [Sector.Physical](../Sector/Source/Physical.lean) 的复参数 $L^\infty$ 权重。第 4、9 步分别供 [Sector.Scale](../Sector/Source/Scale.lean) 与 [Sector.Matching](../Sector/Source/Matching.lean) 使用。此顺序不要求 Carleman 先导入任何 Sector 的实际射线方程。
+外部接口仍有待验收依赖。第 7 步引用的 `O4.Gamma.Sector` 仍在草稿区。第 11、13 步使用的 `O4.Borel.Upper` 与 `O4.Borel.Angle` 已分别通过单模块验收。第 1 步也用于 [Sector.Physical](../Sector/Source/Physical.lean) 的复参数 $L^\infty$ 权重。第 4、9 步分别供 [Sector.Scale](../Sector/Source/Scale.lean) 与 [Sector.Matching](../Sector/Source/Matching.lean) 使用。此顺序不要求 Carleman 先导入任何 Sector 的实际射线方程。
 
 ## 数学接口和原稿映射
 
@@ -78,7 +78,7 @@ theorem existsUnique_perturbativeBasis : ∃! p : WeightedBasis, IsPerturbativeB
 4. **参数解析性。** 在局部球上以同一 $L^p$ 函数 $g(x)$ 控制代表的范数。两次 Schwarz 引理应用于函数及其差商，得到导数上界 $2g(x)/r$ 和余项上界 $4|h|^2g(x)/r^2$。差商的可测极限给出导数代表。该方案包括 $p=\infty$，并允许每个固定参数的代表等式各有不同的零测例外集。
 5. **实际数据。** 三个标量函数分别是 $a(t)=4^tR(t)$、$(\alpha-t)^{-1}$ 和 $a(t)/(\pi(\beta-t))$。输入与输出使用 $L^2$，核权重使用 $L^\infty$。`Admissible` 要求 $\Re z>0$、$\Im \rho>0$、$2\log 2\,|\rho|<\Re z/2$。$\mathrm{actualOperator}=I+M_zCW$，其中 $W$ 乘以 $M_z(x)a(\rho x)$。`actualEntry` 保留 $1/(\alpha+\beta)$，正阶项为 $\rho$ 乘输出与实际解的双线性配对。
 6. **小耦合域。** $0<\eta<\Im z$ 时，$\eta|u|<\Im(uz)$ 给出 $\sin(\arg(uz))>\eta/|z|$。由正弦的两侧上界得到角裕量 $\delta=\eta/|z|$。取 $|u|<\Re z/(8\log 2\,|z|)$ 可保留权重 $e^{-\Re z\,x/4}$。三种 Taylor 余项同受 $A(2|z|)^n|u|^n x^n e^{-\Re z\,x/4}$ 控制，进而得到 $L^2$、$L^\infty$ 两种范数下的 $AB^n n! |u|^n$ 型界。取 $n=1$ 再缩小半径保证逆算子有界，三角方程的余项估计与双线性配对使所有阶均受控。
-7. **拼接。** `actualEntry_on_cone_regular` 先给所有标号共用的半径，再给 `actualEntry` 的可微性和原 `formalCoeff` 的 `HasUniformGevrey1On`。第 13 步仅假设每条第一象限射线在某个正实初段上等于同一独立的实参数函数，取两个半径的最小值后给 `HasConeExpansion`。[Borel.Angle](../Borel/Angle.lean) 的 `HasConeExpansion.upper` 还需要该函数在完整物理区间解析。这里只将伸缩应用到初段，没有将小耦合条件扩展到整个正快度轴。
+7. **拼接。** `actualEntry_on_cone_regular` 先给所有标号共用的半径，再给 `actualEntry` 的可微性和原 `formalCoeff` 的 `HasUniformGevrey1On`。第 13 步仅假设每条第一象限射线在某个正实初段上等于同一独立的实参数函数，取两个半径的最小值后给 `HasConeExpansion`。[Borel.Angle](../../output/O4/Borel/Angle.lean) 的 `HasConeExpansion.upper` 还需要该函数在完整物理区间解析。这里只将伸缩应用到初段，没有将小耦合条件扩展到整个正快度轴。
 
 ## 复用位置与后续验收
 

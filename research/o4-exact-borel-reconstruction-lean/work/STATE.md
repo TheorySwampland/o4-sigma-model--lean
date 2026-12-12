@@ -53,3 +53,7 @@
 ## 04:17 UTC
 
 由草稿区转入 [Sector.Reconstruction](../output/O4/Sector/Reconstruction.lean) 434 行，单模块验收成功，耗时约 188 秒，包含队列等待。它对题定留数拆分、负标签翻转与全部扇区给出了压缩观测量等式。仍以实部正下界、模式有界、合成向量的坐标恒等式与三项源或对角修正为前提。后续将与投影方程合并审计。`output/O4/` 累计 5,233 行。本轮沿用现有 olean 和单一共享低优先队列，未批量启动。
+
+## 04:23 UTC
+
+[O4.Borel.Angle](../output/O4/Borel/Angle.lean) 的 218 行已独立验收，先前两尺度覆盖的数学补证现已落实为 `Angle.two_scales`、`Angle.match_on_overlap` 和 `HasConeExpansion.upper`。第一次检查发现三处接口错误，修正后的单项复核含等待约 102 秒，未报告警告。当前仅角域与拼接定理通过，达到每个固定尺度的 Gevrey 估计仍需核验。累计 O4 约 5,451 行。

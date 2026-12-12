@@ -1,0 +1,54 @@
+"""Extract the last successful local check for each distributed Lean module."""
+from pathlib import Path
+from hashlib import sha256
+import shlex
+from tree import compiled, project, local, draft, unit
+
+
+def results():
+    records = {}
+    for line in (draft/'.cache/queue.tsv').read_text().splitlines():
+        when, seconds, code, raw = line.split('\t',3)
+        if code != '0':
+            continue
+        cmd = shlex.split(raw)
+        if cmd[:2] == ['lake','build']:
+            key = cmd[2]
+        elif '-o' in cmd:
+            out = Path(cmd[cmd.index('-o')+1])
+            if not out.is_absolute():
+                out = project/out
+            key = '.'.join(out.relative_to(compiled).with_suffix('').parts)
+        else:
+            continue
+        records[key] = (when,seconds)
+    return records
+
+
+def inventory():
+    data = results()
+    lines = ['module\tutc\tseconds_including_shared_wait\tlines\tcurrent_source_sha256\tstatus']
+    for file in sorted(project.glob('*/**/*.lean')):
+        relative = file.relative_to(project)
+        if relative.parts[0] not in local:
+            continue
+        module = '.'.join(relative.with_suffix('').parts)
+        when,seconds = data.get(module,('-','-'))
+        obj = (compiled/relative).with_suffix('.olean')
+        status = 'checked'
+        if not obj.is_file() or when=='-':
+            status = 'no successful local record'
+        elif file.stat().st_mtime > obj.stat().st_mtime:
+            status = 'source newer than checked olean'
+        lines.append('\t'.join([module,when,seconds,str(len(file.read_bytes().splitlines())),
+                                sha256(file.read_bytes()).hexdigest(),status]))
+    return lines
+
+
+if __name__ == '__main__':
+    table = inventory()
+    for row in table[1:]:
+        if not row.endswith('\tchecked'):
+            print(row)
+    print(len(table)-1,'project modules')
+    (unit/'work/check/Build.tsv').write_text('\n'.join(table)+'\n')

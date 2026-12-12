@@ -35,11 +35,11 @@ def cone (z : ℂ) (η r : ℝ) : Set ℂ :=
 theorem cone_open (z : ℂ) (η r : ℝ) : IsOpen (cone z η r) :=
   (isOpen_lt continuous_norm continuous_const).inter
     (isOpen_lt (continuous_const.mul continuous_norm)
-      (continuous_id.mul continuous_const).im)
+      (Complex.continuous_im.comp (continuous_id.mul (show Continuous (fun _ : ℂ ↦ z) from continuous_const))))
 
 theorem cone_real {z : ℂ} {η r : ℝ} (hi : η < z.im) {v : ℝ} (hv : v ∈ Ioo 0 r) :
     (v : ℂ) ∈ cone z η r := by
-  simp only [cone, mem_setOf_eq, Complex.norm_real, Real.norm_of_nonneg hv.1.le, mul_im, ofReal_re, ofReal_im, zero_mul, add_zero]
+  simp only [cone, mem_ofPred_eq, Complex.norm_real, Real.norm_of_nonneg hv.1.le, mul_im, ofReal_re, ofReal_im, zero_mul, add_zero]
   exact ⟨hv.2, (mul_comm η v).trans_lt (mul_lt_mul_of_pos_left hi hv.1)⟩
 
 theorem cone_convex (z : ℂ) {η : ℝ} (hη : 0 < η) (r : ℝ) :
@@ -83,7 +83,7 @@ theorem match_on_overlap {U V : Set ℂ} {f g : ℂ → ℂ}
   obtain ⟨htd,htε⟩ := lt_min_iff.mp ht'
   refine ⟨(t : ℂ), ⟨(he t ⟨hb.1.trans ht, htd⟩).2, ?_⟩, ?_⟩
   · exact fun h ↦ ht.ne' (ofReal_injective h)
-  · rw [Complex.dist_ofReal, Real.dist_eq, abs_of_neg (sub_neg.mpr ht)]
+  · rw [dist_eq_norm_sub, ← Complex.ofReal_sub, Complex.norm_real, Real.norm_eq_abs, abs_of_neg (sub_neg.mpr ht)]
     linarith
 
 theorem glue {U V : Set ℂ} {f g : ℂ → ℂ} {c : ℕ → ℂ}
@@ -159,7 +159,7 @@ theorem two_scales {θ : ℝ} (hθ : θ ∈ Ioo 0 (Real.pi/2)) :
     have hr' := lt_min hr hs
     obtain ⟨hu₁,hu₂⟩ := lt_min_iff.mp (norm_lt_of_mem_borelDisc hr' hu)
     have hv : p * u ∈ borelDisc 0 (min r s) := mem_borelDisc_rotate_iff.mp hu
-    have hv0 := (one_div_pos.mpr hr').trans hv.2
+    have hv0 := (one_div_pos.mpr hr').trans (mem_borelDisc_iff.mp hv).2
     simp only [ofReal_zero, zero_mul, exp_zero, one_div, inv_re] at hv0
     have hpos : 0 < (p*u).re := by
       by_contra! h

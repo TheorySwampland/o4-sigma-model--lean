@@ -81,3 +81,9 @@ theorem sector_borel_germ (n : ℕ) :
 * [Dissipative](O4/Sector/Dissipative.lean) proves strict norm contraction for the discrete transfer built from a self-adjoint operator with a positive lower bound. [Gap](O4/Sector/Gap.lean) and [Compression](O4/Hankel/Compression.lean) give sufficient conditions involving compactness and analytic extension. [Decay](O4/Bethe/Decay.lean) proves positivity, integrability, a quadratic decay bound and total mass one for the Bethe kernel.
 
 The existence of the local Borel germ does not supply the all-direction analytic extension, the physical coercivity bound, or the energy identity. See the research unit's status log for the verified frontier.
+
+## From two cones to a tangent disc
+
+[Angle](O4/Borel/Angle.lean) reduces the all-direction analytic criterion to estimates on **fixed first-quadrant scales**. The two scales for a given direction d are exp(−id)(±a+i), with a = min(cos d, sin d)/2. The corresponding open convex domains overlap on a positive real interval, so holomorphic uniqueness pastes the two representatives. No estimate at zero angle is assumed. See [the derivation](../work/BRIDGE.md) and the exact hypotheses in `HasConeExpansion.upper`.
+
+[Reconstruction](O4/Sector/Reconstruction.lean) establishes a separate conditional theorem. For bounded modes and a self-adjoint continuum operator with a positive real-part bound, the prescribed residue weights and endpoint identities yield the sector-order absolute sum and the exact compressed scalar. The identification of this scalar with the independent physical observable still needs the Fourier trace.

@@ -24,3 +24,7 @@
 * [Gamma 候选清单](../input/upstream/gamma.sha256) 反映候选导入闭包。[缩减清单](../input/upstream/gamma-selection.sha256)只选用 GammaReflection 及 SectorBounds。其余 GammaRatio 导入不构成项目依赖。实轴相位可用 Euler 有限乘积的代数递推另证。
 
 在研究单元目录运行 `uv run --no-project draft/upstream.py` 可从原提交提取主清单，附加 `gamma` 提取缩减清单。运行 `uv run --no-project draft/halfplane.py` 提取半平面片段。上述脚本供出处复核，正常恢复直接使用项目内源码。
+
+## 声明复核
+
+04:24 UTC 本机 Comparator 的 HEAD 进到 `41b69a05b610ec9399c26c761bac8edb16fb6721`。相对 `72201c4` 仅更新其它题目的验收状态及汇总文件。用 `git show` 与 `cmp` 分别核对了两个提交的 #62 Definition 和 Challenge，均与输入归档逐字节相同。输出项目的 Definition 与锁定原件一致。工具链、依赖锁和 #62 题目目录没有变化，验收版本仍固定为 Owner 指定的 `72201c4`。
