@@ -38,4 +38,8 @@
 
 ## 散列清单
 
-`work/check/Source.sha256` 中 `draft/queue.py` 一行随锁路径改写更新，其余各行与 `9d9912d` 的交付相同；重验那次交付时从该提交导出。
+`work/check/Source.sha256` 中 `draft/queue.py` 一行随全机锁的撤销更新，其余各行与 `9d9912d` 的交付相同；重验那次交付时从该提交导出。
+
+## 旧路径
+
+记录中的全机锁（`ising.lock`、`analysis.lock`、`proof.lock`）是 2026-12-12 的临时安排，已撤销，编译与核验不再加全机锁。

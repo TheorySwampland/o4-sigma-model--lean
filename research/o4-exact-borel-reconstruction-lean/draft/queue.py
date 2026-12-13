@@ -42,11 +42,8 @@ with (cache / 'lean.lock').open('a') as lock:
             out.parent.mkdir(parents=True, exist_ok=True)
             cmd.extend(['-o',str(out)])
         cmd += args
-    # The shared M2 has a single low-priority queue. Use only for necessary short checks.
-    # Only the holder of the local lock may wait for that shared queue.
-    prefix = ['/usr/bin/lockf', '-k',
-              str(Path.home() / 'Project/Research/research-task/.state/lock/lean.lock'),
-              '/usr/bin/nice','-n','12','/usr/bin/env','LEAN_NUM_THREADS=1']
+    # Run each command at low priority with one Lean thread.
+    prefix = ['/usr/bin/nice','-n','12','/usr/bin/env','LEAN_NUM_THREADS=1']
     prior = resource.getrusage(resource.RUSAGE_CHILDREN)
     code = subprocess.call(prefix + cmd)
     after = resource.getrusage(resource.RUSAGE_CHILDREN)
