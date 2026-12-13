@@ -86,7 +86,7 @@ $$
 
 ## 四个归约条件 / The four hypotheses
 
-稿件版本为 `o4-sigma-model@461ff0a`。对照 `research-discussion/zoo/lean/review/borel-paper.md` 的独立审读，读取时 SHA-256 为 `470fc76ff628c8c191a54b45d7af98fe1620d9917311c5d59158a1b7f5dc43bb`。本节以[归约的 Lean 类型](check/Reduction.txt)为准。下表是对应关系，编译进度见[状态](STATE.md)。
+稿件版本为 `o4-sigma-model@461ff0a`。对照 `research-task/task/research-swarm/lean/review/borel-paper.md` 的独立审读，读取时 SHA-256 为 `470fc76ff628c8c191a54b45d7af98fe1620d9917311c5d59158a1b7f5dc43bb`。本节以[归约的 Lean 类型](check/Reduction.txt)为准。下表是对应关系，编译进度见[状态](STATE.md)。
 
 | 前提 | 论文中的量 | Formal identification |
 | --- | --- | --- |

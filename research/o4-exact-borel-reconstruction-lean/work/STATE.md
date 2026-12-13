@@ -40,7 +40,7 @@
 
 第四批经 Lean 核验新增 533 行，含 `O4.Carleman.Entry` 的原题逐阶读出、`O4.Gamma.Remainder` 的几何界、`O4.Bethe.Decay` 的正性与总质量、`O4.Borel.Germ` 的移位导数 Borel 芽。完整逐项公理待本轮合并检查。读出和核系数界无额外假设。一般幂级数的芽收敛仍以阶乘界为前提。
 
-自 03:50 UTC 起按 Owner 降优先指令，四个子端停止发起编译。核对单元锁、子进程和共享锁持有者后，仅撤回本端未启动的旧请求。03:51:34 的退出码 −15 对应等待旧锁的包装进程，AnalyticLp 没有启动 Lean。未打断运行中的核验。现在仅由主端提交确需短验收的单个命令，前缀见 [queue.py](../draft/queue.py) 中的 `ising.lock` 与 `nice -n 12`。全编与整套重放暂缓。旧时段累计经过时间含锁等待，11:55 UTC+8 的共享周额度 46%，仅用于停机条件。
+自 03:50 UTC 起按 Owner 降优先指令，四个子端停止发起编译。核对单元锁、子进程和共享锁持有者后，仅撤回本端未启动的旧请求。03:51:34 的退出码 −15 对应等待旧锁的包装进程，AnalyticLp 没有启动 Lean。未打断运行中的核验。现在仅由主端提交确需短验收的单个命令，前缀见 [queue.py](../draft/queue.py) 中的 `research-task/.state/lock/lean.lock` 与 `nice -n 12`。全编与整套重放暂缓。旧时段累计经过时间含锁等待，11:55 UTC+8 的共享周额度 46%，仅用于停机条件。
 
 [Bethe 后续](../draft/Bethe/Physical.md)与[Gamma 后续](../draft/Gamma/STATUS.md)单独列出已验证和待验证范围。后续所需的 [SectorBounds](../output/TauCeti/Analysis/Complex/SectorBounds.lean) 保留在草稿区。上游半平面逆定理的[移植](../output/O4/Hardy/Trace.lean)也在草稿区。使用指数衰减的垂直切片与 Fourier 唯一性代替矩的确定性证明，目前未验收。
 
@@ -203,7 +203,7 @@
 | 05:21:12 | 独立导出 Solution | 76.66 | 23.653 |
 | 05:23:10 | 两份导出送默认 Comparator | 100.69 | 92.087 |
 
-四项均在指定的 ising.lock、nice 12、LEAN_NUM_THREADS=1 下单独执行。报告中解析依赖、构建和导出为 `skipped`，因为输入就是已分别生成的两份原始导出。声明、公理和默认内核三项均实际执行。按固定版仓内 macOS 流程使用 `--inadvisably-no-sandbox`，报告为 `sandboxed: false`。使用共享缓存。按 Owner 降优先安排及协调端指示，没有全量重建、整套重放或 `--paranoid` 外部检查器结果。没有据共享账号额度计算本端消耗。
+四项均在指定的 research-task/.state/lock/lean.lock、nice 12、LEAN_NUM_THREADS=1 下单独执行。报告中解析依赖、构建和导出为 `skipped`，因为输入就是已分别生成的两份原始导出。声明、公理和默认内核三项均实际执行。按固定版仓内 macOS 流程使用 `--inadvisably-no-sandbox`，报告为 `sandboxed: false`。使用共享缓存。按 Owner 降优先安排及协调端指示，没有全量重建、整套重放或 `--paranoid` 外部检查器结果。没有据共享账号额度计算本端消耗。
 
 ## 05:30 UTC
 

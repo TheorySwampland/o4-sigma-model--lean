@@ -45,7 +45,7 @@ with (cache / 'lean.lock').open('a') as lock:
     # The shared M2 has a single low-priority queue. Use only for necessary short checks.
     # Only the holder of the local lock may wait for that shared queue.
     prefix = ['/usr/bin/lockf', '-k',
-              '/Users/Reiko/Project/Research/research-discussion/zoo/resource/ising.lock',
+              str(Path.home() / 'Project/Research/research-task/.state/lock/lean.lock'),
               '/usr/bin/nice','-n','12','/usr/bin/env','LEAN_NUM_THREADS=1']
     prior = resource.getrusage(resource.RUSAGE_CHILDREN)
     code = subprocess.call(prefix + cmd)

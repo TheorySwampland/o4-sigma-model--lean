@@ -1,6 +1,6 @@
 # 上游核对
 
-2026-12-12 UTC 查阅 research-discussion 的 `zoo/lean/review/{solved-core,statement,upstream}.md` 及 `zoo/lean/screen/{core,upstream}.md`，对照本机源码索引、上游默认分支、原稿和本题类型。未在核对范围内找到整题外部证明。这不排除异名或未公开工作。
+2026-12-12 UTC 查阅 research-task 的 `task/research-swarm/lean/review/{solved-core,statement,upstream}.md` 及 `task/research-swarm/lean/screen/{core,upstream}.md`，对照本机源码索引、上游默认分支、原稿和本题类型。未在核对范围内找到整题外部证明。这不排除异名或未公开工作。
 
 * [BBV v2](https://arxiv.org/html/2501.16435v2) 式 57、59 给系数，式 88 后将物理重构列为假设。此前的 [O(4) 解析复苏](https://arxiv.org/abs/2111.15390) 讨论大阶与近邻奇点。[Ricci 第 9 节](https://arxiv.org/abs/2611.17352) 的可解模型与这里的 Bethe 方程不同。
 * [OpenAI](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68) 的格点 O(4) 质量渐近与全正密度 Bethe 能量分属不同问题。未在 [Anthropic](https://github.com/anthropics/formal-math/tree/6bb031d7ecd6f25331359cd20e5d4333f389da9b) 或 [DeepMind](https://github.com/google-deepmind/formal-papers/tree/6fbdced1be1cb1154052f19f5ca64052e32dc819) 题录中找到对应完整解。三仓及 Comparator 的 HEAD 已用 `git ls-remote` 核对。Atlas 上游为 `a722fedb`，screen/core 的逐题比较记 #62 相对原快照未变。
