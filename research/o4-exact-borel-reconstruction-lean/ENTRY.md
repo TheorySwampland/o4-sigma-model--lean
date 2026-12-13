@@ -38,7 +38,7 @@
 
 ## 散列清单
 
-`work/check/Source.sha256` 中 `draft/queue.py` 一行随全机锁的撤销更新，其余各行与 `9d9912d` 的交付相同；重验那次交付时从该提交导出。
+`work/check/Source.sha256` 中 `draft/queue.py` 一行随全机锁的撤销更新，其余各行与 `b8ea4c2` 的交付相同；重验那次交付时从该提交导出。
 
 ## 旧路径
 

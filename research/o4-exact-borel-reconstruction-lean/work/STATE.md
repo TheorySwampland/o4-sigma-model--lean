@@ -207,7 +207,7 @@
 
 ## 05:30 UTC
 
-完整证明及验收实录固定在 `fad92343aa6ffa4cd594018678f6dc617a95de1a`。归档、依赖许可和离线检查补充固定在 `9d9912d455ac3e41e9c95fd58bda5be760cb68e1`，两者之间全部正式 Lean 源码、类型记录和 Comparator 判定均未变化。
+完整证明及验收实录固定在 `de0f505f184c555ed94e7f7ffa70d1fdaf7178af`。归档、依赖许可和离线检查补充固定在 `b8ea4c25b0fa09c6cb6382198de443c505eba018`，两者之间全部正式 Lean 源码、类型记录和 Comparator 判定均未变化。
 
 从第二个提交仅导出本单元 252 个文件到独立目录。确认该目录没有 `output/.lake` 和 `draft/.cache`。执行 `uv run --offline --no-project draft/verify.py`、`uv run --offline --no-project draft/tree.py`、`shasum -a 256 -c work/check/Source.sha256`。核对结果为 220 个交付散列全部吻合，25 个上游选用文件中 3 个经过改写，主定理依赖图中 107 个文件全部位于正式项目。题面和原定义再次与 `72201c4` 的 Git blob 逐字节比较相同。检查本地说明中的相对文件链接未发现断链。
 
