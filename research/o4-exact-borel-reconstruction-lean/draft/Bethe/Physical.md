@@ -12,7 +12,7 @@ The density is the independently constructed solution of the Atlas equation, at 
 
 ## Convention / 约定
 
-For an angular frequency $\omega$ we use $\widetilde f(\omega)=\int_{\mathbb R}e^{i\omega x}f(x)\,dx$. This is Mathlib's inverse Fourier transform at $\omega/(2\pi)$. Set $s=-i\omega$ and $g(s)=G_+(is)$. In [BBV §3](../../input/manuscript/input/arxiv-2501.16435v2/source/paper_compact_plain2.tex#L574) the modified source is $e^x\mathbf 1_{x\le B}/2$ plus its reflection. The right exterior term is
+For an angular frequency $\omega$ we use $\widetilde f(\omega)=\int_{\mathbb R}e^{i\omega x}f(x)\,dx$. This is Mathlib's inverse Fourier transform at $\omega/(2\pi)$. Set $s=-i\omega$ and $g(s)=G_+(is)$. In [BBV §3](../../input/manuscript/input/arxiv-2501.16435v2/README.md) the modified source is $e^x\mathbf 1_{x\le B}/2$ plus its reflection. The right exterior term is
 $$
 R(x)=\mathbf 1_{x>B}\left[-(K*\chi)(x)-e^{-x}/2\right].
 $$
@@ -40,7 +40,7 @@ Here $X(\omega)=Q(-i\omega)$ and $U(s)=1/(1-s)-Q(s)$ away from $s=1$. The value 
 | [Hardy criterion](../../output/O4/Bethe/Exterior.lean) | `RightHalfPlaneDecay.hardy`, `regularPart_decay`, `projector_equation`, `projector_observable` | Generic conditional lemmas for a simple pole and two projections / 单极点与两种投影的条件引理 |
 | [Transform](../../output/O4/Bethe/Physical.lean) | `tail_decay`, `interiorMoment_decay`, `exteriorMoment_decay`, `exteriorMoment_holder` | One integration by parts and every fractional moment of order $0\le p<1$ / 分部积分与分数阶矩 |
 | [Physical](../../output/O4/Bethe/Physical.lean) | `normalizedDensity_one`, `normalizedDensity_split`, `regularQ_boundary` | The real-axis equation and the energy normalization / 实轴分解与能量归一化 |
-| [Boundary](../../output/O4/Bethe/Boundary.lean) | `physical_boundary_data`, `physical_cauchy`, `physical_equation`, `physical_observable` | Both Hardy inputs, [BBV Eq. intX](../../input/manuscript/input/arxiv-2501.16435v2/source/paper_compact_plain2.tex#L632), and the opposite projection / 两个 Hardy 边值、物理积分方程与反向投影 |
+| [Boundary](../../output/O4/Bethe/Boundary.lean) | `physical_boundary_data`, `physical_cauchy`, `physical_equation`, `physical_observable` | Both Hardy inputs, [BBV Eq. intX](../../input/manuscript/input/arxiv-2501.16435v2/README.md), and the opposite projection / 两个 Hardy 边值、物理积分方程与反向投影 |
 | [Endpoint estimate](Source/Endpoint.lean) | `physicalQ_near`, `physicalQ_far` | Uniform closed-half-plane versions of the [manuscript bounds](../../input/manuscript/work/exact-reconstruction.md#L119) / 手稿中原点与无穷远估计的闭半平面版本 |
 | [Sample](Source/Sample.lean) | `weightedSample_mem`, `weightedSample_eq_vector` | The weighted even-node vector and its conditional adjoint representation / 偶数节点的加权向量，及假定已有半直线表示时的伴随公式 |
 
