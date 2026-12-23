@@ -9,3 +9,7 @@ Files pinned by recorded hashes, patches and raw records in this repository keep
 Files whose SHA-256 or Git blob hash is recorded elsewhere keep their original bytes, so some of their relative links no longer open:
 
 * Copies under `input/` keep the links of their originals. Read such a link from the folder of the original, which the `README.md` or the manifest of that input names.
+
+## Removed paper copies
+
+On 2026-12-18 copies of papers under `research/o4-exact-borel-reconstruction-lean/input/` were replaced with source notes. The checksum list [`work/check/Source.sha256`](research/o4-exact-borel-reconstruction-lean/work/check/Source.sha256) is unchanged and still records them, so 18 of its entries do not match the current files. They match commit [`c78b08891809`](https://github.com/TheorySwampland/o4-sigma-model--lean/tree/c78b0889180964b3f634469ad1804117acfe641a/research/o4-exact-borel-reconstruction-lean/input).
