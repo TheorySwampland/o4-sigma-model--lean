@@ -4,7 +4,7 @@ This note develops an analytic identification of the frozen formal basis with up
 
 ## Source and convention
 
-The formal equation and scalar output are BBV 2025, equations (57) and (59), in the [version-locked source](../input/arxiv-2501.16435v2/source/paper_compact_plain2.tex). For O(4), $a=b=0$ and $L=-2\log 2$.
+The formal equation and scalar output are BBV 2025, equations (57) and (59), in the [version-locked source](../input/arxiv-2501.16435v2/README.md). For O(4), $a=b=0$ and $L=-2\log 2$.
 
 Write $R(\kappa)=H(-\kappa)/H(\kappa)$. The gamma reflection formula gives
 

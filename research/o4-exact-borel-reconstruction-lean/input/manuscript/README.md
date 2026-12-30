@@ -10,7 +10,7 @@ The main new mechanism is a dissipative Hankel representation. Its real part is 
 
 | File | Role |
 | --- | --- |
-| [ENTRY.md](ENTRY.md) | Research instruction and scope |
+| [ENTRY.md](../../ENTRY.md) | Research instruction and scope |
 | [Input](input/README.md) | Version-locked question and reference authority |
 | [Result](output/result.md) | Theorem statement, proof architecture, and scope |
 | [Borel identification](work/borel-structure.md) | Weighted Carleman equation, Gevrey estimate, and upper lateral germ |

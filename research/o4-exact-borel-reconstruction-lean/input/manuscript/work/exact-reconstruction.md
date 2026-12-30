@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This note supplies the exact-equation identification after the local Borel identification and the all-positive-$B$ operator estimates. It uses the Wiener–Hopf transformation of the independently specified finite-interval equation, not the reconstruction assumption in BBV §4.2. The relevant exact formulas are in [BBV 2025, §3](../input/arxiv-2501.16435v2/source/paper_compact_plain2.tex), at the labels `eq:intX`, `eq:Qeq`, `eq:Onm`, and the coinciding-label formula `eq:Waa`.
+This note supplies the exact-equation identification after the local Borel identification and the all-positive-$B$ operator estimates. It uses the Wiener–Hopf transformation of the independently specified finite-interval equation, not the reconstruction assumption in BBV §4.2. The relevant exact formulas are in [BBV 2025, §3](../input/arxiv-2501.16435v2/README.md), at the labels `eq:intX`, `eq:Qeq`, `eq:Onm`, and the coinciding-label formula `eq:Waa`.
 
 Together with the other notes this is an exploratory proof, awaiting independent review.
 

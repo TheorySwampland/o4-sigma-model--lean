@@ -19,7 +19,7 @@ $$
 
 Thus every partial series at fixed perturbative order has radius at least one in the problem's specified variable. The argument bounds the sum of the absolute values of the individual path contributions before cancellations. It does not establish that the radius is exactly one, the observed inverse-square decay, or the convergence of the sum after Borel resummation. The constants in the argument depend on the perturbative order without a bound adequate for Borel summation.
 
-The source is [BBV 2025](../input/arxiv-2501.16435v2/source/paper_compact_plain2.tex), especially the formal definitions around source lines 748–776 and the differential identities around lines 830–846. The complete formal input, including the master function used below, remains the pinned one; no integration constant is chosen from these identities. This is a research derivation awaiting independent review.
+The source is [BBV 2025](../input/arxiv-2501.16435v2/README.md), especially the formal definitions around source lines 748–776 and the differential identities around lines 830–846. The complete formal input, including the master function used below, remains the pinned one; no integration constant is chosen from these identities. This is a research derivation awaiting independent review.
 
 ## Hilbert matrix estimate
 

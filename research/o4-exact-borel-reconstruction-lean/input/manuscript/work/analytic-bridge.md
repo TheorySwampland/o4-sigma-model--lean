@@ -4,7 +4,7 @@
 
 This note develops the operator argument for every positive $B$. It does not by itself identify the contour-defined functions with the pinned lateral Borel sums. That identification is treated separately. The calculation below gives a route from the contour basis to a strict contraction for the discrete sector interaction; it is stronger than entrywise numerical domination and does not require that domination.
 
-The source of the contour equation and the definition of $A_{\alpha,\beta}$ is [BBV 2025, §3](../input/arxiv-2501.16435v2/source/paper_compact_plain2.tex), particularly the equations labelled `eq:Qeq`, `eq:Qn`, `eq:Aab`, and `eq:qn`. The Fourier support argument below was developed jointly with the root agent. These deductions are exploratory results and await independent review.
+The source of the contour equation and the definition of $A_{\alpha,\beta}$ is [BBV 2025, §3](../input/arxiv-2501.16435v2/README.md), particularly the equations labelled `eq:Qeq`, `eq:Qn`, `eq:Aab`, and `eq:qn`. The Fourier support argument below was developed jointly with the root agent. These deductions are exploratory results and await independent review.
 
 ## O(4) kernel
 
