@@ -10,7 +10,7 @@ The main new mechanism is a dissipative Hankel representation. Its real part is 
 
 | File | Role |
 | --- | --- |
-| [ENTRY.md](../../ENTRY.md) | Research instruction and scope |
+| [ENTRY.md](https://github.com/TheorySwampland/o4-sigma-model/blob/main/research/o4-exact-borel-reconstruction/ENTRY.md) | Research instruction and scope |
 | [Input](input/README.md) | Version-locked question and reference authority |
 | [Result](output/result.md) | Theorem statement, proof architecture, and scope |
 | [Borel identification](work/borel-structure.md) | Weighted Carleman equation, Gevrey estimate, and upper lateral germ |
